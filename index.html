@@ -1,240 +1,465 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="fa" dir="rtl">
 <head>
-    <title>برنامه ریز من</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برنامه‌ریز من</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">مدیریت ساده‌ی روزهای تو</p>
+        <h1>برنامه‌ریز من <span class="brand-icon">✦</span></h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="connectionBtn" title="اتصال دستگاه‌ها" aria-label="اتصال دستگاه‌ها">
+          <span>🔗</span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="تنظیمات" aria-label="تنظیمات">⚙️</button>
+      </div>
+    </header>
 
-    <div class="main"> 
+    <section class="date-card">
+      <div class="date-main">
+        <div class="date-icon">📅</div>
+        <div>
+          <div class="weekday" id="weekday">امروز</div>
+          <div class="date-solar" id="solarDate">—</div>
+          <div class="date-gregorian" id="gregorianDate">—</div>
+        </div>
+      </div>
+      <div class="date-side">
+        <span class="today-label">امروز</span>
+        <strong id="todayNumber">—</strong>
+      </div>
+    </section>
 
-        <h1>برنامه ریز من ✨</h1> 
-        <p>قدم به قدم به برنامه هات برس!</p>
+    <section class="stats-grid">
+      <div class="stat-card"><span>📋</span><div><strong id="totalCount">۰</strong><small>همه برنامه‌ها</small></div></div>
+      <div class="stat-card"><span>✅</span><div><strong id="doneCount">۰</strong><small>انجام‌شده</small></div></div>
+      <div class="stat-card"><span>⏳</span><div><strong id="remainingCount">۰</strong><small>باقی‌مانده</small></div></div>
+    </section>
 
-        <div class="progress-box">
+    <section class="progress-card">
+      <div class="progress-top"><span>پیشرفت کارها</span><strong id="progressText">۰٪</strong></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+    </section>
 
-            <h3>میزان پیشرفت من</h3>
-
-            <div class="progress">
-                <div class="progress-bar" id="progressBar"></div>
+    <main class="layout">
+      <section class="main-column">
+        <section class="panel add-panel">
+          <div class="section-title"><h2>برنامه‌ی جدید</h2><span>✍️</span></div>
+          <form id="taskForm">
+            <label for="taskInput">عنوان برنامه</label>
+            <input id="taskInput" type="text" maxlength="120" placeholder="مثلاً: انجام تکالیف ریاضی" required>
+            <div class="form-row">
+              <div class="field">
+                <label for="taskDate">تاریخ انجام</label>
+                <input id="taskDate" type="date">
+              </div>
+              <div class="field">
+                <label for="taskFolder">پوشه</label>
+                <select id="taskFolder"><option value="">بدون پوشه</option></select>
+              </div>
             </div>
+            <label for="taskNote">یادداشت برنامه (اختیاری)</label>
+            <textarea id="taskNote" rows="2" maxlength="600" placeholder="مثلاً: قبل از رفتن، وسیله‌ها را آماده کنم..."></textarea>
+            <button class="primary-btn" type="submit">＋ افزودن برنامه</button>
+          </form>
+        </section>
 
-            <p id="progressText">0% تکمیل شده</p>
+        <section class="panel tasks-panel">
+          <div class="section-title task-heading">
+            <h2>برنامه‌های من</h2>
+            <select id="filterFolder" aria-label="فیلتر پوشه">
+              <option value="all">همه‌ی برنامه‌ها</option>
+              <option value="none">بدون پوشه</option>
+            </select>
+          </div>
+          <div class="filter-row">
+            <button class="filter-btn active" data-filter="all">همه</button>
+            <button class="filter-btn" data-filter="open">در انتظار</button>
+            <button class="filter-btn" data-filter="done">انجام‌شده</button>
+          </div>
+          <div id="taskList" class="task-list"></div>
+          <div id="emptyState" class="empty-state">
+            <div>🌱</div>
+            <strong>هنوز برنامه‌ای ثبت نکردی</strong>
+            <p>اولین برنامه‌ات را از کادر بالا اضافه کن.</p>
+          </div>
+        </section>
+      </section>
 
+      <aside class="side-column">
+        <section class="panel note-panel">
+          <div class="section-title"><h2>یادداشت‌های کلی</h2><span>📝</span></div>
+          <p class="muted">چیزهایی که می‌خواهی همیشه جلوی چشمت باشند.</p>
+          <textarea id="globalNote" rows="7" maxlength="3000" placeholder="یادداشت‌های روزانه‌ات را اینجا بنویس..."></textarea>
+          <div class="save-hint" id="noteSaveHint">ذخیره به‌صورت خودکار</div>
+        </section>
+
+        <section class="panel folder-panel">
+          <div class="section-title"><h2>پوشه‌ها</h2><span>📁</span></div>
+          <div class="folder-create">
+            <input id="folderInput" type="text" maxlength="35" placeholder="نام پوشه جدید">
+            <button id="addFolderBtn" class="small-primary" type="button">＋</button>
+          </div>
+          <div id="folderList" class="folder-list"></div>
+          <p class="tiny muted">با حذف پوشه، برنامه‌های داخل آن پاک نمی‌شوند.</p>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="section-title"><h2>سابقه‌ی انجام کارها</h2><span>🕘</span></div>
+          <div id="historyList" class="history-list"></div>
+          <button id="clearHistoryBtn" class="text-btn" type="button">پاک کردن سابقه</button>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.2.0</strong></div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop welcome-backdrop" id="welcomeModal">
+    <section class="modal welcome-modal">
+      <div class="welcome-intro" id="welcomeIntro">
+        <div class="welcome-logo">✦</div>
+        <p class="eyebrow">مدیریت ساده‌ی روزهای تو</p>
+        <h2>به برنامه‌ریز من خوش اومدی!</h2>
+        <p>اینجا می‌تونی برنامه‌های روزانه‌ات رو ثبت کنی، برای هرکدوم تاریخ و یادداشت بذاری، اون‌ها رو دسته‌بندی کنی و روند انجام کارهات رو ببینی.</p>
+        <p>برای اینکه با تمام بخش‌های سایت آشنا بشی، یک راهنمای کوتاه و مرحله‌به‌مرحله برات آماده کردیم.</p>
+        <div class="welcome-actions">
+          <button class="primary-btn" id="startTourBtn" type="button">شروع راهنما</button>
+          <button class="text-btn skip-welcome" id="skipWelcomeBtn" type="button">رد کردن و ورود به سایت</button>
         </div>
-
-        <div class="input-box">
-
-            <input type="text" id="taskInput"
-            placeholder="برنامه جدیدت رو بنویس...">
-
-            <button onclick="addTask()">+</button>
-
+      </div>
+      <div class="tour-content" id="tourContent" hidden>
+        <div class="tour-progress"><span id="tourStepLabel">مرحله ۱ از ۹</span><div class="tour-track"><div id="tourProgressBar"></div></div></div>
+        <div class="tour-icon" id="tourIcon">📅</div>
+        <h2 id="tourTitle">تقویم و تاریخ امروز</h2>
+        <p id="tourDescription"></p>
+        <div class="welcome-actions">
+          <button class="primary-btn" id="nextTourBtn" type="button">بعدی</button>
+          <button class="text-btn skip-welcome" id="skipTourBtn" type="button">رد کردن راهنما</button>
         </div>
+      </div>
+    </section>
+  </div>
 
-        <div class="task-info">
-            <span id="doneCount">انجام شده: 0</span>
-            <span id="leftCount">باقی مانده: 0</span>
-        </div>
+  <div class="modal-backdrop" id="settingsModal">
+    <section class="modal">
+      <div class="modal-head"><h2>تنظیمات</h2><button class="close-btn" data-close="settingsModal">×</button></div>
+      <label>انتخاب قالب رنگی</label>
+      <p class="muted small-text">اول رنگ هر قالب رو ببین، بعد روی قالب دلخواهت بزن.</p>
+      <div class="theme-gallery" id="themeGallery">
+        <button class="theme-choice" data-theme-choice="purple"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>رویای بنفش</strong><small>بنفش و یاسی</small></button>
+        <button class="theme-choice" data-theme-choice="ocean"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>اقیانوس</strong><small>آبی و فیروزه‌ای</small></button>
+        <button class="theme-choice" data-theme-choice="forest"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>جنگل</strong><small>سبز طبیعی</small></button>
+        <button class="theme-choice" data-theme-choice="sunset"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>غروب</strong><small>نارنجی و هلویی</small></button>
+        <button class="theme-choice" data-theme-choice="dark"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>تاریک واقعی</strong><small>مشکی و خاکستری</small></button>
+        <button class="theme-choice" data-theme-choice="minimal"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>سفید و خاکستری</strong><small>ساده و روشن</small></button>
+        <button class="theme-choice" data-theme-choice="blossom"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>شکوفه صورتی</strong><small>صورتی ملایم</small></button>
+        <button class="theme-choice" data-theme-choice="sky"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>آسمان آبی</strong><small>آبی روشن</small></button>
+        <button class="theme-choice" data-theme-choice="emerald"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>زمردی</strong><small>سبز زمردی</small></button>
+        <button class="theme-choice" data-theme-choice="gold"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>طلایی سلطنتی</strong><small>طلایی و کرم</small></button>
+      </div>
+      <input type="hidden" id="themeSelect" value="purple">
+      <label for="deviceSelect">نمایش مناسب دستگاه</label>
+      <select id="deviceSelect">
+        <option value="auto">خودکار</option>
+        <option value="phone">گوشی</option>
+        <option value="laptop">لپ‌تاپ</option>
+      </select>
+      <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
+      <div class="settings-divider"></div>
+      <h3 class="settings-subtitle">راهنمای سایت</h3>
+      <button class="secondary-btn" id="openGuideBtn" type="button">📖 نمایش دوباره‌ی راهنمای خوش‌آمدگویی</button>
+      <div class="settings-divider"></div>
+      <h3 class="settings-subtitle">ارتباط با سازنده</h3>
+      <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
+        <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
+      </a>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.2.0</strong></div>
+      <button class="primary-btn" data-close="settingsModal">بستن</button>
+    </section>
+  </div>
 
-        <div id="taskList">
+  <div class="modal-backdrop" id="connectionModal">
+    <section class="modal connection-modal">
+      <div class="modal-head"><h2>اتصال دستگاه‌ها</h2><button class="close-btn" data-close="connectionModal">×</button></div>
+      <div class="connection-art">📱 <span>↔</span> 💻</div>
+      <h3>همگام‌سازی گوشی و لپ‌تاپ</h3>
+      <p>این قابلیت فعلاً فقط به‌صورت نمایشی در سایت قرار دارد و هنوز فعال نیست.</p>
+      <div class="connection-status"><span class="status-dot"></span> اتصال ابری غیرفعال است</div>
+      <p class="muted small-text">در نسخه‌ی بعدی می‌توانیم ثبت‌نام، ورود، تأیید ایمیل و همگام‌سازی امن را اضافه کنیم. فعلاً اطلاعات روی همین دستگاه ذخیره می‌شود.</p>
+      <button class="primary-btn" data-close="connectionModal">متوجه شدم</button>
+    </section>
+  </div>
 
-        </div>
+  <div class="modal-backdrop" id="editModal">
+    <section class="modal">
+      <div class="modal-head"><h2>ویرایش برنامه</h2><button class="close-btn" data-close="editModal">×</button></div>
+      <form id="editForm">
+        <input type="hidden" id="editId">
+        <label for="editTitle">عنوان برنامه</label>
+        <input id="editTitle" type="text" maxlength="120" required>
+        <label for="editDate">تاریخ انجام</label>
+        <input id="editDate" type="date">
+        <label for="editFolder">پوشه</label>
+        <select id="editFolder"><option value="">بدون پوشه</option></select>
+        <label for="editNote">یادداشت برنامه</label>
+        <textarea id="editNote" rows="4" maxlength="600"></textarea>
+        <button class="primary-btn" type="submit">ذخیره‌ی تغییرات</button>
+      </form>
+    </section>
+  </div>
 
-    </div>
-    <script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const KEYS = { tasks: "myTasks", folders: "myFolders", history: "myHistory", note: "myGlobalNote", theme: "myTheme", device: "myDevice" };
+    const read = (key, fallback) => {
+      try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
+      catch { return fallback; }
+    };
+    let tasks = read(KEYS.tasks, []).map((task, index) => ({
+      id: task.id || String(Date.now() + index),
+      title: task.title || task.text || "",
+      date: task.date || "",
+      folder: task.folder || "",
+      note: task.note || "",
+      done: Boolean(task.done),
+      createdAt: task.createdAt || new Date().toISOString()
+    }));
+    let folders = read(KEYS.folders, []);
+    let history = read(KEYS.history, []);
+    let currentFilter = "all";
+    let selectedFolder = "all";
+    let saveTimer;
 
-    // ذخیره برنامه ها
-    function saveTasks() {
-
-        var tasks = document.querySelectorAll(".task");
-
-        var taskData = [];
-
-        for (var i = 0; i < tasks.length; i++) {
-
-            var checkbox = tasks[i].querySelector("input");
-            var text = tasks[i].querySelector("span");
-
-            taskData.push({
-                name: text.innerText,
-                done: checkbox.checked
-            });
-
-        }
-
-        localStorage.setItem("myTasks", JSON.stringify(taskData));
-
+    function saveAll() {
+      localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));
+      localStorage.setItem(KEYS.folders, JSON.stringify(folders));
+      localStorage.setItem(KEYS.history, JSON.stringify(history));
     }
-
-
-    // اضافه کردن برنامه
-    function addTask() {
-
-        var input = document.getElementById("taskInput");
-
-        var taskName = input.value.trim();
-
-        if (taskName === "") {
-            alert("لطفاً اسم برنامه را وارد کن!");
-            return;
-        }
-
-        createTask(taskName, false);
-
-        input.value = "";
-
-        saveTasks();
-
-        updateProgress();
-
+    function faNumber(value) { return String(value).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]); }
+    function safeText(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
     }
-
-
-    // ساخت برنامه در صفحه
-    function createTask(taskName, isDone) {
-
-        var taskList = document.getElementById("taskList");
-
-        var task = document.createElement("div");
-        task.className = "task";
-
-        var checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = isDone;
-
-        var text = document.createElement("span");
-        text.innerText = taskName;
-
-        if (isDone) {
-            text.classList.add("completed");
-        }
-
-        var deleteButton = document.createElement("button");
-        deleteButton.innerText = "حذف";
-
-        // تغییر وضعیت انجام برنامه
-        checkbox.onchange = function() {
-
-            if (checkbox.checked) {
-                text.classList.add("completed");
-            } else {
-                text.classList.remove("completed");
-            }
-
-            saveTasks();
-
-            updateProgress();
-
-        };
-
-        // حذف برنامه
-        deleteButton.onclick = function() {
-
-            task.remove();
-
-            saveTasks();
-
-            updateProgress();
-
-        };
-
-        task.appendChild(checkbox);
-        task.appendChild(text);
-        task.appendChild(deleteButton);
-
-        taskList.appendChild(task);
-
+    function formatDate(dateString) {
+      if (!dateString) return "بدون تاریخ";
+      const date = new Date(dateString + "T12:00:00");
+      return new Intl.DateTimeFormat("fa-IR", { year:"numeric", month:"long", day:"numeric" }).format(date);
     }
-
-
-    // بارگذاری برنامه های ذخیره شده
-    function loadTasks() {
-
-        var savedTasks = localStorage.getItem("myTasks");
-
-        if (savedTasks !== null) {
-
-            var taskData = JSON.parse(savedTasks);
-
-            for (var i = 0; i < taskData.length; i++) {
-
-                createTask(
-                    taskData[i].name,
-                    taskData[i].done
-                );
-
-            }
-
-        }
-
-        updateProgress();
-
+    function updateDateCard() {
+      const now = new Date();
+      $("weekday").textContent = new Intl.DateTimeFormat("fa-IR", { weekday:"long" }).format(now);
+      $("solarDate").textContent = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year:"numeric", month:"long", day:"numeric" }).format(now);
+      $("gregorianDate").textContent = new Intl.DateTimeFormat("en-GB", { year:"numeric", month:"long", day:"numeric" }).format(now);
+      $("todayNumber").textContent = faNumber(new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day:"numeric" }).format(now));
     }
-
-
-    // محاسبه میزان پیشرفت
-    function updateProgress() {
-
-        var tasks = document.querySelectorAll(".task");
-
-        var checkboxes = document.querySelectorAll(
-            ".task input[type='checkbox']"
-        );
-
-        var total = tasks.length;
-        var done = 0;
-
-        for (var i = 0; i < checkboxes.length; i++) {
-
-            if (checkboxes[i].checked) {
-                done++;
-            }
-
-        }
-
-        var left = total - done;
-
-        var percent = 0;
-
-        if (total > 0) {
-            percent = (done / total) * 100;
-        }
-
-        document.getElementById("progressBar").style.width =
-            percent + "%";
-
-        document.getElementById("progressText").innerText =
-            Math.round(percent) + "% تکمیل شده";
-
-        document.getElementById("doneCount").innerText =
-            "انجام شده: " + done;
-
-        document.getElementById("leftCount").innerText =
-            "باقی مانده: " + left;
-
+    function renderFolderOptions() {
+      const options = '<option value="">بدون پوشه</option>' + folders.map(f => `<option value="${safeText(f.id)}">${safeText(f.name)}</option>`).join("");
+      $("taskFolder").innerHTML = options;
+      $("editFolder").innerHTML = options;
+      $("filterFolder").innerHTML = '<option value="all">همه‌ی برنامه‌ها</option><option value="none">بدون پوشه</option>' +
+        folders.map(f => `<option value="${safeText(f.id)}">${safeText(f.name)}</option>`).join("");
+      $("filterFolder").value = selectedFolder;
     }
+    function renderFolders() {
+      $("folderList").innerHTML = folders.length ? folders.map(f => `
+        <div class="folder-item">
+          <button class="folder-filter" data-folder="${safeText(f.id)}">📁 ${safeText(f.name)}</button>
+          <button class="delete-folder" data-delete-folder="${safeText(f.id)}" title="حذف پوشه">×</button>
+        </div>`).join("") : '<p class="muted tiny">هنوز پوشه‌ای نساخته‌ای.</p>';
+      renderFolderOptions();
+    }
+    function renderTasks() {
+      const filtered = tasks.filter(task => {
+        const folderMatch = selectedFolder === "all" || (selectedFolder === "none" ? !task.folder : task.folder === selectedFolder);
+        const statusMatch = currentFilter === "all" || (currentFilter === "done" ? task.done : !task.done);
+        return folderMatch && statusMatch;
+      }).sort((a,b) => {
+        if (a.done !== b.done) return Number(a.done) - Number(b.done);
+        if (!a.date) return 1; if (!b.date) return -1;
+        return a.date.localeCompare(b.date);
+      });
+      $("taskList").innerHTML = filtered.map(task => {
+        const folder = folders.find(f => f.id === task.folder);
+        return `<article class="task-item ${task.done ? "is-done" : ""}">
+          <label class="check-wrap"><input type="checkbox" data-toggle="${safeText(task.id)}" ${task.done ? "checked" : ""}><span class="custom-check"></span></label>
+          <div class="task-content">
+            <div class="task-title">${safeText(task.title)}</div>
+            <div class="task-meta">${task.date ? "📅 " + safeText(formatDate(task.date)) : "📅 بدون تاریخ"} ${folder ? " · 📁 " + safeText(folder.name) : ""}</div>
+            ${task.note ? `<div class="task-note">📝 ${safeText(task.note)}</div>` : ""}
+          </div>
+          <div class="task-actions">
+            <button class="mini-btn" data-edit="${safeText(task.id)}" title="ویرایش">✏️</button>
+            <button class="mini-btn" data-delete="${safeText(task.id)}" title="حذف">🗑️</button>
+          </div>
+        </article>`;
+      }).join("");
+      $("emptyState").style.display = filtered.length ? "none" : "block";
+      updateStats();
+    }
+    function updateStats() {
+      const total = tasks.length, done = tasks.filter(t => t.done).length, remaining = total - done;
+      const percent = total ? Math.round(done / total * 100) : 0;
+      $("totalCount").textContent = faNumber(total);
+      $("doneCount").textContent = faNumber(done);
+      $("remainingCount").textContent = faNumber(remaining);
+      $("progressText").textContent = faNumber(percent) + "٪";
+      $("progressBar").style.width = percent + "%";
+    }
+    function renderHistory() {
+      $("historyList").innerHTML = history.length ? history.slice().reverse().slice(0,30).map(item => `
+        <div class="history-item"><span>✓</span><div><strong>${safeText(item.title)}</strong><small>${safeText(new Date(item.at).toLocaleString("fa-IR"))}</small></div></div>`).join("") :
+        '<p class="muted tiny">با انجام دادن برنامه‌ها، سابقه‌ی آن‌ها اینجا نمایش داده می‌شود.</p>';
+    }
+    function renderAll() { renderFolders(); renderTasks(); renderHistory(); }
+    function openModal(id) { $(id).classList.add("show"); }
+    function closeModal(id) { $(id).classList.remove("show"); }
 
+    $("taskDate").value = "";
+    $("taskForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = $("taskInput").value.trim();
+      if (!title) return;
+      tasks.push({ id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), title, date:$("taskDate").value, folder:$("taskFolder").value, note:$("taskNote").value.trim(), done:false, createdAt:new Date().toISOString() });
+      saveAll(); $("taskForm").reset(); renderAll(); $("taskInput").focus();
+    });
+    $("taskList").addEventListener("change", e => {
+      if (!e.target.matches("[data-toggle]")) return;
+      const task = tasks.find(t => t.id === e.target.dataset.toggle);
+      if (!task) return;
+      task.done = e.target.checked;
+      if (task.done) history.push({ title:task.title, at:new Date().toISOString() });
+      saveAll(); renderAll();
+    });
+    $("taskList").addEventListener("click", e => {
+      const editId = e.target.closest("[data-edit]")?.dataset.edit;
+      const deleteId = e.target.closest("[data-delete]")?.dataset.delete;
+      if (editId) {
+        const task = tasks.find(t => t.id === editId); if (!task) return;
+        $("editId").value = task.id; $("editTitle").value = task.title; $("editDate").value = task.date;
+        $("editFolder").value = task.folder; $("editNote").value = task.note; openModal("editModal");
+      }
+      if (deleteId && confirm("این برنامه حذف شود؟")) {
+        tasks = tasks.filter(t => t.id !== deleteId); saveAll(); renderAll();
+      }
+    });
+    $("editForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const task = tasks.find(t => t.id === $("editId").value); if (!task) return;
+      task.title = $("editTitle").value.trim(); task.date = $("editDate").value;
+      task.folder = $("editFolder").value; task.note = $("editNote").value.trim();
+      saveAll(); renderAll(); closeModal("editModal");
+    });
+    $("addFolderBtn").addEventListener("click", () => {
+      const name = $("folderInput").value.trim(); if (!name) return;
+      if (folders.some(f => f.name.toLowerCase() === name.toLowerCase())) { alert("این پوشه از قبل وجود دارد."); return; }
+      folders.push({ id:String(Date.now()), name }); $("folderInput").value = ""; saveAll(); renderAll();
+    });
+    $("folderList").addEventListener("click", e => {
+      const folderId = e.target.closest("[data-folder]")?.dataset.folder;
+      const deleteId = e.target.closest("[data-delete-folder]")?.dataset.deleteFolder;
+      if (folderId) { selectedFolder = folderId; $("filterFolder").value = folderId; renderTasks(); }
+      if (deleteId && confirm("پوشه حذف شود؟ برنامه‌های داخل آن باقی می‌مانند.")) {
+        folders = folders.filter(f => f.id !== deleteId);
+        tasks.forEach(t => { if (t.folder === deleteId) t.folder = ""; });
+        if (selectedFolder === deleteId) selectedFolder = "all";
+        saveAll(); renderAll();
+      }
+    });
+    $("filterFolder").addEventListener("change", e => { selectedFolder = e.target.value; renderTasks(); });
+    document.querySelectorAll(".filter-btn").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); currentFilter = btn.dataset.filter; renderTasks();
+    }));
+    $("globalNote").value = localStorage.getItem(KEYS.note) || "";
+    $("globalNote").addEventListener("input", () => {
+      $("noteSaveHint").textContent = "در حال ذخیره...";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { localStorage.setItem(KEYS.note, $("globalNote").value); $("noteSaveHint").textContent = "ذخیره شد ✓"; }, 350);
+    });
+    $("clearHistoryBtn").addEventListener("click", () => {
+      if (history.length && confirm("تمام سابقه پاک شود؟")) { history = []; saveAll(); renderHistory(); }
+    });
+    $("settingsBtn").addEventListener("click", () => openModal("settingsModal"));
+    $("connectionBtn").addEventListener("click", () => openModal("connectionModal"));
+    document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => backdrop.addEventListener("click", e => {
+      if (e.target === backdrop) backdrop.classList.remove("show");
+    }));
+    $("deviceSelect").value = localStorage.getItem(KEYS.device) || "auto";
+    $("deviceSelect").addEventListener("change", e => localStorage.setItem(KEYS.device, e.target.value));
 
-    // اجرای بارگذاری هنگام باز شدن سایت
-    loadTasks();
+    // راهنمای خوش‌آمدگویی؛ فقط بار اول نمایش داده می‌شود و از تنظیمات قابل بازگشایی است.
+    const tourSteps = [
+      { icon:"📅", title:"تقویم و تاریخ امروز", description:"بالای سایت، روز هفته و تاریخ امروز را هم به شمسی و هم به میلادی می‌بینی. این بخش هر روز به‌صورت خودکار به‌روز می‌شود." },
+      { icon:"📊", title:"آمار و نوار پیشرفت", description:"تعداد کل برنامه‌ها، کارهای انجام‌شده و باقی‌مانده را می‌بینی. نوار پیشرفت هم درصد کارهایی را که تمام کرده‌ای نشان می‌دهد." },
+      { icon:"✍️", title:"افزودن برنامه", description:"عنوان برنامه را بنویس، در صورت نیاز تاریخ انجام و پوشه‌اش را انتخاب کن و یک یادداشت مخصوص همان برنامه اضافه کن. سپس دکمه افزودن را بزن." },
+      { icon:"☑️", title:"مدیریت برنامه‌ها", description:"با تیک زدن هر برنامه، آن را انجام‌شده علامت می‌زنی. از دکمه مداد برای ویرایش و از سطل زباله برای حذف برنامه استفاده کن. فیلترها هم نمایش برنامه‌ها را محدود می‌کنند." },
+      { icon:"📁", title:"پوشه‌ها", description:"برای دسته‌بندی کارها پوشه بساز؛ مثلاً مدرسه، شخصی یا ورزش. حذف یک پوشه، برنامه‌های داخل آن را حذف نمی‌کند و آن برنامه‌ها بدون پوشه باقی می‌مانند." },
+      { icon:"📝", title:"یادداشت‌ها", description:"در بخش یادداشت‌های کلی، نکته‌هایی را بنویس که می‌خواهی همیشه در دسترست باشند. هر برنامه هم یادداشت جداگانه‌ی خودش را دارد." },
+      { icon:"🕘", title:"سابقه‌ی انجام کارها", description:"وقتی برنامه‌ای را تکمیل می‌کنی، نام و زمان انجام آن در سابقه ثبت می‌شود. در صورت نیاز می‌توانی سابقه را پاک کنی." },
+      { icon:"🎨", title:"تنظیمات و رنگ‌ها", description:"از تنظیمات می‌توانی رنگ سایت را با دیدن نمونه‌ی رنگ‌ها تغییر بدهی و نمای دلخواه گوشی یا لپ‌تاپ را انتخاب کنی. راهنما و راه ارتباط با سازنده هم همین‌جاست." },
+      { icon:"🔗", title:"اتصال دستگاه‌ها و نسخه سایت", description:"آیکون زنجیر برای قابلیت اتصال گوشی و لپ‌تاپ در آینده است؛ فعلاً فعال نیست و اطلاعات فقط روی همین مرورگر ذخیره می‌شود. شماره نسخه هم پایین سایت و داخل تنظیمات دیده می‌شود." }
+    ];
+    let tourIndex = 0;
+    function showTourStep() {
+      const step = tourSteps[tourIndex];
+      $("tourStepLabel").textContent = `مرحله ${faNumber(tourIndex + 1)} از ${faNumber(tourSteps.length)}`;
+      $("tourProgressBar").style.width = ((tourIndex + 1) / tourSteps.length * 100) + "%";
+      $("tourIcon").textContent = step.icon;
+      $("tourTitle").textContent = step.title;
+      $("tourDescription").textContent = step.description;
+      $("nextTourBtn").textContent = tourIndex === tourSteps.length - 1 ? "پایان راهنما" : "بعدی";
+    }
+    function finishWelcome() {
+      localStorage.setItem("myWelcomeSeen", "yes");
+      closeModal("welcomeModal");
+      $("welcomeIntro").hidden = false;
+      $("tourContent").hidden = true;
+    }
+    $("startTourBtn").addEventListener("click", () => {
+      $("welcomeIntro").hidden = true;
+      $("tourContent").hidden = false;
+      tourIndex = 0; showTourStep();
+    });
+    $("nextTourBtn").addEventListener("click", () => {
+      if (tourIndex < tourSteps.length - 1) { tourIndex++; showTourStep(); }
+      else finishWelcome();
+    });
+    $("skipWelcomeBtn").addEventListener("click", finishWelcome);
+    $("skipTourBtn").addEventListener("click", finishWelcome);
+    $("openGuideBtn").addEventListener("click", () => {
+      closeModal("settingsModal");
+      $("welcomeIntro").hidden = false;
+      $("tourContent").hidden = true;
+      openModal("welcomeModal");
+    });
 
+    document.querySelectorAll("[data-theme-choice]").forEach(button => {
+      button.addEventListener("click", () => applyTheme(button.dataset.themeChoice));
+    });
+    function applyTheme(theme) {
+      document.body.dataset.theme = theme;
+      $("themeSelect").value = theme;
+      localStorage.setItem(KEYS.theme, theme);
+      document.querySelectorAll("[data-theme-choice]").forEach(button => {
+        button.classList.toggle("selected", button.dataset.themeChoice === theme);
+      });
+    }
+    const savedTheme = localStorage.getItem(KEYS.theme) || "purple";
+    applyTheme(savedTheme);
 
-    // اضافه کردن برنامه با کلید Enter
-    document.getElementById("taskInput").addEventListener(
-        "keydown",
-        function(event) {
-
-            if (event.key === "Enter") {
-                addTask();
-            }
-
-        }
-    );
-
-</script>
-
+    updateDateCard();
+    renderAll();
+    if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
+  </script>
 </body>
 </html>
