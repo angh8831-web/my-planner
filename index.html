@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>برنامه ریز من</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main">
+
+        <h1>برنامه ریز من ✨</h1>
+        <p>قدم به قدم به برنامه هات برس!</p>
+
+        <div class="progress-box">
+
+            <h3>میزان پیشرفت من</h3>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <p id="progressText">0% تکمیل شده</p>
+
+        </div>
+
+        <div class="input-box">
+
+            <input type="text" id="taskInput"
+            placeholder="برنامه جدیدت رو بنویس...">
+
+            <button onclick="addTask()">+</button>
+
+        </div>
+
+        <div class="task-info">
+            <span id="doneCount">انجام شده: 0</span>
+            <span id="leftCount">باقی مانده: 0</span>
+        </div>
+
+        <div id="taskList">
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function addTask() {
+
+            var input = document.getElementById("taskInput");
+
+            var taskName = input.value.trim();
+
+            if (taskName === "") {
+                alert("لطفاً اسم برنامه را وارد کن!");
+                return;
+            }
+
+            var taskList = document.getElementById("taskList");
+
+            var task = document.createElement("div");
+            task.className = "task";
+
+            var checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+
+            var text = document.createElement("span");
+            text.innerText = taskName;
+
+            var deleteButton = document.createElement("button");
+            deleteButton.innerText = "حذف";
+
+            checkbox.onchange = function() {
+
+                if (checkbox.checked) {
+                    text.classList.add("completed");
+                } else {
+                    text.classList.remove("completed");
+                }
+
+                updateProgress();
+
+            };
+
+            deleteButton.onclick = function() {
+
+                task.remove();
+
+                updateProgress();
+
+            };
+
+            task.appendChild(checkbox);
+            task.appendChild(text);
+            task.appendChild(deleteButton);
+
+            taskList.appendChild(task);
+
+            input.value = "";
+
+            updateProgress();
+
+        }
+
+        function updateProgress() {
+
+            var tasks = document.querySelectorAll(".task");
+
+            var checkboxes = document.querySelectorAll(
+                ".task input[type='checkbox']"
+            );
+
+            var total = tasks.length;
+            var done = 0;
+
+            for (var i = 0; i < checkboxes.length; i++) {
+
+                if (checkboxes[i].checked) {
+                    done++;
+                }
+
+            }
+
+            var left = total - done;
+
+            var percent = 0;
+
+            if (total > 0) {
+                percent = (done / total) * 100;
+            }
+
+            document.getElementById("progressBar").style.width =
+                percent + "%";
+
+            document.getElementById("progressText").innerText =
+                Math.round(percent) + "% تکمیل شده";
+
+            document.getElementById("doneCount").innerText =
+                "انجام شده: " + done;
+
+            document.getElementById("leftCount").innerText =
+                "باقی مانده: " + left;
+
+        }
+
+    </script>
+
+</body>
+</html>
