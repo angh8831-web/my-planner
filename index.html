@@ -95,7 +95,14 @@
             <p>اولین برنامه‌ات را از کادر بالا اضافه کن.</p>
           </div>
         </section>
-        <section class="panel timer-panel" id="timerSection">
+        <section class="panel timer-switcher-panel" id="timerSwitcher">
+          <div class="timer-switcher-nav" role="tablist" aria-label="انتخاب ابزار زمان">
+            <button type="button" class="timer-switcher-tab active" data-timer-slide="0" role="tab" aria-selected="true">⏱️ تایمر تمرکز</button>
+            <button type="button" class="timer-switcher-tab" data-timer-slide="1" role="tab" aria-selected="false">⏱️ کرنومتر</button>
+          </div>
+          <div class="timer-switcher-viewport" id="timerSwitcherViewport">
+            <div class="timer-switcher-track" id="timerSwitcherTrack">
+        <section class="timer-panel timer-slide" id="timerSection">
           <div class="section-title"><h2>تایمر تمرکز</h2><span>⏱️</span></div>
           <p class="muted feature-description">زمان دلخواهت رو تنظیم کن و با یکی از سه مدل نمایش، شروع کن.</p>
           <div class="timer-inputs">
@@ -120,12 +127,16 @@
           </div>
         </section>
 
-        <section class="panel stopwatch-panel" id="stopwatchSection">
+        <section class="stopwatch-panel timer-slide" id="stopwatchSection">
           <div class="section-title"><h2>کرنومتر</h2><span>⏱️</span></div>
           <p class="muted feature-description">برای اندازه‌گیری مدت زمان فعالیت‌ها.</p>
           <div class="stopwatch-display" id="stopwatchDisplay">00:00:00.00</div>
           <div class="stopwatch-actions"><button class="primary-btn" id="stopwatchStartBtn" type="button">▶ شروع</button><button class="secondary-btn" id="stopwatchLapBtn" type="button" disabled>＋ دور</button><button class="secondary-btn" id="stopwatchResetBtn" type="button">↺ بازنشانی</button></div>
           <div class="stopwatch-laps" id="stopwatchLaps"></div>
+        </section>
+            </div>
+          </div>
+          <div class="timer-switcher-hint">برای جابه‌جایی، صفحه را به چپ یا راست بکش.</div>
         </section>
         <section class="panel music-library-panel" id="musicSection">
           <div class="section-title"><h2>موسیقی من</h2><span>🎵</span></div>
@@ -166,7 +177,7 @@
 
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.4.0</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.5.0</strong></div>
     </footer>
   </div>
 
@@ -244,7 +255,7 @@
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.4.0</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.5.0</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -252,11 +263,22 @@
   <div class="modal-backdrop" id="updateModal"><section class="modal update-modal">
     <div class="modal-head"><h2>نسخه جدید آماده است</h2><button class="close-btn" id="updateCloseBtn" type="button">×</button></div>
     <p class="muted">یک به‌روزرسانی جدید برای برنامه‌ریز من منتشر شده است.</p>
-    <div class="update-version-row"><span>نسخه فعلی</span><strong id="currentVersionLabel">1.4.0</strong></div>
+    <div class="update-version-row"><span>نسخه فعلی</span><strong id="currentVersionLabel">1.5.0</strong></div>
     <div class="update-version-row"><span>نسخه جدید</span><strong id="newVersionLabel">نسخه جدید</strong></div>
     <button class="primary-btn" id="applyUpdateBtn" type="button">به‌روزرسانی</button><button class="secondary-btn" id="laterUpdateBtn" type="button">فعلاً نه</button>
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
+  <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۵.۰</h2></div>
+    <p class="muted">این‌ها تغییراتی هستند که در این نسخه اضافه شده‌اند:</p>
+    <ul class="release-notes-list">
+      <li>تایمر تمرکز و کرنومتر در یک پنل مشترک قرار گرفتند.</li>
+      <li>امکان جابه‌جایی بین تایمر و کرنومتر با کشیدن افقی اضافه شد.</li>
+      <li>برای جابه‌جایی در لپ‌تاپ و موبایل، دکمه‌های انتخاب جداگانه اضافه شدند.</li>
+      <li>سیستم به‌روزرسانی اصلاح شد تا نسخه جدید بدون تأیید کاربر فعال نشود.</li>
+    </ul>
+    <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
+  </section></div>
   <div class="modal-backdrop" id="connectionModal">
     <section class="modal connection-modal">
       <div class="modal-head"><h2>اتصال دستگاه‌ها</h2><button class="close-btn" data-close="connectionModal">×</button></div>
@@ -732,17 +754,123 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.4.0"; let appRegistration=null, updateWaitingWorker=null;
-function showUpdatePrompt(){if(!updateWaitingWorker)return;$("currentVersionLabel").textContent=APP_VERSION;$("newVersionLabel").textContent="نسخه جدید آماده";$("updateReminderBtn").classList.add("show");$("updateModal").classList.add("show");}
-function dismissUpdatePrompt(){$("updateModal").classList.remove("show");$("updateReminderBtn").classList.add("show");}
-$("laterUpdateBtn").addEventListener("click",dismissUpdatePrompt);$("updateCloseBtn").addEventListener("click",dismissUpdatePrompt);$("updateReminderBtn").addEventListener("click",showUpdatePrompt);
-$("applyUpdateBtn").addEventListener("click",()=>{if(updateWaitingWorker)updateWaitingWorker.postMessage({type:"SKIP_WAITING"});});
-if("serviceWorker" in navigator){window.addEventListener("load",async()=>{try{
- appRegistration=await navigator.serviceWorker.register("./service-worker.js");
- const check=()=>{if(appRegistration.waiting&&navigator.serviceWorker.controller){updateWaitingWorker=appRegistration.waiting;showUpdatePrompt();}};check();
- appRegistration.addEventListener("updatefound",()=>{const worker=appRegistration.installing;if(!worker)return;worker.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller){updateWaitingWorker=appRegistration.waiting||worker;showUpdatePrompt();}});});
- appRegistration.update();navigator.serviceWorker.addEventListener("controllerchange",()=>{if(updateWaitingWorker)window.location.reload();});
- }catch(error){console.log("خطا در فعال‌سازی PWA:",error);}});}
+const APP_VERSION="1.5.0";
+const CACHE_PREFIX="my-planner-";
+const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
+let appRegistration=null, updateWaitingWorker=null;
+
+function askWorkerVersion(worker){
+  return new Promise(resolve=>{
+    if(!worker||!("MessageChannel" in window)){resolve(null);return;}
+    const channel=new MessageChannel();
+    const timeout=setTimeout(()=>{channel.port1.close();resolve(null);},1200);
+    channel.port1.onmessage=event=>{clearTimeout(timeout);channel.port1.close();resolve(event.data&&event.data.version||null);};
+    worker.postMessage({type:"GET_VERSION"},[channel.port2]);
+  });
+}
+async function showUpdatePrompt(){
+  if(!updateWaitingWorker)return;
+  $("currentVersionLabel").textContent=APP_VERSION;
+  const waitingVersion=await askWorkerVersion(updateWaitingWorker);
+  $("newVersionLabel").textContent=waitingVersion||"نسخه جدید آماده";
+  $("updateReminderBtn").classList.add("show");
+  $("updateModal").classList.add("show");
+}
+function dismissUpdatePrompt(){
+  $("updateModal").classList.remove("show");
+  $("updateReminderBtn").classList.add("show");
+}
+$("laterUpdateBtn").addEventListener("click",dismissUpdatePrompt);
+$("updateCloseBtn").addEventListener("click",dismissUpdatePrompt);
+$("updateReminderBtn").addEventListener("click",showUpdatePrompt);
+$("applyUpdateBtn").addEventListener("click",()=>{
+  if(updateWaitingWorker){
+    $("applyUpdateBtn").disabled=true;
+    $("applyUpdateBtn").textContent="در حال به‌روزرسانی...";
+    updateWaitingWorker.postMessage({type:"SKIP_WAITING"});
+  }
+});
+
+// Release notes are shown only after a newer app shell has actually replaced an older one.
+async function checkReleaseNotes(){
+  if(!("caches" in window)||!("serviceWorker" in navigator)||!navigator.serviceWorker.controller)return;
+  try{
+    const activeVersion=await askWorkerVersion(navigator.serviceWorker.controller);
+    if(activeVersion!==APP_VERSION)return;
+    const names=await caches.keys();
+    const oldCaches=names.filter(name=>name.startsWith(CACHE_PREFIX)&&name!==`${CACHE_PREFIX}v${APP_VERSION}`);
+    const shownVersion=localStorage.getItem(SHOWN_RELEASE_KEY);
+    if(oldCaches.length && shownVersion!==APP_VERSION){
+      $("releaseNotesModal").classList.add("show");
+      $("closeReleaseNotesBtn").addEventListener("click",async()=>{
+        localStorage.setItem(SHOWN_RELEASE_KEY,APP_VERSION);
+        $("releaseNotesModal").classList.remove("show");
+        const remaining=await caches.keys();
+        await Promise.all(remaining.filter(name=>name.startsWith(CACHE_PREFIX)&&name!==`${CACHE_PREFIX}v${APP_VERSION}`).map(name=>caches.delete(name)));
+      },{once:true});
+    }else if(oldCaches.length && shownVersion===APP_VERSION){
+      await Promise.all(oldCaches.map(name=>caches.delete(name)));
+    }
+  }catch(error){console.log("خطا در نمایش گزارش تغییرات:",error);}
+}
+checkReleaseNotes();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",async()=>{
+    try{
+      appRegistration=await navigator.serviceWorker.register("./service-worker.js");
+      const check=()=>{
+        if(appRegistration.waiting && navigator.serviceWorker.controller){
+          updateWaitingWorker=appRegistration.waiting;
+          showUpdatePrompt();
+        }
+      };
+      check();
+      appRegistration.addEventListener("updatefound",()=>{
+        const worker=appRegistration.installing;
+        if(!worker)return;
+        worker.addEventListener("statechange",()=>{
+          if(worker.state==="installed" && navigator.serviceWorker.controller){
+            updateWaitingWorker=appRegistration.waiting||worker;
+            showUpdatePrompt();
+          }
+        });
+      });
+      appRegistration.update();
+      navigator.serviceWorker.addEventListener("controllerchange",()=>{
+        if(updateWaitingWorker)window.location.reload();
+      });
+    }catch(error){console.log("خطا در فعال‌سازی PWA:",error);}
+  });
+}
+
+// Switching the visible tool never stops or resets either timer.
+let activeTimerSlide=0;
+function setTimerSlide(index){
+  activeTimerSlide=index===1?1:0;
+  $("timerSwitcherTrack").style.transform=activeTimerSlide===0?"translateX(0)":"translateX(-100%)";
+  document.querySelectorAll("[data-timer-slide]").forEach(button=>{
+    const active=Number(button.dataset.timerSlide)===activeTimerSlide;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-selected",String(active));
+  });
+}
+document.querySelectorAll("[data-timer-slide]").forEach(button=>button.addEventListener("click",()=>setTimerSlide(Number(button.dataset.timerSlide))));
+let swipeStartX=0,swipeStartY=0;
+const timerViewport=$("timerSwitcherViewport");
+timerViewport.addEventListener("touchstart",event=>{
+  if(event.target.closest("button,input,textarea,select"))return;
+  swipeStartX=event.changedTouches[0].clientX;
+  swipeStartY=event.changedTouches[0].clientY;
+},{passive:true});
+timerViewport.addEventListener("touchend",event=>{
+  if(!swipeStartX)return;
+  const dx=event.changedTouches[0].clientX-swipeStartX;
+  const dy=event.changedTouches[0].clientY-swipeStartY;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.2)setTimerSlide(dx<0?1:0);
+  swipeStartX=0;swipeStartY=0;
+},{passive:true});
+setTimerSlide(0);
 </script>
 </body>
 </html>

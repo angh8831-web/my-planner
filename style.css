@@ -372,3 +372,18 @@ input,textarea,select{border-radius:15px} select{appearance:none;-webkit-appeara
 .stopwatch-display{direction:ltr;text-align:center;font-size:clamp(30px,7vw,46px);font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary);padding:20px 8px;background:var(--surface-2);border:1px solid var(--border);border-radius:18px}.stopwatch-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.stopwatch-actions button{margin-top:12px;padding:11px 5px;font-size:12px}.stopwatch-laps{display:grid;gap:6px;margin-top:12px;max-height:180px;overflow:auto}.stopwatch-lap{display:flex;justify-content:space-between;padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:12px}.stopwatch-lap strong{direction:ltr;color:var(--primary)}
 .update-reminder{display:none;position:fixed;z-index:55;right:18px;bottom:175px;width:46px;height:46px;border:1px solid var(--border);border-radius:50%;background:rgba(var(--glass-rgb),.9);color:var(--primary);font-size:21px;box-shadow:0 8px 25px rgba(0,0,0,.25);backdrop-filter:blur(15px)}.update-reminder.show{display:block}.update-modal .update-version-row{display:flex;justify-content:space-between;margin:12px 0;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:12px}.update-modal .secondary-btn{width:100%;margin-top:8px}
 @media(max-width:600px){.stopwatch-actions{grid-template-columns:1fr 1fr}.stopwatch-actions #stopwatchResetBtn{grid-column:1/-1}.update-reminder{bottom:160px;right:12px}.modal-backdrop{padding:10px}.modal{max-height:88vh}}
+
+
+/* نسخه 1.5.0: پنل مشترک تایمر و کرنومتر */
+.timer-switcher-panel{min-width:0;overflow:hidden}
+.timer-switcher-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;margin-bottom:16px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2)}
+.timer-switcher-tab{border:0;border-radius:9px;padding:10px 8px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background .22s ease,color .22s ease,transform .22s ease}
+.timer-switcher-tab.active{background:var(--surface);color:var(--primary);box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.timer-switcher-tab:active{transform:scale(.98)}
+.timer-switcher-viewport{width:100%;overflow:hidden;direction:ltr;touch-action:pan-y}
+.timer-switcher-track{display:flex;width:100%;align-items:flex-start;transition:transform .38s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.timer-slide{flex:0 0 100%;width:100%;min-width:0;direction:rtl;text-align:right}
+.timer-switcher-hint{text-align:center;color:var(--muted);font-size:9px;margin-top:12px;opacity:.8}
+.release-notes-list{padding-right:22px;margin:15px 0 20px;display:grid;gap:10px;color:var(--text);font-size:12px;line-height:1.9}
+.release-notes-list li::marker{color:var(--primary)}
+@media(max-width:600px){.timer-switcher-panel{padding:15px}.timer-switcher-tab{font-size:11px;padding:10px 5px}.timer-switcher-hint{font-size:8px}}
