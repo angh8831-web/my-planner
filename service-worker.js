@@ -1,55 +1,8 @@
-const CACHE_NAME = "my-planner-v1.4.0";
-
-const FILES_TO_CACHE = [
-    "./",
-    "./index.html",
-    "./style.css",
-    "./manifest.json",
-    "./icons/icon-192.png",
-    "./icons/icon-512.png"
-];
-
-// نصب Service Worker
-self.addEventListener("install", function(event) {
-    event.waitUntil(
-        caches.open(CACHE_NAME).then(function(cache) {
-            return cache.addAll(FILES_TO_CACHE);
-        })
-    );
-
-    self.skipWaiting();
-});
-
-// فعال‌سازی نسخه جدید
-self.addEventListener("activate", function(event) {
-    event.waitUntil(
-        caches.keys().then(function(cacheNames) {
-            return Promise.all(
-                cacheNames.map(function(cacheName) {
-                    if (cacheName !== CACHE_NAME) {
-                        return caches.delete(cacheName);
-                    }
-                })
-            );
-        })
-    );
-
-    self.clients.claim();
-});
-
-// مدیریت درخواست‌ها
-self.addEventListener("fetch", function(event) {
-    if (event.request.method !== "GET") {
-        return;
-    }
-
-    event.respondWith(
-        caches.match(event.request).then(function(cachedResponse) {
-            if (cachedResponse) {
-                return cachedResponse;
-            }
-
-            return fetch(event.request);
-        })
-    );
-});
+const CACHE_NAME="my-planner-v1.4.0"; const CACHE_PREFIX="my-planner-";
+const FILES_TO_CACHE=["./","./index.html","./style.css","./manifest.json","./icons/icon-192.png","./icons/icon-512.png"];
+self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(FILES_TO_CACHE)));});
+self.addEventListener("message",event=>{if(event.data&&event.data.type==="SKIP_WAITING")self.skipWaiting();});
+self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(name=>name.startsWith(CACHE_PREFIX)&&name!==CACHE_NAME).map(name=>caches.delete(name)))).then(()=>self.clients.claim()));});
+self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;const url=new URL(event.request.url);if(url.origin!==self.location.origin)return;
+ if(event.request.mode==="navigate"||url.pathname.endsWith("/index.html")||url.pathname.endsWith("/style.css")||url.pathname.endsWith("/manifest.json")){event.respondWith(fetch(event.request).then(response=>{if(response&&response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}return response;}).catch(()=>caches.match(event.request).then(cached=>cached||caches.match("./index.html"))));}
+ else event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request)));});
