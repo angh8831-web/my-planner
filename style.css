@@ -431,3 +431,25 @@ button:active { transform:scale(.97); }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+/* نسخه 1.7.1: سازنده رنگ‌بندی سفارشی */
+.custom-theme-box{border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0 17px;background:var(--surface)}
+.custom-theme-box .settings-subtitle{margin-top:0}
+.custom-theme-group{margin:12px 0}
+.custom-theme-group>strong{display:block;font-size:11px;margin-bottom:8px}
+.custom-theme-options{display:flex;flex-wrap:wrap;gap:7px}
+.custom-color-option{display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:7px 10px;background:var(--surface-2);color:var(--text);font-size:10px}
+.custom-color-option i{width:17px;height:17px;border-radius:6px;display:inline-block}
+.custom-color-option.selected{border:2px solid var(--primary);padding:6px 9px;box-shadow:0 0 0 2px var(--soft)}
+.custom-theme-preview{--preview-accent:#3478d4;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:13px 0;background:#f4f5f7;color:#20242a}
+.custom-preview-top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#171717;color:white;font-size:11px}
+.custom-preview-top span{opacity:.7;font-size:9px}
+.custom-preview-content{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.custom-preview-field{border:1px solid #dfe3e8;border-radius:9px;padding:9px;background:#fff;display:flex;flex-direction:column;gap:5px;font-size:10px}
+.custom-preview-field span{font-size:12px;font-weight:bold}
+.custom-preview-field i{height:5px;border-radius:8px;background:var(--preview-accent);display:block;width:70%}
+.custom-preview-content>button{grid-column:1/-1;border:0;border-radius:8px;padding:8px;background:var(--preview-accent);color:#fff;font-size:10px}
+.custom-theme-preview[data-base="dark"]{background:#101114;color:#f5f6ff}
+.custom-theme-preview[data-base="dark"] .custom-preview-top{background:#08090b}
+.custom-theme-preview[data-base="dark"] .custom-preview-field{background:#1c1e27;border-color:#34394d;color:#f5f6ff}
+.custom-theme-preview[data-base="light"]{background:#f4f5f7;color:#20242a}

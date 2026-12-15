@@ -107,7 +107,7 @@
           <p class="muted feature-description">زمان دلخواهت رو تنظیم کن و با یکی از سه مدل نمایش، شروع کن.</p>
           <div class="timer-inputs">
             <div><label for="timerHours">ساعت</label><input id="timerHours" type="number" min="0" max="999" value="0" inputmode="numeric"></div>
-            <div><label for="timerMinutes">دقیقه</label><input id="timerMinutes" type="number" min="0" max="59" value="25" inputmode="numeric"></div>
+            <div><label for="timerMinutes">دقیقه</label><input id="timerMinutes" type="number" min="0" max="59" value="0" inputmode="numeric"></div>
             <div><label for="timerSeconds">ثانیه</label><input id="timerSeconds" type="number" min="0" max="59" value="0" inputmode="numeric"></div>
           </div>
           <div class="timer-view-options" aria-label="مدل نمایش تایمر">
@@ -116,9 +116,9 @@
             <button type="button" class="timer-view-btn" data-timer-view="circle">دایره‌ای</button>
           </div>
           <div class="timer-display-area">
-            <div id="timerDigital" class="timer-digital">00:25:00</div>
+            <div id="timerDigital" class="timer-digital">00:00:00</div>
             <div id="timerAnalog" class="timer-analog" hidden><div class="analog-face"><span class="mark mark-12">12</span><span class="mark mark-3">3</span><span class="mark mark-6">6</span><span class="mark mark-9">9</span><div class="analog-hand" id="timerHand"></div><div class="analog-pin"></div></div></div>
-            <div id="timerCircle" class="timer-circle" hidden><div><strong id="circleTimerText">00:25:00</strong><small>زمان باقی‌مانده</small></div></div>
+            <div id="timerCircle" class="timer-circle" hidden><div><strong id="circleTimerText">00:00:00</strong><small>زمان باقی‌مانده</small></div></div>
           </div>
           <div class="timer-status" id="timerStatus" aria-live="polite">آماده‌ای؟ زمانت رو تنظیم کن.</div>
           <div class="timer-actions">
@@ -177,7 +177,7 @@
 
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.7.0</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.7.1</strong></div>
     </footer>
   </div>
 
@@ -241,6 +241,32 @@
         <button class="theme-choice" data-theme-choice="gold"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>طلایی سلطنتی</strong><small>برنز و طلایی گرم</small></button>
       </div>
       <input type="hidden" id="themeSelect" value="purple">
+      <div class="custom-theme-box" id="customThemeBox">
+        <h3 class="settings-subtitle">🎨 ساخت رنگ‌بندی دلخواه</h3>
+        <p class="muted small-text">پس‌زمینه و رنگ دوم را انتخاب کن و پیش‌نمایش را ببین.</p>
+        <div class="custom-theme-group">
+          <strong>رنگ اصلی و پس‌زمینه</strong>
+          <div class="custom-theme-options" id="baseColorOptions">
+            <button type="button" class="custom-color-option" data-base-color="dark"><i style="background:#171717"></i>مشکی</button>
+            <button type="button" class="custom-color-option" data-base-color="light"><i style="background:#fff;border:1px solid #bbb"></i>سفید</button>
+          </div>
+        </div>
+        <div class="custom-theme-group">
+          <strong>رنگ دوم</strong>
+          <div class="custom-theme-options" id="accentColorOptions">
+            <button type="button" class="custom-color-option" data-accent-color="red"><i style="background:#dc4545"></i>قرمز</button>
+            <button type="button" class="custom-color-option" data-accent-color="blue"><i style="background:#3478d4"></i>آبی</button>
+            <button type="button" class="custom-color-option" data-accent-color="green"><i style="background:#279b70"></i>سبز</button>
+            <button type="button" class="custom-color-option" data-accent-color="purple"><i style="background:#8b62c7"></i>بنفش</button>
+          </div>
+        </div>
+        <div class="custom-theme-preview" id="customThemePreview">
+          <div class="custom-preview-top"><b>برنامه‌ریز من</b><span>پیش‌نمایش</span></div>
+          <div class="custom-preview-content"><div class="custom-preview-field"><b>کارهای امروز</b><span>۳ از ۵</span><i></i></div><div class="custom-preview-field"><b>تایمر تمرکز</b><span>۰۰:۰۰:۰۰</span><i></i></div><button type="button" tabindex="-1">دکمه نمونه</button></div>
+        </div>
+        <button type="button" class="primary-btn" id="saveCustomThemeBtn">ذخیره و اعمال رنگ‌بندی</button>
+        <p class="muted small-text" id="customThemeHint" aria-live="polite">انتخاب‌ها را تغییر بده و سپس ذخیره کن.</p>
+      </div>
       <label for="deviceSelect">نمایش مناسب دستگاه</label>
       <select id="deviceSelect">
         <option value="auto">خودکار</option>
@@ -256,7 +282,7 @@
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.7.0</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.7.1</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -270,7 +296,7 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۷.۰</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۷.۱</h2></div>
     <p class="muted">این‌ها تغییراتی هستند که در این نسخه اضافه شده‌اند:</p>
     <ul class="release-notes-list">
       <li>پنل تایمر و کرنومتر جمع‌وجورتر شد تا فضای کمتری از صفحه بگیرد.</li>
@@ -280,6 +306,8 @@
       <li>سایه‌ها، گوشه‌ها و فاصله‌ها برای ظاهر دوستانه‌تر و مرتب‌تر تنظیم شدند.</li>
       <li>پیام‌های کوتاه و ظریف برای بازخورد عملیات اضافه شدند.</li>
       <li>حرکت‌ها سبک نگه داشته شدند و در تنظیمات کاهش حرکت دستگاه غیرفعال یا محدود می‌شوند.</li>
+      <li>زمان پیش‌فرض تایمر تمرکز به صفر تغییر کرد؛ برای شروع باید زمان دلخواهت را وارد کنی.</li>
+      <li>امکان ساخت رنگ‌بندی سفارشی با انتخاب پس‌زمینه مشکی یا سفید و رنگ دوم قرمز، آبی، سبز یا بنفش اضافه شد.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -545,7 +573,7 @@
 
     // تایمر سراسری سایت: فقط یک تایمر وجود دارد و مدل نمایش آن قابل تغییر است.
     const TIMER_KEY = "myPlannerTimerState";
-    let timerDuration = 25 * 60 * 1000;
+    let timerDuration = 0;
     let timerRemaining = timerDuration;
     let timerEndAt = null;
     let timerInterval = null;
@@ -828,17 +856,52 @@
       openModal("welcomeModal");
     });
 
-    document.querySelectorAll("[data-theme-choice]").forEach(button => {
-      button.addEventListener("click", () => applyTheme(button.dataset.themeChoice));
+    const customColors = {
+      red: {value:"#dc4545",dark:"#dc4545",light:"#c93636"},
+      blue: {value:"#3478d4",dark:"#3478d4",light:"#2868bd"},
+      green: {value:"#279b70",dark:"#279b70",light:"#21845f"},
+      purple: {value:"#8b62c7",dark:"#8b62c7",light:"#7950b5"}
+    };
+    let customBase = localStorage.getItem("myCustomThemeBase") || "dark";
+    let customAccent = localStorage.getItem("myCustomThemeAccent") || "blue";
+    function setCustomPreview(){
+      const color=customColors[customAccent].value;
+      $("customThemePreview").style.setProperty("--preview-accent",color);
+      $("customThemePreview").dataset.base=customBase;
+      document.querySelectorAll("[data-base-color]").forEach(b=>b.classList.toggle("selected",b.dataset.baseColor===customBase));
+      document.querySelectorAll("[data-accent-color]").forEach(b=>b.classList.toggle("selected",b.dataset.accentColor===customAccent));
+    }
+    function applyCustomTheme(){
+      const accent=customColors[customAccent];
+      const dark=customBase==="dark";
+      const vars=dark?{
+        "--bg":"#101114","--surface":"#1c1e27","--surface-2":"#272a35","--text":"#f5f6ff","--muted":"#b1b5c5","--primary":accent.dark,"--primary-dark":accent.light,"--soft":"#34394d","--border":"rgba(195,202,255,.16)","--glass-rgb":"26,28,38","--glow-rgb":"106,119,190"
+      }:{
+        "--bg":"#f4f5f7","--surface":"#ffffff","--surface-2":"#edf0f3","--text":"#20242a","--muted":"#69717d","--primary":accent.light,"--primary-dark":accent.dark,"--soft":"#e5e9ef","--border":"rgba(35,45,60,.14)","--glass-rgb":"255,255,255","--glow-rgb":"130,145,165"
+      };
+      Object.entries(vars).forEach(([key,value])=>document.body.style.setProperty(key,value));
+      document.body.dataset.theme="custom";
+    }
+    document.querySelectorAll("[data-theme-choice]").forEach(button => button.addEventListener("click", () => applyTheme(button.dataset.themeChoice)));
+    document.querySelectorAll("[data-base-color]").forEach(button=>button.addEventListener("click",()=>{customBase=button.dataset.baseColor;setCustomPreview();}));
+    document.querySelectorAll("[data-accent-color]").forEach(button=>button.addEventListener("click",()=>{customAccent=button.dataset.accentColor;setCustomPreview();}));
+    $("saveCustomThemeBtn").addEventListener("click",()=>{
+      safeStorageSet("myCustomThemeBase",customBase);safeStorageSet("myCustomThemeAccent",customAccent);safeStorageSet(KEYS.theme,"custom");
+      applyCustomTheme();$("themeSelect").value="custom";
+      document.querySelectorAll("[data-theme-choice]").forEach(b=>b.classList.remove("selected"));
+      $("customThemeHint").textContent="رنگ‌بندی سفارشی ذخیره و اعمال شد ✓";
     });
     function applyTheme(theme) {
-      document.body.dataset.theme = theme;
-      $("themeSelect").value = theme;
-      safeStorageSet(KEYS.theme, theme);
-      document.querySelectorAll("[data-theme-choice]").forEach(button => {
-        button.classList.toggle("selected", button.dataset.themeChoice === theme);
-      });
+      document.body.removeAttribute("style");
+      if(theme==="custom"){
+        customBase=localStorage.getItem("myCustomThemeBase")||customBase;
+        customAccent=localStorage.getItem("myCustomThemeAccent")||customAccent;
+        applyCustomTheme();setCustomPreview();
+      }else document.body.dataset.theme=theme;
+      $("themeSelect").value=theme;safeStorageSet(KEYS.theme,theme);
+      document.querySelectorAll("[data-theme-choice]").forEach(button=>button.classList.toggle("selected",button.dataset.themeChoice===theme));
     }
+    setCustomPreview();
     const savedTheme = localStorage.getItem(KEYS.theme) || "purple";
     applyTheme(savedTheme);
 
@@ -847,7 +910,7 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.7.0";
+const APP_VERSION="1.7.1";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
