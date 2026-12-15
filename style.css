@@ -17,7 +17,7 @@ body[data-theme="gold"] { --bg:#302718; --surface:#49381f; --surface-2:#594628; 
 body { margin:0; background:var(--bg); color:var(--text); font-family:Tahoma, Arial, sans-serif; transition:background .2s,color .2s; }
 button,input,textarea,select { font:inherit; }
 button { cursor:pointer; }
-.app { width:min(1120px, calc(100% - 32px)); margin:28px auto 20px; }
+.app { width:min(1120px, calc(100% - 32px)); margin:28px auto 20px; padding-bottom:105px; }
 .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
 .eyebrow { margin:0 0 7px; color:var(--muted); font-size:12px; }
 h1 { margin:0; font-size:27px; letter-spacing:-.5px; }
@@ -472,3 +472,51 @@ button:active { transform:scale(.97); }
 .custom-theme-preview[data-base="dark"] .custom-preview-strip{background:#1c1e27;color:#f5f6ff;border-color:#34394d}
 .custom-theme-preview[data-base="light"] .custom-preview-strip{background:#fff;color:#20242a}
 @media(max-width:420px){.custom-theme-options.accent-color-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* نسخه 1.8.0 */
+body.has-custom-background { position:relative; isolation:isolate; }
+body.has-custom-background:before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:var(--custom-background-image); background-position:center; background-size:cover; background-repeat:no-repeat; opacity:var(--background-image-opacity,.18); }
+body[data-card-style="soft"] .panel, body[data-card-style="soft"] .progress-card, body[data-card-style="soft"] .date-card, body[data-card-style="soft"] .stat-card { border-radius:19px; box-shadow:0 12px 30px rgba(0,0,0,.20); }
+body[data-card-style="round"] .panel, body[data-card-style="round"] .progress-card, body[data-card-style="round"] .date-card, body[data-card-style="round"] .stat-card { border-radius:29px; box-shadow:0 15px 34px rgba(0,0,0,.23); }
+body[data-card-style="sharp"] .panel, body[data-card-style="sharp"] .progress-card, body[data-card-style="sharp"] .date-card, body[data-card-style="sharp"] .stat-card { border-radius:10px; box-shadow:0 7px 18px rgba(0,0,0,.16); }
+.panel,.progress-card,.date-card,.stat-card { backdrop-filter:blur(8px); }
+.background-upload-label { display:block; text-align:center; cursor:pointer; }
+.card-style-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:9px 0 15px; }
+.card-style-options button { border:1px solid var(--border); background:var(--surface-2); color:var(--text); padding:10px 5px; border-radius:12px; font-size:11px; }
+.card-style-options button.selected { border:2px solid var(--primary); color:var(--primary); font-weight:700; }
+.task-item.is-overdue { padding:17px 15px; min-height:82px; transform:scale(1.012); transform-origin:center; box-shadow:0 7px 18px rgba(0,0,0,.13); }
+.overdue-action { color:var(--primary); font-weight:bold; font-size:17px; }
+.weekly-report-entry { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:28px 0 30px; padding:16px 19px; }
+.weekly-report-entry strong,.weekly-report-entry small { display:block; }
+.weekly-report-entry strong { font-size:12px; }
+.weekly-report-entry small { color:var(--muted); font-size:10px; margin-top:4px; }
+.weekly-report-entry .text-btn { white-space:nowrap; font-size:12px; padding:9px 12px; margin-top:0; border-radius:10px; background:var(--surface-2); }
+.report-modal { width:min(540px,100%); }
+.report-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:14px 0; }
+.report-stats div { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px 5px; text-align:center; }
+.report-stats strong,.report-stats small { display:block; }
+.report-stats strong { color:var(--primary); font-size:18px; }
+.report-stats small { color:var(--muted); font-size:9px; margin-top:4px; }
+.report-summary { background:var(--surface-2); padding:12px; border-radius:12px; font-size:11px; line-height:2.2; }
+.report-chart { display:grid; grid-template-columns:repeat(7,1fr); gap:7px; height:150px; margin:18px 0 8px; align-items:end; }
+.report-day { display:flex; flex-direction:column; align-items:center; justify-content:end; height:100%; gap:4px; }
+.report-bar-wrap { height:105px; width:100%; display:flex; align-items:end; background:var(--soft); border-radius:8px; overflow:hidden; }
+.report-bar-wrap i { display:block; width:100%; background:var(--primary); border-radius:8px 8px 0 0; min-height:3px; }
+.report-day small,.report-day b { font-size:9px; color:var(--muted); }
+.archive-report-item { width:100%; display:block; text-align:right; border:1px solid var(--border); background:var(--surface-2); color:var(--text); padding:13px; border-radius:12px; margin:8px 0; }
+.archive-report-item strong,.archive-report-item small { display:block; }
+.archive-report-item small { color:var(--muted); font-size:10px; margin-top:5px; }
+@media(max-width:420px){.report-stats{grid-template-columns:repeat(2,1fr)}.weekly-report-entry{align-items:flex-start;flex-direction:column}.weekly-report-entry .text-btn{align-self:flex-start}}
+
+/* لایه‌بندی پس‌زمینه بدون تغییر position اجزای شناور و پنجره‌ها */
+body.has-custom-background > .app { position:relative; z-index:1; }
+body.has-custom-background > .floating-player { position:fixed; z-index:30; }
+body.has-custom-background > .modal-backdrop { position:fixed; z-index:60; }
+body.has-custom-background > .app-toast { position:fixed; z-index:80; }
+
+/* نسخه 1.8.1: گروه‌بندی تنظیمات ظاهری و فاصله‌بندی گزارش */
+.settings-main-title { font-size:16px; margin:0 0 8px; padding:11px 12px; border-radius:12px; color:var(--primary); background:var(--surface-2); }
+.settings-appearance-group { display:block; }
+.weekly-report-entry { position:relative; z-index:1; }
+@media(max-width:420px){.weekly-report-entry{align-items:center;flex-direction:row}.weekly-report-entry .text-btn{align-self:center}}

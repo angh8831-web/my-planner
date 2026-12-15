@@ -175,9 +175,13 @@
       </aside>
     </main>
 
+    <section class="panel weekly-report-entry" id="weeklyReportEntry">
+      <div><strong>📊 گزارش هفتگی</strong><small>مرور عملکرد هفته‌ی گذشته</small></div>
+      <button type="button" id="openReportArchive" class="text-btn">آرشیو گزارش‌ها ↗</button>
+    </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.7.2</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.1</strong></div>
     </footer>
   </div>
 
@@ -226,6 +230,9 @@
   <div class="modal-backdrop" id="settingsModal">
     <section class="modal">
       <div class="modal-head"><h2>تنظیمات</h2><button class="close-btn" data-close="settingsModal">×</button></div>
+      <section class="settings-group settings-appearance-group">
+      <h3 class="settings-main-title">🎨 تنظیمات ظاهری</h3>
+      <p class="muted small-text">تمام گزینه‌های مربوط به ظاهر برنامه از این قسمت قابل تغییر هستند.</p>
       <label>انتخاب قالب رنگی</label>
       <p class="muted small-text">اول رنگ هر قالب رو ببین، بعد روی قالب دلخواهت بزن.</p>
       <div class="theme-gallery" id="themeGallery">
@@ -271,6 +278,20 @@
         <button type="button" class="primary-btn" id="saveCustomThemeBtn">ذخیره و اعمال رنگ‌بندی</button>
         <p class="muted small-text" id="customThemeHint" aria-live="polite">انتخاب‌ها را تغییر بده و سپس ذخیره کن.</p>
       </div>
+      <div class="settings-divider"></div>
+      <h3 class="settings-subtitle">🖼️ تصویر پس‌زمینه</h3>
+      <p class="muted small-text">تصویر فقط روی همین دستگاه ذخیره می‌شود. برای خوانایی، کارت‌ها و کادرها سطح جداگانه دارند.</p>
+      <label for="backgroundImageInput" class="secondary-btn background-upload-label">انتخاب تصویر از دستگاه</label>
+      <input id="backgroundImageInput" type="file" accept="image/*" hidden>
+      <label for="backgroundOpacity">شفافیت تصویر: <strong id="backgroundOpacityValue">18٪</strong></label>
+      <input id="backgroundOpacity" type="range" min="5" max="75" value="18">
+      <button class="text-btn" id="removeBackgroundImage" type="button">حذف تصویر پس‌زمینه</button>
+      <div class="settings-divider"></div>
+      <h3 class="settings-subtitle">▢ شکل کارت‌ها</h3>
+      <div class="card-style-options">
+        <button type="button" data-card-style="soft">گوشه‌گرد</button>
+        <button type="button" data-card-style="round">گردتر</button>
+      </div>
       <label for="deviceSelect">نمایش مناسب دستگاه</label>
       <select id="deviceSelect">
         <option value="auto">خودکار</option>
@@ -278,6 +299,7 @@
         <option value="laptop">لپ‌تاپ</option>
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
+      </section>
       <div class="settings-divider"></div>
       <h3 class="settings-subtitle">راهنمای سایت</h3>
       <button class="secondary-btn" id="openGuideBtn" type="button">📖 نمایش دوباره‌ی راهنمای خوش‌آمدگویی</button>
@@ -286,7 +308,7 @@
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.7.2</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.1</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -294,21 +316,33 @@
   <div class="modal-backdrop" id="updateModal"><section class="modal update-modal">
     <div class="modal-head"><h2>نسخه جدید آماده است</h2><button class="close-btn" id="updateCloseBtn" type="button">×</button></div>
     <p class="muted">یک به‌روزرسانی جدید برای برنامه‌ریز من منتشر شده است.</p>
-    <div class="update-version-row"><span>نسخه فعلی</span><strong id="currentVersionLabel">1.7.0</strong></div>
+    <div class="update-version-row"><span>نسخه فعلی</span><strong id="currentVersionLabel">1.7.2</strong></div>
     <div class="update-version-row"><span>نسخه جدید</span><strong id="newVersionLabel">نسخه جدید</strong></div>
     <button class="primary-btn" id="applyUpdateBtn" type="button">به‌روزرسانی</button><button class="secondary-btn" id="laterUpdateBtn" type="button">فعلاً نه</button>
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۷.۲</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۱</h2></div>
     <p class="muted">این‌ها تغییراتی هستند که در این نسخه اضافه شده‌اند:</p>
     <ul class="release-notes-list">
-      <li>نمایش تغییرات نسخه اصلاح شد تا فقط موارد مربوط به همین نسخه نشان داده شوند.</li>
-      <li>مقدار اولیه هر سه بخش تایمر تمرکز در حالت عادی همیشه صفر است؛ تایمرِ در حال اجرا همچنان حفظ می‌شود.</li>
-      <li>دکمه‌های انتخاب رنگ اصلی و رنگ دوم مرتب و هم‌اندازه شدند و انتخاب فعال واضح‌تر نمایش داده می‌شود.</li>
-      <li>پیش‌نمایش رنگ‌بندی ساده‌تر شد؛ متن‌های نامرتبط و دکمه نمونه حذف شدند.</li>
+      <li>امکان انتخاب تصویر پس‌زمینه، تنظیم شفافیت و حذف آن اضافه شد.</li>
+      <li>دو مدل شکل کارت و سایه‌های هماهنگ در تنظیمات ظاهری قرار گرفت.</li>
+      <li>گزارش هفتگی با آمار کارها، نمودار فعالیت و آرشیو گزارش‌های قبلی اضافه شد.</li>
+      <li>برنامه‌های عقب‌افتاده کمی بزرگ‌تر دیده می‌شوند و امکان انجام، انتقال یا حذف آن‌ها وجود دارد.</li>
+      <li>چیدمان پنجره‌های شناور هنگام انتخاب تصویر پس‌زمینه اصلاح شد.</li>
+      <li>محدوده شفافیت تصویر پس‌زمینه از ۵ تا ۷۵ درصد افزایش یافت.</li>
+      <li>فاصله بخش گزارش هفتگی و دکمه آرشیو آن بهبود پیدا کرد.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
+  </section></div>
+  <div class="modal-backdrop" id="weeklyReportModal"><section class="modal report-modal">
+    <div class="modal-head"><h2 id="weeklyReportTitle">گزارش هفتگی</h2><button class="close-btn" data-close="weeklyReportModal">×</button></div>
+    <div id="weeklyReportContent"></div>
+    <button class="primary-btn" data-close="weeklyReportModal">متوجه شدم</button>
+  </section></div>
+  <div class="modal-backdrop" id="reportArchiveModal"><section class="modal report-modal">
+    <div class="modal-head"><h2>آرشیو گزارش‌های هفتگی</h2><button class="close-btn" data-close="reportArchiveModal">×</button></div>
+    <div id="reportArchiveList"></div>
   </section></div>
   <div class="modal-backdrop" id="connectionModal">
     <section class="modal connection-modal">
@@ -444,7 +478,8 @@
       });
       $("taskList").innerHTML = filtered.map(task => {
         const folder = folders.find(f => f.id === task.folder);
-        return `<article class="task-item ${task.done ? "is-done" : ""}">
+        const overdue = !task.done && task.date && task.date < localDateKey(new Date());
+        return `<article class="task-item ${task.done ? "is-done" : ""} ${overdue ? "is-overdue" : ""}">
           <label class="check-wrap"><input type="checkbox" data-toggle="${safeText(task.id)}" ${task.done ? "checked" : ""}><span class="custom-check"></span></label>
           <div class="task-content">
             <div class="task-title">${safeText(task.title)}</div>
@@ -452,6 +487,7 @@
             ${task.note ? `<div class="task-note">📝 ${safeText(task.note)}</div>` : ""}
           </div>
           <div class="task-actions">
+            ${overdue ? `<button class="mini-btn overdue-action" data-overdue-done="${safeText(task.id)}" title="انجام شد">✓</button><button class="mini-btn overdue-action" data-overdue-move="${safeText(task.id)}" title="انتقال به فردا">↪</button>` : ""}
             <button class="mini-btn" data-edit="${safeText(task.id)}" title="ویرایش">✏️</button>
             <button class="mini-btn" data-delete="${safeText(task.id)}" title="حذف">🗑️</button>
           </div>
@@ -509,6 +545,18 @@
       saveAll(); renderAll(); showToast(task.done ? "آفرین! برنامه انجام شد ✓" : "وضعیت برنامه به‌روزرسانی شد");
     });
     $("taskList").addEventListener("click", e => {
+      const overdueDoneId = e.target.closest("[data-overdue-done]")?.dataset.overdueDone;
+      const overdueMoveId = e.target.closest("[data-overdue-move]")?.dataset.overdueMove;
+      if (overdueDoneId) {
+        const task = tasks.find(t => t.id === overdueDoneId);
+        if (task && !task.done) { task.done = true; task.doneAt = new Date().toISOString(); history.push({taskId:task.id,title:task.title,at:task.doneAt}); saveAll(); renderAll(); showToast("برنامه انجام‌شده ثبت شد ✓"); }
+        return;
+      }
+      if (overdueMoveId) {
+        const task = tasks.find(t => t.id === overdueMoveId);
+        if (task) { const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1); task.date = localDateKey(tomorrow); saveAll(); renderAll(); showToast("برنامه به فردا منتقل شد."); }
+        return;
+      }
       const editId = e.target.closest("[data-edit]")?.dataset.edit;
       const deleteId = e.target.closest("[data-delete]")?.dataset.delete;
       if (editId) {
@@ -911,12 +959,106 @@
     const savedTheme = localStorage.getItem(KEYS.theme) || "purple";
     applyTheme(savedTheme);
 
+    // امکانات نسخه 1.8.0: ظاهر، گزارش هفتگی و برنامه‌های عقب‌افتاده
+    function localDateKey(date) {
+      const y=date.getFullYear(), m=String(date.getMonth()+1).padStart(2,"0"), d=String(date.getDate()).padStart(2,"0");
+      return `${y}-${m}-${d}`;
+    }
+    const BG_KEY="myPlannerBackgroundImage", BG_OPACITY_KEY="myPlannerBackgroundOpacity", CARD_STYLE_KEY="myPlannerCardStyle";
+    function applyBackgroundSettings(){
+      const image=localStorage.getItem(BG_KEY), opacity=Number(localStorage.getItem(BG_OPACITY_KEY)||18);
+      document.documentElement.style.setProperty("--background-image-opacity",String(opacity/100));
+      document.body.classList.toggle("has-custom-background",!!image);
+      document.documentElement.style.setProperty("--custom-background-image",image?`url("${image}")`:"none");
+      $("backgroundOpacity").value=String(opacity); $("backgroundOpacityValue").textContent=opacity+"٪";
+      let style=localStorage.getItem(CARD_STYLE_KEY)||"soft";
+      if(style==="sharp"){style="soft";safeStorageSet(CARD_STYLE_KEY,style);}
+      document.body.dataset.cardStyle=style;
+      document.querySelectorAll("[data-card-style]").forEach(b=>b.classList.toggle("selected",b.dataset.cardStyle===style));
+    }
+    $("backgroundImageInput").addEventListener("change",event=>{
+      const file=event.target.files&&event.target.files[0]; if(!file)return;
+      if(!file.type.startsWith("image/")){showToast("لطفاً یک تصویر انتخاب کن.");return;}
+      const reader=new FileReader(); reader.onload=()=>{
+        const img=new Image(); img.onload=()=>{
+          const scale=Math.min(1,1600/Math.max(img.width,img.height)); const canvas=document.createElement("canvas");
+          canvas.width=Math.round(img.width*scale); canvas.height=Math.round(img.height*scale);
+          canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+          const data=canvas.toDataURL("image/jpeg",0.78);
+          if(!safeStorageSet(BG_KEY,data)){alert("ذخیره تصویر ممکن نشد؛ حجم تصویر زیاد است یا فضای مرورگر کافی نیست.");return;}
+          applyBackgroundSettings(); showToast("تصویر پس‌زمینه ذخیره شد ✓");
+        }; img.src=reader.result;
+      }; reader.readAsDataURL(file);
+    });
+    $("backgroundOpacity").addEventListener("input",e=>{safeStorageSet(BG_OPACITY_KEY,e.target.value);applyBackgroundSettings();});
+    $("removeBackgroundImage").addEventListener("click",()=>{localStorage.removeItem(BG_KEY);$("backgroundImageInput").value="";applyBackgroundSettings();showToast("تصویر پس‌زمینه حذف شد.");});
+    document.querySelectorAll("[data-card-style]").forEach(button=>button.addEventListener("click",()=>{safeStorageSet(CARD_STYLE_KEY,button.dataset.cardStyle);applyBackgroundSettings();}));
+    applyBackgroundSettings();
+
+    const ACTIVITY_KEY="myPlannerDailyActivity", REPORTS_KEY="myPlannerWeeklyReports";
+    let dailyActivity=read(ACTIVITY_KEY,{}), weeklyReports=read(REPORTS_KEY,{});
+    if(!dailyActivity||typeof dailyActivity!=="object")dailyActivity={};
+    if(!weeklyReports||typeof weeklyReports!=="object")weeklyReports={};
+    let lastActivityTick=Date.now();
+    let activityVisible=document.visibilityState==="visible" && document.hasFocus();
+    function recordActiveTime(){
+      const now=Date.now(), elapsed=Math.min(60000,Math.max(0,now-lastActivityTick)); lastActivityTick=now;
+      if(!activityVisible||!elapsed)return;
+      const key=localDateKey(new Date()); dailyActivity[key]=(dailyActivity[key]||0)+elapsed;
+      safeStorageSet(ACTIVITY_KEY,JSON.stringify(dailyActivity));
+    }
+    setInterval(recordActiveTime,30000);
+    document.addEventListener("visibilitychange",()=>{recordActiveTime();activityVisible=document.visibilityState==="visible"&&document.hasFocus();lastActivityTick=Date.now();});
+    window.addEventListener("focus",()=>{recordActiveTime();activityVisible=document.visibilityState==="visible";lastActivityTick=Date.now();});
+    window.addEventListener("blur",()=>{recordActiveTime();activityVisible=false;lastActivityTick=Date.now();});
+    window.addEventListener("beforeunload",recordActiveTime);
+    function weekStartSaturday(date){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());const diff=(d.getDay()+1)%7;d.setDate(d.getDate()-diff);return d;}
+    function dateKeyFromDate(d){return localDateKey(d);}
+    function getWeekReport(start){
+      const end=new Date(start);end.setDate(end.getDate()+6);
+      const keys=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(d.getDate()+i);keys.push(dateKeyFromDate(d));}
+      const weekTasks=tasks.filter(t=>{
+        const created=(t.createdAt||"").slice(0,10);
+        return (t.date&&t.date>=keys[0]&&t.date<=keys[6])||(created>=keys[0]&&created<=keys[6]);
+      });
+      const done=weekTasks.filter(t=>t.done && ((t.doneAt||"").slice(0,10)>=keys[0]&&(t.doneAt||"").slice(0,10)<=keys[6])).length, total=weekTasks.length;
+      const minutes=keys.map(k=>Math.round((dailyActivity[k]||0)/60000));
+      const activeIndex=minutes.indexOf(Math.max(...minutes));
+      const weekdays=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+      return {id:keys[0],start:keys[0],end:keys[6],total,done,pending:total-done,percent:total?Math.round(done/total*100):0,minutes,totalMinutes:minutes.reduce((a,b)=>a+b,0),activeDay:Math.max(...minutes)>0?weekdays[activeIndex]:"—",weekdays};
+    }
+    function reportMarkup(report){
+      const max=Math.max(1,...report.minutes);
+      return `<div class="report-stats"><div><strong>${faNumber(report.total)}</strong><small>کل برنامه‌ها</small></div><div><strong>${faNumber(report.done)}</strong><small>انجام‌شده</small></div><div><strong>${faNumber(report.pending)}</strong><small>انجام‌نشده</small></div><div><strong>${faNumber(report.percent)}٪</strong><small>درصد پیشرفت</small></div></div>
+      <div class="report-summary">مدت حضور ثبت‌شده: <b>${faNumber(Math.floor(report.totalMinutes/60))} ساعت و ${faNumber(report.totalMinutes%60)} دقیقه</b><br>فعال‌ترین روز: <b>${report.activeDay}</b></div>
+      <div class="report-chart">${report.minutes.map((m,i)=>`<div class="report-day"><div class="report-bar-wrap"><i style="height:${Math.max(3,m/max*100)}%"></i></div><small>${report.weekdays[i].slice(0,3)}</small><b>${faNumber(m)}د</b></div>`).join("")}</div>
+      <p class="muted small-text">${report.total===0?"این هفته برنامه‌ای با تاریخ مشخص ثبت نشده است.":report.percent>=75?"پیشرفت خوبی داشتی؛ همین روند را ادامه بده.":report.percent>=40?"بخشی از برنامه‌ها انجام شده‌اند؛ برای هفته بعد کمی منظم‌تر پیش برو.":"این هفته فرصت داری برنامه‌ها را ساده‌تر و قابل‌اجراتر بچینی."}</p>`;
+    }
+    function showWeeklyReport(report){$("weeklyReportTitle").textContent=`گزارش هفته ${formatDate(report.start)} تا ${formatDate(report.end)}`;$("weeklyReportContent").innerHTML=reportMarkup(report);openModal("weeklyReportModal");}
+    function checkWeeklyReport(){
+      const today=new Date(), currentStart=weekStartSaturday(today), previousStart=new Date(currentStart);previousStart.setDate(previousStart.getDate()-7);
+      const prevKey=dateKeyFromDate(previousStart);
+      if(today.getDay()!==5&&!weeklyReports[prevKey]){const report=getWeekReport(previousStart);weeklyReports[prevKey]=report;safeStorageSet(REPORTS_KEY,JSON.stringify(weeklyReports));showWeeklyReport(report);}
+    }
+    function renderReportArchive(){
+      const reports=Object.values(weeklyReports).sort((a,b)=>b.start.localeCompare(a.start));
+      $("reportArchiveList").innerHTML=reports.length?reports.map((r,i)=>`<button class="archive-report-item" data-open-report="${safeText(r.id)}"><strong>هفته ${formatDate(r.start)} تا ${formatDate(r.end)}</strong><small>${faNumber(r.done)} از ${faNumber(r.total)} برنامه انجام‌شده · ${faNumber(r.percent)}٪ پیشرفت</small></button>`).join(""):'<p class="muted small-text">هنوز گزارشی در آرشیو وجود ندارد. گزارش هر هفته پس از پایان جمعه ساخته می‌شود.</p>';
+    }
+    $("openReportArchive").addEventListener("click",()=>{renderReportArchive();openModal("reportArchiveModal");});
+    $("reportArchiveList").addEventListener("click",e=>{const id=e.target.closest("[data-open-report]")?.dataset.openReport;if(id&&weeklyReports[id]){closeModal("reportArchiveModal");showWeeklyReport(weeklyReports[id]);}});
+    checkWeeklyReport();
+    // اگر سایت در جمعه باز باشد، پس از شروع شنبه گزارش هفته‌ی پایان‌یافته ساخته شود.
+    if(new Date().getDay()===5){
+      const now=new Date(), nextDay=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,2);
+      setTimeout(checkWeeklyReport,Math.max(1000,nextDay-now));
+    }
+
     updateDateCard();
     renderAll();
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.7.2";
+const APP_VERSION="1.8.1";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
