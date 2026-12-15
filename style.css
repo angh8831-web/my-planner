@@ -453,3 +453,22 @@ button:active { transform:scale(.97); }
 .custom-theme-preview[data-base="dark"] .custom-preview-top{background:#08090b}
 .custom-theme-preview[data-base="dark"] .custom-preview-field{background:#1c1e27;border-color:#34394d;color:#f5f6ff}
 .custom-theme-preview[data-base="light"]{background:#f4f5f7;color:#20242a}
+
+
+/* نسخه 1.7.2: مرتب‌سازی انتخابگرهای رنگ و پیش‌نمایش */
+.custom-theme-options{display:grid;align-items:stretch;justify-items:stretch;gap:9px}
+.custom-theme-options.base-color-options{grid-template-columns:repeat(2,minmax(0,1fr));max-width:330px;margin-inline:auto}
+.custom-theme-options.accent-color-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+.custom-color-option{min-height:76px;justify-content:center;flex-direction:column;gap:7px;padding:9px 5px;text-align:center;font-size:11px;cursor:pointer}
+.custom-color-option i{width:25px;height:25px;border-radius:50%;flex:none}
+.custom-color-option span{display:block}
+.custom-color-option.selected{padding:8px 4px;outline:2px solid var(--primary);outline-offset:1px}
+.custom-theme-preview{background:#f4f5f7;color:#20242a}
+.custom-preview-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.custom-preview-field{min-height:72px;justify-content:center}
+.custom-preview-field i{width:58%;height:6px}
+.custom-preview-strip{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--preview-accent);border-radius:9px;font-size:10px}
+.custom-preview-strip i{height:7px;flex:1;border-radius:8px;background:var(--preview-accent)}
+.custom-theme-preview[data-base="dark"] .custom-preview-strip{background:#1c1e27;color:#f5f6ff;border-color:#34394d}
+.custom-theme-preview[data-base="light"] .custom-preview-strip{background:#fff;color:#20242a}
+@media(max-width:420px){.custom-theme-options.accent-color-options{grid-template-columns:repeat(2,minmax(0,1fr))}}

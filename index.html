@@ -177,7 +177,7 @@
 
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.7.1</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.7.2</strong></div>
     </footer>
   </div>
 
@@ -246,23 +246,27 @@
         <p class="muted small-text">پس‌زمینه و رنگ دوم را انتخاب کن و پیش‌نمایش را ببین.</p>
         <div class="custom-theme-group">
           <strong>رنگ اصلی و پس‌زمینه</strong>
-          <div class="custom-theme-options" id="baseColorOptions">
-            <button type="button" class="custom-color-option" data-base-color="dark"><i style="background:#171717"></i>مشکی</button>
-            <button type="button" class="custom-color-option" data-base-color="light"><i style="background:#fff;border:1px solid #bbb"></i>سفید</button>
+          <div class="custom-theme-options base-color-options" id="baseColorOptions">
+            <button type="button" class="custom-color-option" data-base-color="dark"><i style="background:#171717"></i><span>مشکی</span></button>
+            <button type="button" class="custom-color-option" data-base-color="light"><i style="background:#fff;border:1px solid #bbb"></i><span>سفید</span></button>
           </div>
         </div>
         <div class="custom-theme-group">
           <strong>رنگ دوم</strong>
-          <div class="custom-theme-options" id="accentColorOptions">
-            <button type="button" class="custom-color-option" data-accent-color="red"><i style="background:#dc4545"></i>قرمز</button>
-            <button type="button" class="custom-color-option" data-accent-color="blue"><i style="background:#3478d4"></i>آبی</button>
-            <button type="button" class="custom-color-option" data-accent-color="green"><i style="background:#279b70"></i>سبز</button>
-            <button type="button" class="custom-color-option" data-accent-color="purple"><i style="background:#8b62c7"></i>بنفش</button>
+          <div class="custom-theme-options accent-color-options" id="accentColorOptions">
+            <button type="button" class="custom-color-option" data-accent-color="red"><i style="background:#dc4545"></i><span>قرمز</span></button>
+            <button type="button" class="custom-color-option" data-accent-color="blue"><i style="background:#3478d4"></i><span>آبی</span></button>
+            <button type="button" class="custom-color-option" data-accent-color="green"><i style="background:#279b70"></i><span>سبز</span></button>
+            <button type="button" class="custom-color-option" data-accent-color="purple"><i style="background:#8b62c7"></i><span>بنفش</span></button>
           </div>
         </div>
-        <div class="custom-theme-preview" id="customThemePreview">
-          <div class="custom-preview-top"><b>برنامه‌ریز من</b><span>پیش‌نمایش</span></div>
-          <div class="custom-preview-content"><div class="custom-preview-field"><b>کارهای امروز</b><span>۳ از ۵</span><i></i></div><div class="custom-preview-field"><b>تایمر تمرکز</b><span>۰۰:۰۰:۰۰</span><i></i></div><button type="button" tabindex="-1">دکمه نمونه</button></div>
+        <div class="custom-theme-preview" id="customThemePreview" aria-label="پیش‌نمایش ترکیب رنگ انتخاب‌شده">
+          <div class="custom-preview-top"><b>برنامه‌ریز من</b><span>پیش‌نمایش رنگ‌ها</span></div>
+          <div class="custom-preview-content">
+            <div class="custom-preview-field"><b>نمونه کادر</b><span>ظاهر فیلدها</span><i></i></div>
+            <div class="custom-preview-field"><b>نمونه نوار</b><span>رنگ جزئیات</span><i></i></div>
+            <div class="custom-preview-strip"><span>نوار رنگی</span><i></i></div>
+          </div>
         </div>
         <button type="button" class="primary-btn" id="saveCustomThemeBtn">ذخیره و اعمال رنگ‌بندی</button>
         <p class="muted small-text" id="customThemeHint" aria-live="polite">انتخاب‌ها را تغییر بده و سپس ذخیره کن.</p>
@@ -282,7 +286,7 @@
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.7.1</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.7.2</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -296,18 +300,13 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۷.۱</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۷.۲</h2></div>
     <p class="muted">این‌ها تغییراتی هستند که در این نسخه اضافه شده‌اند:</p>
     <ul class="release-notes-list">
-      <li>پنل تایمر و کرنومتر جمع‌وجورتر شد تا فضای کمتری از صفحه بگیرد.</li>
-      <li>برای کارت‌ها، دکمه‌ها و تغییر وضعیت انجام کارها، حرکت‌های کوتاه و ملایم اضافه شد.</li>
-      <li>باز و بسته‌شدن پنجره‌ها نرم‌تر و هماهنگ‌تر شد.</li>
-      <li>نمایش پیشرفت تایمر با حرکت نرم‌تری به‌روزرسانی می‌شود.</li>
-      <li>سایه‌ها، گوشه‌ها و فاصله‌ها برای ظاهر دوستانه‌تر و مرتب‌تر تنظیم شدند.</li>
-      <li>پیام‌های کوتاه و ظریف برای بازخورد عملیات اضافه شدند.</li>
-      <li>حرکت‌ها سبک نگه داشته شدند و در تنظیمات کاهش حرکت دستگاه غیرفعال یا محدود می‌شوند.</li>
-      <li>زمان پیش‌فرض تایمر تمرکز به صفر تغییر کرد؛ برای شروع باید زمان دلخواهت را وارد کنی.</li>
-      <li>امکان ساخت رنگ‌بندی سفارشی با انتخاب پس‌زمینه مشکی یا سفید و رنگ دوم قرمز، آبی، سبز یا بنفش اضافه شد.</li>
+      <li>نمایش تغییرات نسخه اصلاح شد تا فقط موارد مربوط به همین نسخه نشان داده شوند.</li>
+      <li>مقدار اولیه هر سه بخش تایمر تمرکز در حالت عادی همیشه صفر است؛ تایمرِ در حال اجرا همچنان حفظ می‌شود.</li>
+      <li>دکمه‌های انتخاب رنگ اصلی و رنگ دوم مرتب و هم‌اندازه شدند و انتخاب فعال واضح‌تر نمایش داده می‌شود.</li>
+      <li>پیش‌نمایش رنگ‌بندی ساده‌تر شد؛ متن‌های نامرتبط و دکمه نمونه حذف شدند.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -673,21 +672,28 @@
     }));
     document.querySelectorAll("[data-timer-view]").forEach(btn => btn.addEventListener("click", () => timerSetView(btn.dataset.timerView)));
     const savedTimer = read(TIMER_KEY, null);
-    if (savedTimer) {
-      timerDuration = Number(savedTimer.duration) || timerDuration;
-      timerRemaining = Number(savedTimer.remaining) || 0;
-      if (savedTimer.running && savedTimer.endAt) {
-        timerEndAt = Number(savedTimer.endAt);
-        timerRunning = timerEndAt > Date.now();
-        if (timerRunning) timerRemaining = timerEndAt - Date.now();
-        else { timerRemaining = 0; timerFinished = true; $("timerStatus").textContent = "زمان تایمر تمام شده است."; }
-      }
-      if (!timerRunning) {
+    if (savedTimer && savedTimer.running && savedTimer.endAt) {
+      // فقط تایمرِ در حال اجرا پس از بارگذاری دوباره ادامه پیدا می‌کند.
+      timerDuration = Math.max(0, Number(savedTimer.duration) || 0);
+      timerRemaining = Math.max(0, Number(savedTimer.remaining) || 0);
+      timerEndAt = Number(savedTimer.endAt);
+      timerRunning = timerEndAt > Date.now();
+      if (timerRunning) {
+        timerRemaining = timerEndAt - Date.now();
         const total = Math.floor(timerDuration / 1000);
         $("timerHours").value = Math.floor(total / 3600);
         $("timerMinutes").value = Math.floor((total % 3600) / 60);
         $("timerSeconds").value = total % 60;
+      } else {
+        timerDuration = 0; timerRemaining = 0; timerEndAt = null; timerFinished = false;
+        $("timerHours").value = "0"; $("timerMinutes").value = "0"; $("timerSeconds").value = "0";
+        timerSave();
       }
+    } else {
+      // زمان‌های تنظیم‌شده قدیمی نباید مقدار پیش‌فرض جدید را تغییر دهند.
+      timerDuration = 0; timerRemaining = 0; timerEndAt = null; timerRunning = false; timerFinished = false;
+      $("timerHours").value = "0"; $("timerMinutes").value = "0"; $("timerSeconds").value = "0";
+      timerSave();
     }
     timerSetView(timerView); timerRender();
     if (timerRunning) { $("timerStatus").textContent = "تایمر در حال اجراست."; timerInterval = setInterval(timerTick, 200); }
@@ -910,7 +916,7 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.7.1";
+const APP_VERSION="1.7.2";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
