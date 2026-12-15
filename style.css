@@ -388,3 +388,46 @@ input,textarea,select{border-radius:15px} select{appearance:none;-webkit-appeara
 .release-notes-list{padding-right:22px;margin:15px 0 20px;display:grid;gap:10px;color:var(--text);font-size:12px;line-height:1.9}
 .release-notes-list li::marker{color:var(--primary)}
 @media(max-width:600px){.timer-switcher-panel{padding:15px}.timer-switcher-tab{font-size:11px;padding:10px 5px}.timer-switcher-hint{font-size:8px}}
+
+
+/* نسخه 1.7.0: ظاهر نرم و دوستانه با حرکت‌های سبک */
+@property --timer-progress { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+:root { --shadow:0 10px 28px rgba(0,0,0,.18); }
+.panel,.progress-card,.date-card,.stat-card { border-radius:21px; }
+.task-item,.folder-item,.stopwatch-lap { border-radius:15px; transition:transform .18s ease, border-color .18s ease, background-color .18s ease; }
+.task-item { animation:card-arrive .22s ease both; }
+.task-item.is-done { border-color:rgba(120,210,160,.28); }
+.task-item.is-done .custom-check { animation:check-pop .2s ease-out; }
+button { transition:transform .16s ease, background-color .16s ease, border-color .16s ease, color .16s ease; }
+button:active { transform:scale(.97); }
+.icon-btn:hover,.mini-btn:hover,.filter-btn:hover,.folder-item:hover { transform:translateY(-2px); }
+.task-item:hover { transform:translateY(-2px); border-color:var(--primary); }
+.primary-btn:hover,.secondary-btn:hover,.small-primary:hover { transform:translateY(-1px); }
+.modal-backdrop.show .modal { animation:modal-arrive .2s ease-out both; }
+.modal-backdrop.show { animation:backdrop-arrive .18s ease-out both; }
+.timer-switcher-panel { padding:16px; }
+.timer-circle { transition:--timer-progress .22s linear; }
+.timer-switcher-nav { margin-bottom:11px; }
+.timer-display-area { min-height:158px; padding:5px; }
+.timer-digital { font-size:clamp(31px,6vw,47px); }
+.timer-circle { width:160px; height:160px; }
+.timer-circle:before { inset:10px; }
+.timer-circle strong { font-size:22px; }
+.timer-view-options { margin:11px 0 8px; }
+.timer-view-btn { padding:7px 11px; }
+.timer-inputs { gap:8px; }
+.timer-inputs input { padding:9px 10px; }
+.timer-status { min-height:22px; }
+.stopwatch-display { padding:14px 8px; font-size:clamp(27px,6vw,40px); border-radius:15px; }
+.timer-switcher-hint { margin-top:8px; }
+.app-toast { position:fixed; z-index:100; left:50%; bottom:24px; max-width:calc(100% - 32px); padding:11px 17px; border:1px solid var(--border); border-radius:14px; background:rgba(var(--glass-rgb),.94); color:var(--text); box-shadow:0 10px 30px rgba(0,0,0,.24); font-size:12px; text-align:center; opacity:0; transform:translate(-50%,12px); pointer-events:none; transition:opacity .18s ease, transform .18s ease; }
+.app-toast.show { opacity:1; transform:translate(-50%,0); }
+@keyframes card-arrive { from { opacity:.65; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+@keyframes check-pop { 50% { transform:scale(1.13); } }
+@keyframes modal-arrive { from { opacity:.75; transform:translateY(8px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes backdrop-arrive { from { opacity:0; } to { opacity:1; } }
+@media (hover:none) { .task-item:hover,.icon-btn:hover,.mini-btn:hover,.filter-btn:hover,.folder-item:hover { transform:none; } }
+@media(max-width:600px) { .timer-switcher-panel { padding:12px; } .timer-display-area { min-height:145px; } .timer-circle { width:148px; height:148px; } .app-toast { bottom:155px; } }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}

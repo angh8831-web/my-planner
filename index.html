@@ -177,7 +177,7 @@
 
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.6.0</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.7.0</strong></div>
     </footer>
   </div>
 
@@ -196,6 +196,7 @@
     <div class="player-progress-row"><span id="musicCurrentTime">00:00</span><input id="musicSeek" type="range" min="0" max="100" value="0"><span id="musicDuration">00:00</span><label class="volume-control" title="بلندی صدا">🔊<input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.8"></label></div>
   </section>
 
+  <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
   <div class="modal-backdrop welcome-backdrop" id="welcomeModal">
     <section class="modal welcome-modal">
       <div class="welcome-intro" id="welcomeIntro">
@@ -255,7 +256,7 @@
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.6.0</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.7.0</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -263,23 +264,22 @@
   <div class="modal-backdrop" id="updateModal"><section class="modal update-modal">
     <div class="modal-head"><h2>نسخه جدید آماده است</h2><button class="close-btn" id="updateCloseBtn" type="button">×</button></div>
     <p class="muted">یک به‌روزرسانی جدید برای برنامه‌ریز من منتشر شده است.</p>
-    <div class="update-version-row"><span>نسخه فعلی</span><strong id="currentVersionLabel">1.6.0</strong></div>
+    <div class="update-version-row"><span>نسخه فعلی</span><strong id="currentVersionLabel">1.7.0</strong></div>
     <div class="update-version-row"><span>نسخه جدید</span><strong id="newVersionLabel">نسخه جدید</strong></div>
     <button class="primary-btn" id="applyUpdateBtn" type="button">به‌روزرسانی</button><button class="secondary-btn" id="laterUpdateBtn" type="button">فعلاً نه</button>
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۶.۰</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۷.۰</h2></div>
     <p class="muted">این‌ها تغییراتی هستند که در این نسخه اضافه شده‌اند:</p>
     <ul class="release-notes-list">
-      <li>ذخیره‌سازی اطلاعات مقاوم‌تر شد و در صورت بروز خطا پیام مناسب نمایش داده می‌شود؛ اطلاعات قبلی حفظ می‌شوند.</li>
-      <li>تایمر تمرکز بهینه شد تا بی‌دلیل چندین بار در ثانیه اطلاعات را در حافظه مرورگر ننویسد.</li>
-      <li>کرنومتر بهینه شد و زمان و دورهای ثبت‌شده پس از تازه‌سازی صفحه نیز حفظ می‌شوند.</li>
-      <li>نمایش تاریخ شمسی پس از پاک‌کردن فرم و هنگام ویرایش برنامه اصلاح شد.</li>
-      <li>از ذخیره‌شدن عنوان خالی یا فقط شامل فاصله جلوگیری می‌شود.</li>
-      <li>ثبت سابقه انجام کارها در برابر رویدادهای تکراری مقاوم‌تر شد.</li>
-      <li>سیستم به‌روزرسانی اصلاح شد؛ نسخه جدید با تأیید کاربر فعال می‌شود و کش قدیمی تا زمان تأیید گزارش حفظ می‌شود.</li>
-      <li>آیکون‌های نصب برنامه برای نسخه‌های مختلف صفحه‌نمایش اضافه شدند.</li>
+      <li>پنل تایمر و کرنومتر جمع‌وجورتر شد تا فضای کمتری از صفحه بگیرد.</li>
+      <li>برای کارت‌ها، دکمه‌ها و تغییر وضعیت انجام کارها، حرکت‌های کوتاه و ملایم اضافه شد.</li>
+      <li>باز و بسته‌شدن پنجره‌ها نرم‌تر و هماهنگ‌تر شد.</li>
+      <li>نمایش پیشرفت تایمر با حرکت نرم‌تری به‌روزرسانی می‌شود.</li>
+      <li>سایه‌ها، گوشه‌ها و فاصله‌ها برای ظاهر دوستانه‌تر و مرتب‌تر تنظیم شدند.</li>
+      <li>پیام‌های کوتاه و ظریف برای بازخورد عملیات اضافه شدند.</li>
+      <li>حرکت‌ها سبک نگه داشته شدند و در تنظیمات کاهش حرکت دستگاه غیرفعال یا محدود می‌شوند.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -450,6 +450,14 @@
     function renderAll() { renderFolders(); renderTasks(); renderHistory(); }
     function openModal(id) { $(id).classList.add("show"); }
     function closeModal(id) { $(id).classList.remove("show"); }
+    let toastTimer;
+    function showToast(message) {
+      const toast = $("appToast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
 
     $("taskDate").value = "";
     $("taskForm").addEventListener("submit", e => {
@@ -457,7 +465,7 @@
       const title = $("taskInput").value.trim();
       if (!title) return;
       tasks.push({ id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), title, date:$("taskDate").value, folder:$("taskFolder").value, note:$("taskNote").value.trim(), done:false, createdAt:new Date().toISOString() });
-      saveAll(); $("taskForm").reset(); updateJalaliHint("taskDate", "taskJalaliDate"); renderAll(); $("taskInput").focus();
+      saveAll(); $("taskForm").reset(); updateJalaliHint("taskDate", "taskJalaliDate"); renderAll(); showToast("برنامه با موفقیت اضافه شد ✓"); $("taskInput").focus();
     });
     $("taskList").addEventListener("change", e => {
       if (!e.target.matches("[data-toggle]")) return;
@@ -471,7 +479,7 @@
       } else {
         task.doneAt = null;
       }
-      saveAll(); renderAll();
+      saveAll(); renderAll(); showToast(task.done ? "آفرین! برنامه انجام شد ✓" : "وضعیت برنامه به‌روزرسانی شد");
     });
     $("taskList").addEventListener("click", e => {
       const editId = e.target.closest("[data-edit]")?.dataset.edit;
@@ -493,7 +501,7 @@
       if (!editedTitle) { alert("لطفاً عنوان برنامه را وارد کن."); $("editTitle").focus(); return; }
       task.title = editedTitle; task.date = $("editDate").value;
       task.folder = $("editFolder").value; task.note = $("editNote").value.trim();
-      saveAll(); renderAll(); closeModal("editModal");
+      saveAll(); renderAll(); closeModal("editModal"); showToast("تغییرات ذخیره شد ✓");
     });
     $("addFolderBtn").addEventListener("click", () => {
       const name = $("folderInput").value.trim(); if (!name) return;
@@ -520,7 +528,7 @@
     $("globalNote").addEventListener("input", () => {
       $("noteSaveHint").textContent = "در حال ذخیره...";
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => { if (safeStorageSet(KEYS.note, $("globalNote").value)) $("noteSaveHint").textContent = "ذخیره شد ✓";
+      saveTimer = setTimeout(() => { if (safeStorageSet(KEYS.note, $("globalNote").value)) { $("noteSaveHint").textContent = "ذخیره شد ✓"; }
       else $("noteSaveHint").textContent = "ذخیره نشد؛ فضای مرورگر را بررسی کن."; }, 350);
     });
     $("clearHistoryBtn").addEventListener("click", () => {
@@ -839,7 +847,7 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.6.0";
+const APP_VERSION="1.7.0";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
