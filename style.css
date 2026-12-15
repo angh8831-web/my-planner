@@ -375,6 +375,7 @@ input,textarea,select{border-radius:15px} select{appearance:none;-webkit-appeara
 
 
 /* نسخه 1.5.0: پنل مشترک تایمر و کرنومتر */
+/* نسخه 1.6.0: بهینه‌سازی نمایش و پایداری ابزارهای زمان‌سنج */
 .timer-switcher-panel{min-width:0;overflow:hidden}
 .timer-switcher-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;margin-bottom:16px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2)}
 .timer-switcher-tab{border:0;border-radius:9px;padding:10px 8px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background .22s ease,color .22s ease,transform .22s ease}

@@ -177,7 +177,7 @@
 
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.5.0</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.6.0</strong></div>
     </footer>
   </div>
 
@@ -255,7 +255,7 @@
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.5.0</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.6.0</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -263,19 +263,23 @@
   <div class="modal-backdrop" id="updateModal"><section class="modal update-modal">
     <div class="modal-head"><h2>نسخه جدید آماده است</h2><button class="close-btn" id="updateCloseBtn" type="button">×</button></div>
     <p class="muted">یک به‌روزرسانی جدید برای برنامه‌ریز من منتشر شده است.</p>
-    <div class="update-version-row"><span>نسخه فعلی</span><strong id="currentVersionLabel">1.5.0</strong></div>
+    <div class="update-version-row"><span>نسخه فعلی</span><strong id="currentVersionLabel">1.6.0</strong></div>
     <div class="update-version-row"><span>نسخه جدید</span><strong id="newVersionLabel">نسخه جدید</strong></div>
     <button class="primary-btn" id="applyUpdateBtn" type="button">به‌روزرسانی</button><button class="secondary-btn" id="laterUpdateBtn" type="button">فعلاً نه</button>
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۵.۰</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۶.۰</h2></div>
     <p class="muted">این‌ها تغییراتی هستند که در این نسخه اضافه شده‌اند:</p>
     <ul class="release-notes-list">
-      <li>تایمر تمرکز و کرنومتر در یک پنل مشترک قرار گرفتند.</li>
-      <li>امکان جابه‌جایی بین تایمر و کرنومتر با کشیدن افقی اضافه شد.</li>
-      <li>برای جابه‌جایی در لپ‌تاپ و موبایل، دکمه‌های انتخاب جداگانه اضافه شدند.</li>
-      <li>سیستم به‌روزرسانی اصلاح شد تا نسخه جدید بدون تأیید کاربر فعال نشود.</li>
+      <li>ذخیره‌سازی اطلاعات مقاوم‌تر شد و در صورت بروز خطا پیام مناسب نمایش داده می‌شود؛ اطلاعات قبلی حفظ می‌شوند.</li>
+      <li>تایمر تمرکز بهینه شد تا بی‌دلیل چندین بار در ثانیه اطلاعات را در حافظه مرورگر ننویسد.</li>
+      <li>کرنومتر بهینه شد و زمان و دورهای ثبت‌شده پس از تازه‌سازی صفحه نیز حفظ می‌شوند.</li>
+      <li>نمایش تاریخ شمسی پس از پاک‌کردن فرم و هنگام ویرایش برنامه اصلاح شد.</li>
+      <li>از ذخیره‌شدن عنوان خالی یا فقط شامل فاصله جلوگیری می‌شود.</li>
+      <li>ثبت سابقه انجام کارها در برابر رویدادهای تکراری مقاوم‌تر شد.</li>
+      <li>سیستم به‌روزرسانی اصلاح شد؛ نسخه جدید با تأیید کاربر فعال می‌شود و کش قدیمی تا زمان تأیید گزارش حفظ می‌شود.</li>
+      <li>آیکون‌های نصب برنامه برای نسخه‌های مختلف صفحه‌نمایش اضافه شدند.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -316,25 +320,48 @@
       try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
       catch { return fallback; }
     };
-    let tasks = read(KEYS.tasks, []).map((task, index) => ({
+    const storedTasks = read(KEYS.tasks, []);
+    let tasks = (Array.isArray(storedTasks) ? storedTasks : []).map((task, index) => ({
       id: task.id || String(Date.now() + index),
       title: task.title || task.text || "",
       date: task.date || "",
       folder: task.folder || "",
       note: task.note || "",
       done: Boolean(task.done),
+      doneAt: task.doneAt || null,
       createdAt: task.createdAt || new Date().toISOString()
     }));
     let folders = read(KEYS.folders, []);
     let history = read(KEYS.history, []);
+    if (!Array.isArray(folders)) folders = [];
+    if (!Array.isArray(history)) history = [];
     let currentFilter = "all";
     let selectedFolder = "all";
     let saveTimer;
 
     function saveAll() {
-      localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));
-      localStorage.setItem(KEYS.folders, JSON.stringify(folders));
-      localStorage.setItem(KEYS.history, JSON.stringify(history));
+      const updates = [
+        [KEYS.tasks, JSON.stringify(tasks)],
+        [KEYS.folders, JSON.stringify(folders)],
+        [KEYS.history, JSON.stringify(history)]
+      ];
+      const previous = updates.map(([key]) => [key, localStorage.getItem(key)]);
+      try {
+        updates.forEach(([key, value]) => localStorage.setItem(key, value));
+        return true;
+      } catch (error) {
+        // If storage is full or unavailable, restore the previous values where possible.
+        previous.forEach(([key, value]) => {
+          try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch (_) {}
+        });
+        alert("ذخیره‌سازی انجام نشد. فضای ذخیره‌سازی مرورگر ممکن است پر شده باشد؛ اطلاعات قبلی دست‌نخورده باقی مانده‌اند.");
+        console.error("خطا در ذخیره اطلاعات:", error);
+        return false;
+      }
+    }
+    function safeStorageSet(key, value) {
+      try { localStorage.setItem(key, value); return true; }
+      catch (error) { console.error("خطا در ذخیره‌سازی:", error); return false; }
     }
     function faNumber(value) { return String(value); }
     function safeText(value) {
@@ -430,14 +457,20 @@
       const title = $("taskInput").value.trim();
       if (!title) return;
       tasks.push({ id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), title, date:$("taskDate").value, folder:$("taskFolder").value, note:$("taskNote").value.trim(), done:false, createdAt:new Date().toISOString() });
-      saveAll(); $("taskForm").reset(); renderAll(); $("taskInput").focus();
+      saveAll(); $("taskForm").reset(); updateJalaliHint("taskDate", "taskJalaliDate"); renderAll(); $("taskInput").focus();
     });
     $("taskList").addEventListener("change", e => {
       if (!e.target.matches("[data-toggle]")) return;
       const task = tasks.find(t => t.id === e.target.dataset.toggle);
-      if (!task) return;
+      if (!task || task.done === e.target.checked) return;
       task.done = e.target.checked;
-      if (task.done) history.push({ title:task.title, at:new Date().toISOString() });
+      if (task.done) {
+        task.doneAt = new Date().toISOString();
+        const duplicate = history.some(item => item.taskId === task.id && item.at === task.doneAt);
+        if (!duplicate) history.push({ taskId:task.id, title:task.title, at:task.doneAt });
+      } else {
+        task.doneAt = null;
+      }
       saveAll(); renderAll();
     });
     $("taskList").addEventListener("click", e => {
@@ -446,7 +479,8 @@
       if (editId) {
         const task = tasks.find(t => t.id === editId); if (!task) return;
         $("editId").value = task.id; $("editTitle").value = task.title; $("editDate").value = task.date;
-        $("editFolder").value = task.folder; $("editNote").value = task.note; openModal("editModal");
+        $("editFolder").value = task.folder; $("editNote").value = task.note;
+        updateJalaliHint("editDate", "editJalaliDate"); openModal("editModal");
       }
       if (deleteId && confirm("این برنامه حذف شود؟")) {
         tasks = tasks.filter(t => t.id !== deleteId); saveAll(); renderAll();
@@ -455,7 +489,9 @@
     $("editForm").addEventListener("submit", e => {
       e.preventDefault();
       const task = tasks.find(t => t.id === $("editId").value); if (!task) return;
-      task.title = $("editTitle").value.trim(); task.date = $("editDate").value;
+      const editedTitle = $("editTitle").value.trim();
+      if (!editedTitle) { alert("لطفاً عنوان برنامه را وارد کن."); $("editTitle").focus(); return; }
+      task.title = editedTitle; task.date = $("editDate").value;
       task.folder = $("editFolder").value; task.note = $("editNote").value.trim();
       saveAll(); renderAll(); closeModal("editModal");
     });
@@ -484,7 +520,8 @@
     $("globalNote").addEventListener("input", () => {
       $("noteSaveHint").textContent = "در حال ذخیره...";
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => { localStorage.setItem(KEYS.note, $("globalNote").value); $("noteSaveHint").textContent = "ذخیره شد ✓"; }, 350);
+      saveTimer = setTimeout(() => { if (safeStorageSet(KEYS.note, $("globalNote").value)) $("noteSaveHint").textContent = "ذخیره شد ✓";
+      else $("noteSaveHint").textContent = "ذخیره نشد؛ فضای مرورگر را بررسی کن."; }, 350);
     });
     $("clearHistoryBtn").addEventListener("click", () => {
       if (history.length && confirm("تمام سابقه پاک شود؟")) { history = []; saveAll(); renderHistory(); }
@@ -493,10 +530,10 @@
     $("connectionBtn").addEventListener("click", () => openModal("connectionModal"));
     document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
     document.querySelectorAll(".modal-backdrop").forEach(backdrop => backdrop.addEventListener("click", e => {
-      if (e.target === backdrop) backdrop.classList.remove("show");
+      if (e.target === backdrop && backdrop.id !== "releaseNotesModal") backdrop.classList.remove("show");
     }));
     $("deviceSelect").value = localStorage.getItem(KEYS.device) || "auto";
-    $("deviceSelect").addEventListener("change", e => localStorage.setItem(KEYS.device, e.target.value));
+    $("deviceSelect").addEventListener("change", e => safeStorageSet(KEYS.device, e.target.value));
 
     // تایمر سراسری سایت: فقط یک تایمر وجود دارد و مدل نمایش آن قابل تغییر است.
     const TIMER_KEY = "myPlannerTimerState";
@@ -515,11 +552,11 @@
       return [h,m,sec].map(n => String(n).padStart(2,"0")).join(":");
     }
     function timerSave() {
-      localStorage.setItem(TIMER_KEY, JSON.stringify({ duration:timerDuration, remaining:timerRemaining, endAt:timerEndAt, running:timerRunning }));
+      safeStorageSet(TIMER_KEY, JSON.stringify({ duration:timerDuration, remaining:timerRemaining, endAt:timerEndAt, running:timerRunning }));
     }
     function timerSetView(view) {
       timerView = view;
-      localStorage.setItem("myTimerView", view);
+      safeStorageSet("myTimerView", view);
       document.querySelectorAll("[data-timer-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.timerView === view));
       $("timerDigital").hidden = view !== "digital";
       $("timerAnalog").hidden = view !== "analog";
@@ -565,10 +602,12 @@
       $("timerStatus").textContent = "زمانت تموم شد! استراحت کوتاهی داشته باش 🌟";
       timerRender(); timerSave(); timerBeep();
     }
+    let lastTimerSave = 0;
     function timerTick() {
       timerRemaining = Math.max(0, timerEndAt - Date.now());
       if (timerRemaining <= 0) { timerComplete(); return; }
-      timerRender(); timerSave();
+      timerRender();
+      if (Date.now() - lastTimerSave >= 1000) { timerSave(); lastTimerSave = Date.now(); }
     }
     function timerStart() {
       if (timerRunning) {
@@ -583,7 +622,7 @@
       if (!timerDuration || timerRemaining <= 0) { $("timerStatus").textContent = "لطفاً یک زمان بیشتر از صفر وارد کن."; return; }
       timerRunning = true; timerEndAt = Date.now() + timerRemaining;
       $("timerStatus").textContent = "تایمر در حال اجراست؛ با خیال راحت به کارت برس.";
-      timerRender(); timerSave(); clearInterval(timerInterval); timerInterval = setInterval(timerTick, 50);
+      timerRender(); timerSave(); clearInterval(timerInterval); timerInterval = setInterval(timerTick, 200);
     }
     $("timerStartBtn").addEventListener("click", timerStart);
     $("timerResetBtn").addEventListener("click", () => {
@@ -615,15 +654,61 @@
       }
     }
     timerSetView(timerView); timerRender();
-    if (timerRunning) { $("timerStatus").textContent = "تایمر در حال اجراست."; timerInterval = setInterval(timerTick, 50); }
+    if (timerRunning) { $("timerStatus").textContent = "تایمر در حال اجراست."; timerInterval = setInterval(timerTick, 200); }
+    window.addEventListener("pagehide",()=>{
+      if(timerRunning) timerRemaining=Math.max(0,timerEndAt-Date.now());
+      timerSave();
+      if(swRunning){swElapsed=swCurrentElapsed();swStarted=Date.now();}
+      swSave();
+    });
 
-    // کرنومتر مستقل با قابلیت توقف، ادامه، ثبت دور و بازنشانی
+    // کرنومتر مستقل؛ زمان و دورها پس از بستن یا تازه‌سازی صفحه هم حفظ می‌شوند.
+    const STOPWATCH_KEY = "myPlannerStopwatchState";
     let swElapsed=0, swStarted=0, swRunning=false, swInterval=null, swLaps=[];
-    function swFormat(ms) { const t=Math.max(0,Math.floor(ms)); const h=Math.floor(t/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000),cs=Math.floor(t%1000/10); return [h,m,s].map(n=>String(n).padStart(2,"0")).join(":")+"."+String(cs).padStart(2,"0"); }
-    function swRender() { const now=swElapsed+(swRunning?Date.now()-swStarted:0); $("stopwatchDisplay").textContent=swFormat(now); $("stopwatchStartBtn").textContent=swRunning?"Ⅱ توقف":(swElapsed?"▶ ادامه":"▶ شروع"); $("stopwatchLapBtn").disabled=!swRunning; $("stopwatchLaps").innerHTML=swLaps.map((v,i)=>`<div class="stopwatch-lap"><span>دور ${i+1}</span><strong>${swFormat(v)}</strong></div>`).join(""); }
-    $("stopwatchStartBtn").addEventListener("click",()=>{ if(swRunning){swElapsed+=Date.now()-swStarted;swRunning=false;clearInterval(swInterval);swInterval=null;}else{swStarted=Date.now();swRunning=true;swInterval=setInterval(swRender,40);} swRender(); });
-    $("stopwatchLapBtn").addEventListener("click",()=>{if(swRunning){swLaps.unshift(swElapsed+Date.now()-swStarted);swRender();}});
-    $("stopwatchResetBtn").addEventListener("click",()=>{swElapsed=0;swStarted=0;swRunning=false;swLaps=[];clearInterval(swInterval);swInterval=null;swRender();}); swRender();
+    let lastStopwatchSave=0;
+    function swFormat(ms) {
+      const t=Math.max(0,Math.floor(ms));
+      const h=Math.floor(t/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000),cs=Math.floor(t%1000/10);
+      return [h,m,s].map(n=>String(n).padStart(2,"0")).join(":")+"."+String(cs).padStart(2,"0");
+    }
+    function swCurrentElapsed() { return swElapsed + (swRunning ? Date.now()-swStarted : 0); }
+    function swSave() {
+      safeStorageSet(STOPWATCH_KEY, JSON.stringify({elapsed:swElapsed,startedAt:swStarted,running:swRunning,laps:swLaps}));
+    }
+    function swRenderLaps() {
+      $("stopwatchLaps").innerHTML=swLaps.map((v,i)=>`<div class="stopwatch-lap"><span>دور ${i+1}</span><strong>${swFormat(v)}</strong></div>`).join("");
+    }
+    function swRender() {
+      $("stopwatchDisplay").textContent=swFormat(swCurrentElapsed());
+      $("stopwatchStartBtn").textContent=swRunning?"Ⅱ توقف":(swElapsed?"▶ ادامه":"▶ شروع");
+      $("stopwatchLapBtn").disabled=!swRunning;
+    }
+    function swTick() {
+      swRender();
+      if (Date.now()-lastStopwatchSave>=1000) { swSave(); lastStopwatchSave=Date.now(); }
+    }
+    const savedStopwatch=read(STOPWATCH_KEY,null);
+    if(savedStopwatch && typeof savedStopwatch==="object"){
+      swElapsed=Math.max(0,Number(savedStopwatch.elapsed)||0);
+      swStarted=Number(savedStopwatch.startedAt)||0;
+      swRunning=Boolean(savedStopwatch.running && swStarted);
+      swLaps=Array.isArray(savedStopwatch.laps)?savedStopwatch.laps.filter(v=>Number.isFinite(Number(v))).map(Number):[];
+      if(swRunning && swStarted>Date.now()) swStarted=Date.now();
+    }
+    $("stopwatchStartBtn").addEventListener("click",()=>{
+      if(swRunning){swElapsed=swCurrentElapsed();swRunning=false;swStarted=0;clearInterval(swInterval);swInterval=null;}
+      else{swStarted=Date.now();swRunning=true;clearInterval(swInterval);swInterval=setInterval(swTick,100);}
+      swSave();swRender();
+    });
+    $("stopwatchLapBtn").addEventListener("click",()=>{
+      if(swRunning){swLaps.unshift(swCurrentElapsed());swSave();swRenderLaps();swRender();}
+    });
+    $("stopwatchResetBtn").addEventListener("click",()=>{
+      swElapsed=0;swStarted=0;swRunning=false;swLaps=[];clearInterval(swInterval);swInterval=null;
+      swSave();swRenderLaps();swRender();
+    });
+    swRenderLaps();swRender();
+    if(swRunning) swInterval=setInterval(swTick,100);
 
     // موزیک‌پلیر محلی؛ فایل‌ها انتخاب‌شده از دستگاه هستند و به هیچ سروری فرستاده نمی‌شوند.
     const audio = $("audioElement");
@@ -712,7 +797,7 @@
       $("nextTourBtn").textContent = tourIndex === tourSteps.length - 1 ? "پایان راهنما" : "بعدی";
     }
     function finishWelcome() {
-      localStorage.setItem("myWelcomeSeen", "yes");
+      safeStorageSet("myWelcomeSeen", "yes");
       closeModal("welcomeModal");
       $("welcomeIntro").hidden = false;
       $("tourContent").hidden = true;
@@ -741,7 +826,7 @@
     function applyTheme(theme) {
       document.body.dataset.theme = theme;
       $("themeSelect").value = theme;
-      localStorage.setItem(KEYS.theme, theme);
+      safeStorageSet(KEYS.theme, theme);
       document.querySelectorAll("[data-theme-choice]").forEach(button => {
         button.classList.toggle("selected", button.dataset.themeChoice === theme);
       });
@@ -754,24 +839,26 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.5.0";
+const APP_VERSION="1.6.0";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
-let appRegistration=null, updateWaitingWorker=null;
+let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
 
 function askWorkerVersion(worker){
   return new Promise(resolve=>{
     if(!worker||!("MessageChannel" in window)){resolve(null);return;}
     const channel=new MessageChannel();
-    const timeout=setTimeout(()=>{channel.port1.close();resolve(null);},1200);
+    const timeout=setTimeout(()=>{channel.port1.close();resolve(null);},1500);
     channel.port1.onmessage=event=>{clearTimeout(timeout);channel.port1.close();resolve(event.data&&event.data.version||null);};
-    worker.postMessage({type:"GET_VERSION"},[channel.port2]);
+    try{worker.postMessage({type:"GET_VERSION"},[channel.port2]);}
+    catch(_){clearTimeout(timeout);channel.port1.close();resolve(null);}
   });
 }
 async function showUpdatePrompt(){
   if(!updateWaitingWorker)return;
-  $("currentVersionLabel").textContent=APP_VERSION;
+  const activeVersion=await askWorkerVersion(navigator.serviceWorker.controller);
   const waitingVersion=await askWorkerVersion(updateWaitingWorker);
+  $("currentVersionLabel").textContent=activeVersion||"نسخه فعلی";
   $("newVersionLabel").textContent=waitingVersion||"نسخه جدید آماده";
   $("updateReminderBtn").classList.add("show");
   $("updateModal").classList.add("show");
@@ -791,31 +878,37 @@ $("applyUpdateBtn").addEventListener("click",()=>{
   }
 });
 
-// Release notes are shown only after a newer app shell has actually replaced an older one.
 async function checkReleaseNotes(){
-  if(!("caches" in window)||!("serviceWorker" in navigator)||!navigator.serviceWorker.controller)return;
+  if(releaseCheckRunning||releaseModalShown||!window.caches||!("serviceWorker" in navigator)||!navigator.serviceWorker.controller)return;
+  releaseCheckRunning=true;
   try{
     const activeVersion=await askWorkerVersion(navigator.serviceWorker.controller);
     if(activeVersion!==APP_VERSION)return;
     const names=await caches.keys();
-    const oldCaches=names.filter(name=>name.startsWith(CACHE_PREFIX)&&name!==`${CACHE_PREFIX}v${APP_VERSION}`);
+    const currentCache=`${CACHE_PREFIX}v${APP_VERSION}`;
+    const oldCaches=names.filter(name=>name.startsWith(CACHE_PREFIX)&&name!==currentCache);
     const shownVersion=localStorage.getItem(SHOWN_RELEASE_KEY);
     if(oldCaches.length && shownVersion!==APP_VERSION){
+      releaseModalShown=true;
       $("releaseNotesModal").classList.add("show");
-      $("closeReleaseNotesBtn").addEventListener("click",async()=>{
-        localStorage.setItem(SHOWN_RELEASE_KEY,APP_VERSION);
+      const acknowledge=async()=>{
+        safeStorageSet(SHOWN_RELEASE_KEY,APP_VERSION);
         $("releaseNotesModal").classList.remove("show");
         const remaining=await caches.keys();
-        await Promise.all(remaining.filter(name=>name.startsWith(CACHE_PREFIX)&&name!==`${CACHE_PREFIX}v${APP_VERSION}`).map(name=>caches.delete(name)));
-      },{once:true});
+        await Promise.all(remaining.filter(name=>name.startsWith(CACHE_PREFIX)&&name!==currentCache).map(name=>caches.delete(name)));
+      };
+      $("closeReleaseNotesBtn").addEventListener("click",acknowledge,{once:true});
     }else if(oldCaches.length && shownVersion===APP_VERSION){
       await Promise.all(oldCaches.map(name=>caches.delete(name)));
     }
   }catch(error){console.log("خطا در نمایش گزارش تغییرات:",error);}
+  finally{releaseCheckRunning=false;}
 }
-checkReleaseNotes();
 
 if("serviceWorker" in navigator){
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(updateWaitingWorker&&!updateReloading){updateReloading=true;window.location.reload();}
+  });
   window.addEventListener("load",async()=>{
     try{
       appRegistration=await navigator.serviceWorker.register("./service-worker.js");
@@ -836,10 +929,8 @@ if("serviceWorker" in navigator){
           }
         });
       });
-      appRegistration.update();
-      navigator.serviceWorker.addEventListener("controllerchange",()=>{
-        if(updateWaitingWorker)window.location.reload();
-      });
+      await appRegistration.update();
+      checkReleaseNotes();
     }catch(error){console.log("خطا در فعال‌سازی PWA:",error);}
   });
 }
