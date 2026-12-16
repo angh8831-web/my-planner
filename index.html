@@ -181,7 +181,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.2</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.3</strong></div>
     </footer>
   </div>
 
@@ -230,7 +230,12 @@
   <div class="modal-backdrop" id="settingsModal">
     <section class="modal">
       <div class="modal-head"><h2>تنظیمات</h2><button class="close-btn" data-close="settingsModal">×</button></div>
-      <section class="settings-group settings-appearance-group">
+      <nav class="settings-tabs" aria-label="بخش‌های تنظیمات">
+        <button type="button" class="settings-tab active" data-settings-tab="appearance" aria-selected="true">🎨 تنظیمات ظاهری</button>
+        <button type="button" class="settings-tab" data-settings-tab="sound" aria-selected="false">🔔 صدای تایمر</button>
+        <button type="button" class="settings-tab" data-settings-tab="help" aria-selected="false">❔ راهنما و پشتیبانی</button>
+      </nav>
+      <section class="settings-tab-panel" data-settings-panel="appearance"><section class="settings-group settings-appearance-group">
       <h3 class="settings-main-title">🎨 تنظیمات ظاهری</h3>
       <p class="muted small-text">تمام گزینه‌های مربوط به ظاهر برنامه از این قسمت قابل تغییر هستند.</p>
       <label>انتخاب قالب رنگی</label>
@@ -292,15 +297,8 @@
         <button type="button" data-card-style="soft">گوشه‌گرد</button>
         <button type="button" data-card-style="round">گردتر</button>
       </div>
-      <label for="deviceSelect">نمایش مناسب دستگاه</label>
-      <select id="deviceSelect">
-        <option value="auto">خودکار</option>
-        <option value="phone">گوشی</option>
-        <option value="laptop">لپ‌تاپ</option>
-      </select>
-      <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
-      </section>
-      <div class="settings-divider"></div>
+      </section></section>
+      <section class="settings-tab-panel" data-settings-panel="sound" hidden>
       <section class="settings-group timer-sound-settings" aria-labelledby="timerSoundTitle">
         <h3 class="settings-main-title" id="timerSoundTitle">🔔 صدای تایمر</h3>
         <p class="muted small-text">صدای دلخواهت را انتخاب کن و قبل از ذخیره، پیش‌نمایش آن را بشنو.</p>
@@ -316,16 +314,27 @@
         <label for="timerSoundVolume">بلندی صدا: <strong id="timerSoundVolumeValue">۶۰٪</strong></label>
         <input type="range" id="timerSoundVolume" min="0" max="100" value="60">
         <p class="muted small-text" id="timerSoundHint" aria-live="polite">انتخاب‌ها به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</p>
-      </section>
-      <div class="settings-divider"></div>
-      <h3 class="settings-subtitle">راهنمای سایت</h3>
+      </section></section>
+      <section class="settings-tab-panel" data-settings-panel="help" hidden>
+      <section class="settings-group">
+      <h3 class="settings-main-title">❔ راهنمای سایت</h3>
       <button class="secondary-btn" id="openGuideBtn" type="button">📖 نمایش دوباره‌ی راهنمای خوش‌آمدگویی</button>
       <div class="settings-divider"></div>
-      <h3 class="settings-subtitle">ارتباط با سازنده</h3>
+      <h3 class="settings-main-title">💬 ارتباط با سازنده</h3>
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.2</strong></div>
+      <div class="settings-divider"></div>
+      <h3 class="settings-main-title">📱 نمایش مناسب دستگاه</h3>
+      <label for="deviceSelect">انتخاب نوع نمایش</label>
+      <select id="deviceSelect">
+        <option value="auto">خودکار</option>
+        <option value="phone">گوشی</option>
+        <option value="laptop">لپ‌تاپ</option>
+      </select>
+      <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
+      </section></section>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.3</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -339,17 +348,14 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۱</h2></div>
-    <p class="muted">این‌ها تغییراتی هستند که در این نسخه اضافه شده‌اند:</p>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۳</h2></div>
+    <p class="muted">در این نسخه، ساختار تنظیمات و نمایش تغییرات به‌روزرسانی شده است:</p>
     <ul class="release-notes-list">
-      <li>امکان انتخاب تصویر پس‌زمینه، تنظیم شفافیت و حذف آن اضافه شد.</li>
-      <li>دو مدل شکل کارت و سایه‌های هماهنگ در تنظیمات ظاهری قرار گرفت.</li>
-      <li>گزارش هفتگی با آمار کارها، نمودار فعالیت و آرشیو گزارش‌های قبلی اضافه شد.</li>
-      <li>برنامه‌های عقب‌افتاده کمی بزرگ‌تر دیده می‌شوند و امکان انجام، انتقال یا حذف آن‌ها وجود دارد.</li>
-      <li>چیدمان پنجره‌های شناور هنگام انتخاب تصویر پس‌زمینه اصلاح شد.</li>
-      <li>محدوده شفافیت تصویر پس‌زمینه از ۵ تا ۷۵ درصد افزایش یافت.</li>
-      <li>بخش مستقل صدای تایمر با شش زنگ، پیش‌نمایش و تنظیم بلندی صدا اضافه شد.</li>
-      <li>فاصله بخش گزارش هفتگی و دکمه آرشیو آن بهبود پیدا کرد.</li>
+      <li>صفحه‌ی تنظیمات به سه بخش مستقل «تنظیمات ظاهری»، «صدای تایمر» و «راهنما و پشتیبانی» تقسیم شد.</li>
+      <li>همه‌ی گزینه‌های مربوط به ظاهر، از جمله قالب‌های رنگی، رنگ‌بندی دلخواه، تصویر پس‌زمینه، شفافیت و شکل کارت‌ها در بخش تنظیمات ظاهری قرار گرفتند.</li>
+      <li>تنظیمات شش صدای پایان تایمر، پیش‌نمایش و بلندی صدا در بخش جداگانه‌ی صدای تایمر قرار گرفتند.</li>
+      <li>راهنمای سایت، راه ارتباط با سازنده و گزینه‌ی نمایش مناسب دستگاه در بخش راهنما و پشتیبانی جمع‌آوری شدند.</li>
+      <li>متن تغییرات نسخه اصلاح شد تا به‌جای فهرست نسخه‌ی قبلی، تغییرات همین نسخه را نمایش دهد.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -628,6 +634,16 @@
       if (history.length && confirm("تمام سابقه پاک شود؟")) { history = []; saveAll(); renderHistory(); }
     });
     $("settingsBtn").addEventListener("click", () => openModal("settingsModal"));
+    // جابه‌جایی بین سه بخش مستقل تنظیمات
+    document.querySelectorAll("[data-settings-tab]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const selected=button.dataset.settingsTab;
+        document.querySelectorAll("[data-settings-tab]").forEach(tab=>{
+          const active=tab===button;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active));
+        });
+        document.querySelectorAll("[data-settings-panel]").forEach(panel=>{panel.hidden=panel.dataset.settingsPanel!==selected;});
+      });
+    });
     $("connectionBtn").addEventListener("click", () => openModal("connectionModal"));
     document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
     document.querySelectorAll(".modal-backdrop").forEach(backdrop => backdrop.addEventListener("click", e => {
@@ -1142,7 +1158,7 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.8.2";
+const APP_VERSION="1.8.3";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
