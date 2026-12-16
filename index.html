@@ -181,7 +181,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.5</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.6</strong></div>
     </footer>
   </div>
 
@@ -334,7 +334,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.5</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.6</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -348,13 +348,16 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۵</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۶</h2></div>
     <p class="muted">در این نسخه، پایداری اتصال و همگام‌سازی بین دستگاه‌ها بهبود یافته است:</p>
     <ul class="release-notes-list">
       <li>رفع بارگذاری مجدد ناخواسته صفحه هنگام دریافت اطلاعات از فضای ابری.</li>
       <li>باز نگه داشتن پنجره اتصال هنگام همگام‌سازی و دریافت تغییرات.</li>
       <li>نمایش فهرست دستگاه‌ها حتی هنگام آماده‌سازی اولیه اطلاعات.</li>
       <li>ادغام امن‌تر اطلاعات محلی و ابری هنگام اتصال دستگاه جدید.</li>
+      <li>نمایش خطای مشخص در صورت در دسترس نبودن کتابخانه یا سرورهای Firebase.</li>
+      <li>توقف انتظار بی‌نهایت برای درخواست‌های ابری و اعلام خطای زمان‌پایان.</li>
+      <li>تلاش دوباره برای اتصال پس از بازگشت اینترنت و با زدن دکمه همگام‌سازی.</li>
       <li>استفاده بدون ورود همچنان با ذخیره‌سازی محلی امکان‌پذیر است.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
@@ -1196,7 +1199,7 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.8.5";
+const APP_VERSION="1.8.6";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
@@ -1321,7 +1324,20 @@ timerViewport.addEventListener("touchend",event=>{
 setTimerSlide(0);
 </script>
 
+<script>
+  // If the Firebase module itself cannot download (for example, gstatic is unreachable),
+  // show a useful message instead of leaving the dialog on an endless preparation state.
+  window.__plannerFirebaseModuleStarted = false;
+  setTimeout(() => {
+    if (!window.__plannerFirebaseModuleStarted) {
+      const text = document.getElementById("cloudStatusText");
+      if (text) text.textContent = "کتابخانه اتصال ابری بارگذاری نشد؛ دسترسی اینترنت به سرویس‌های Firebase را بررسی کن.";
+    }
+  }, 12000);
+</script>
+
 <script type="module">
+  window.__plannerFirebaseModuleStarted = true;
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, deleteDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -1355,6 +1371,13 @@ setTimerSlide(0);
     const dot = $cloud("cloudStatus")?.querySelector(".status-dot");
     if ($cloud("cloudStatusText")) $cloud("cloudStatusText").textContent = message;
     if (dot) dot.style.background = good ? "#25a56a" : "#d49b3f";
+  }
+  function withTimeout(promise, label, ms=12000) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(label + "؛ پاسخ سرور دریافت نشد. اتصال اینترنت یا دسترسی به Firebase را بررسی کن.")), ms); })
+    ]).finally(() => clearTimeout(timer));
   }
   function localSnapshot() {
     const data = {};
@@ -1402,7 +1425,7 @@ setTimerSlide(0);
   }
   async function registerThisDevice() {
     if (!currentUser) return;
-    await setDoc(deviceRef(), { name:deviceName, userAgent:navigator.userAgent.slice(0,120), lastSeen:Date.now(), deviceId }, { merge:true });
+    await withTimeout(setDoc(deviceRef(), { name:deviceName, userAgent:navigator.userAgent.slice(0,120), lastSeen:Date.now(), deviceId }, { merge:true }), "ثبت این دستگاه");
   }
   function watchDevices() {
     if (devicesUnsubscribe) devicesUnsubscribe();
@@ -1438,14 +1461,14 @@ setTimerSlide(0);
     try {
       const ref = dataRef();
       const local = localSnapshot();
-      const existing = await getDoc(ref);
+      const existing = await withTimeout(getDoc(ref), "دریافت اطلاعات ابری");
       const cloudData = existing.exists() ? (existing.data().data || {}) : {};
       const merged = existing.exists() ? mergeSnapshots(local, cloudData, true) : local;
       const serializedSize = new Blob([JSON.stringify(merged)]).size;
       if (serializedSize > 850000) throw new Error("حجم اطلاعات برای یک سند ابری زیاد است؛ برای جلوگیری از آسیب، همگام‌سازی متوقف شد.");
       const now = Date.now();
       lastLocalWriteAt = now;
-      await setDoc(ref, { data:merged, updatedAt:now, updatedBy:deviceId });
+      await withTimeout(setDoc(ref, { data:merged, updatedAt:now, updatedBy:deviceId }), "ذخیره اطلاعات ابری");
       if (JSON.stringify(merged) !== JSON.stringify(local)) applyCloudData(merged);
       await registerThisDevice();
       showLastSync(now);
@@ -1472,11 +1495,11 @@ setTimerSlide(0);
     presenceTimer = setInterval(() => registerThisDevice().catch(error => console.warn("Presence update:", error)), 60000);
 
     const ref = dataRef();
-    const existing = await getDoc(ref);
+    const existing = await withTimeout(getDoc(ref), "دریافت اطلاعات ابری");
     if (!existing.exists()) {
       const local = localSnapshot();
       const now = Date.now(); lastLocalWriteAt = now;
-      await setDoc(ref, { data:local, updatedAt:now, updatedBy:deviceId });
+      await withTimeout(setDoc(ref, { data:local, updatedAt:now, updatedBy:deviceId }), "انتقال اطلاعات این دستگاه");
       showLastSync(now);
       status("اطلاعات این دستگاه به حساب ابری منتقل شد", true);
     } else {
@@ -1484,7 +1507,7 @@ setTimerSlide(0);
       const merged = mergeSnapshots(localSnapshot(), cloudData, false);
       if (JSON.stringify(merged) !== JSON.stringify(cloudData)) {
         const now = Date.now(); lastLocalWriteAt = now;
-        await setDoc(ref, { data:merged, updatedAt:now, updatedBy:deviceId });
+        await withTimeout(setDoc(ref, { data:merged, updatedAt:now, updatedBy:deviceId }), "ذخیره اطلاعات ابری");
       }
       applyCloudData(merged);
     }
@@ -1517,7 +1540,7 @@ setTimerSlide(0);
       await signOut(auth); status("از حساب خارج شدی؛ اطلاعات محلی این دستگاه باقی می‌ماند.");
     } catch (error) { console.error(error); status("خروج از حساب انجام نشد."); }
   });
-  $cloud("cloudSyncNowBtn").addEventListener("click", () => { status("در حال همگام‌سازی…"); writeLocalToCloud(); });
+  $cloud("cloudSyncNowBtn").addEventListener("click", async () => { status("در حال تلاش دوباره برای اتصال…"); try { await startCloudSync(); } catch (error) { console.error("Manual reconnect error:", error); status(error.message || "اتصال برقرار نشد؛ اینترنت و دسترسی به Firebase را بررسی کن."); } });
   onAuthStateChanged(auth, async user => {
     currentUser = user;
     if (user) {
@@ -1534,7 +1557,7 @@ setTimerSlide(0);
     }
   });
   window.PlannerCloud = { scheduleSync };
-  window.addEventListener("online", () => { if (currentUser) scheduleSync(400); });
+  window.addEventListener("online", () => { if (currentUser) { status("اینترنت برگشت؛ در حال تلاش دوباره برای اتصال…"); startCloudSync().catch(error => { console.error("Reconnect error:", error); status(error.message || "اتصال دوباره برقرار نشد."); }); } });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && currentUser) registerThisDevice().catch(()=>{}); });
 </script>
 
