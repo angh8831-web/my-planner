@@ -546,3 +546,16 @@ body.has-custom-background > .app-toast { position:fixed; z-index:80; }
 .settings-tab-panel{animation:settingsPanelIn .18s ease}
 @keyframes settingsPanelIn{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:390px){.settings-tabs{gap:4px}.settings-tab{font-size:10px;padding:8px 3px}}
+
+/* نسخه 1.8.4: پنل اتصال و همگام‌سازی ابری */
+.connection-modal { width:min(460px,100%); }
+.connection-modal .primary-btn { width:100%; margin-top:10px; }
+.cloud-user-email { direction:ltr; text-align:center; font-size:12px; font-weight:700; overflow-wrap:anywhere; }
+.cloud-device-heading { font-size:12px; font-weight:700; margin:15px 0 8px; }
+.cloud-device-list { display:grid; gap:7px; max-height:170px; overflow:auto; }
+.cloud-device-row { display:flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:9px; font-size:11px; }
+.cloud-device-row span { flex:1; }
+.cloud-device-row small { color:var(--muted); font-size:9px; }
+.cloud-device-remove { border:0; border-radius:7px; background:var(--soft); color:var(--text); padding:5px 8px; font-size:10px; }
+.cloud-signout-btn { margin-top:8px; }
+.cloud-footnote { margin-top:15px; }

@@ -181,7 +181,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.3</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.4</strong></div>
     </footer>
   </div>
 
@@ -334,7 +334,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.3</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.4</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -348,14 +348,14 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۳</h2></div>
-    <p class="muted">در این نسخه، ساختار تنظیمات و نمایش تغییرات به‌روزرسانی شده است:</p>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۴</h2></div>
+    <p class="muted">در این نسخه، اتصال حساب گوگل و همگام‌سازی ابری به برنامه اضافه شده است:</p>
     <ul class="release-notes-list">
-      <li>صفحه‌ی تنظیمات به سه بخش مستقل «تنظیمات ظاهری»، «صدای تایمر» و «راهنما و پشتیبانی» تقسیم شد.</li>
-      <li>همه‌ی گزینه‌های مربوط به ظاهر، از جمله قالب‌های رنگی، رنگ‌بندی دلخواه، تصویر پس‌زمینه، شفافیت و شکل کارت‌ها در بخش تنظیمات ظاهری قرار گرفتند.</li>
-      <li>تنظیمات شش صدای پایان تایمر، پیش‌نمایش و بلندی صدا در بخش جداگانه‌ی صدای تایمر قرار گرفتند.</li>
-      <li>راهنمای سایت، راه ارتباط با سازنده و گزینه‌ی نمایش مناسب دستگاه در بخش راهنما و پشتیبانی جمع‌آوری شدند.</li>
-      <li>متن تغییرات نسخه اصلاح شد تا به‌جای فهرست نسخه‌ی قبلی، تغییرات همین نسخه را نمایش دهد.</li>
+      <li>امکان ورود با حساب گوگل از پنجره «اتصال دستگاه‌ها» اضافه شد.</li>
+      <li>برنامه‌ها، پوشه‌ها، سوابق و یادداشت عمومی بین دستگاه‌های متصل همگام‌سازی می‌شوند.</li>
+      <li>فهرست دستگاه‌های متصل و زمان آخرین همگام‌سازی نمایش داده می‌شود.</li>
+      <li>استفاده بدون ورود همچنان مانند قبل و با ذخیره‌سازی محلی امکان‌پذیر است.</li>
+      <li>تصویر پس‌زمینه برای جلوگیری از ارسال فایل حجیم، فعلاً فقط روی همان دستگاه ذخیره می‌شود.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -373,10 +373,21 @@
       <div class="modal-head"><h2>اتصال دستگاه‌ها</h2><button class="close-btn" data-close="connectionModal">×</button></div>
       <div class="connection-art">📱 <span>↔</span> 💻</div>
       <h3>همگام‌سازی گوشی و لپ‌تاپ</h3>
-      <p>این قابلیت فعلاً فقط به‌صورت نمایشی در سایت قرار دارد و هنوز فعال نیست.</p>
-      <div class="connection-status"><span class="status-dot"></span> اتصال ابری غیرفعال است</div>
-      <p class="muted small-text">در نسخه‌ی بعدی می‌توانیم ثبت‌نام، ورود، تأیید ایمیل و همگام‌سازی امن را اضافه کنیم. فعلاً اطلاعات روی همین دستگاه ذخیره می‌شود.</p>
-      <button class="primary-btn" data-close="connectionModal">متوجه شدم</button>
+      <div class="connection-status" id="cloudStatus"><span class="status-dot"></span><span id="cloudStatusText">در حال آماده‌سازی اتصال امن…</span></div>
+      <div id="cloudSignedOut">
+        <p>برای اتصال دستگاه‌ها، با یک حساب گوگل در همه دستگاه‌ها وارد شو.</p>
+        <button class="primary-btn" id="googleSignInBtn" type="button">ورود با حساب گوگل</button>
+      </div>
+      <div id="cloudSignedIn" hidden>
+        <p id="cloudUserEmail" class="cloud-user-email"></p>
+        <p class="muted small-text">اطلاعات برنامه‌ها، پوشه‌ها، سوابق و یادداشت عمومی همگام‌سازی می‌شوند. تصویر پس‌زمینه فقط روی همین دستگاه می‌ماند.</p>
+        <div class="cloud-device-heading">دستگاه‌های متصل</div>
+        <div id="cloudDeviceList" class="cloud-device-list"><span class="muted small-text">در حال دریافت فهرست دستگاه‌ها…</span></div>
+        <p class="muted small-text" id="cloudLastSync">هنوز همگام‌سازی انجام نشده است.</p>
+        <button class="secondary-btn" id="cloudSyncNowBtn" type="button">همگام‌سازی همین حالا</button>
+        <button class="secondary-btn cloud-signout-btn" id="googleSignOutBtn" type="button">خروج از حساب گوگل</button>
+      </div>
+      <p class="muted small-text cloud-footnote">ورود اختیاری است؛ بدون ورود، برنامه مثل قبل فقط روی همین دستگاه ذخیره می‌شود. از یک حساب گوگل یکسان روی دستگاه‌ها استفاده کن.</p>
     </section>
   </div>
 
@@ -433,6 +444,7 @@
       const previous = updates.map(([key]) => [key, localStorage.getItem(key)]);
       try {
         updates.forEach(([key, value]) => localStorage.setItem(key, value));
+        window.PlannerCloud?.scheduleSync();
         return true;
       } catch (error) {
         // If storage is full or unavailable, restore the previous values where possible.
@@ -445,7 +457,7 @@
       }
     }
     function safeStorageSet(key, value) {
-      try { localStorage.setItem(key, value); return true; }
+      try { localStorage.setItem(key, value); window.PlannerCloud?.scheduleSync(); return true; }
       catch (error) { console.error("خطا در ذخیره‌سازی:", error); return false; }
     }
     function faNumber(value) { return String(value); }
@@ -1158,7 +1170,7 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.8.3";
+const APP_VERSION="1.8.4";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
@@ -1282,5 +1294,227 @@ timerViewport.addEventListener("touchend",event=>{
 },{passive:true});
 setTimerSlide(0);
 </script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, deleteDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAoVBMFqoK6Y2E7Fqx0lIi7Y6OR0LrfoF0",
+    authDomain: "my-planner-a9a13.firebaseapp.com",
+    projectId: "my-planner-a9a13",
+    storageBucket: "my-planner-a9a13.firebasestorage.app",
+    messagingSenderId: "490791048758",
+    appId: "1:490791048758:web:dc4e8d456ab24a5709ea97"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+
+  const $cloud = id => document.getElementById(id);
+  const SYNC_KEYS = ["myTasks","myFolders","myHistory","myGlobalNote","myTheme","myCustomThemeBase","myCustomThemeAccent","myTimerView","myPlannerTimerState","myPlannerTimerSoundSettings","myPlannerStopwatchState","myPlannerCardStyle","myPlannerBackgroundOpacity","myPlannerDailyActivity","myPlannerWeeklyReports"];
+  const DEVICE_KEY = "myPlannerCloudDeviceId";
+  const deviceId = localStorage.getItem(DEVICE_KEY) || (crypto.randomUUID ? crypto.randomUUID() : "device-" + Date.now() + "-" + Math.random().toString(16).slice(2));
+  localStorage.setItem(DEVICE_KEY, deviceId);
+  const deviceName = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? "گوشی یا تبلت" : "رایانه";
+  let currentUser = null;
+  let dataUnsubscribe = null;
+  let devicesUnsubscribe = null;
+  let syncTimer = null;
+  let applyingCloud = false;
+  let lastLocalWriteAt = 0;
+  let lastSyncAt = 0;
+  let syncBusy = false;
+  let queuedSync = false;
+
+  function status(message, good=false) {
+    const dot = $cloud("cloudStatus")?.querySelector(".status-dot");
+    if ($cloud("cloudStatusText")) $cloud("cloudStatusText").textContent = message;
+    if (dot) dot.style.background = good ? "#25a56a" : "#d49b3f";
+  }
+  function readJson(key, fallback) {
+    try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; }
+  }
+  function localSnapshot() {
+    const data = {};
+    for (const key of SYNC_KEYS) {
+      const value = localStorage.getItem(key);
+      if (value !== null) data[key] = value;
+    }
+    return data;
+  }
+  function mergeById(localItems, cloudItems) {
+    const result = new Map();
+    for (const item of Array.isArray(cloudItems) ? cloudItems : []) {
+      if (!item) continue;
+      const key = item.id != null ? String(item.id) : String(item.taskId || "") + ":" + String(item.at || JSON.stringify(item));
+      result.set(key, item);
+    }
+    for (const item of Array.isArray(localItems) ? localItems : []) {
+      if (!item) continue;
+      const key = item.id != null ? String(item.id) : String(item.taskId || "") + ":" + String(item.at || JSON.stringify(item));
+      result.set(key, item);
+    }
+    return [...result.values()];
+  }
+  function mergeInitialData(cloudData) {
+    const local = localSnapshot();
+    const merged = { ...cloudData };
+    for (const key of ["myTasks","myFolders","myHistory"]) {
+      const localValue = readJson(key, []);
+      const cloudValue = (() => { try { return JSON.parse(cloudData[key] || "[]"); } catch { return []; } })();
+      merged[key] = JSON.stringify(mergeById(localValue, cloudValue));
+    }
+    const localNote = localStorage.getItem("myGlobalNote") || "";
+    const cloudNote = cloudData.myGlobalNote || "";
+    merged.myGlobalNote = localNote || cloudNote;
+    for (const key of SYNC_KEYS) if (merged[key] == null && local[key] != null) merged[key] = local[key];
+    return merged;
+  }
+  function applyCloudData(data) {
+    applyingCloud = true;
+    try {
+      for (const key of SYNC_KEYS) {
+        if (Object.prototype.hasOwnProperty.call(data || {}, key)) localStorage.setItem(key, data[key]);
+        else localStorage.removeItem(key);
+      }
+      const stamp = new Date().toLocaleString("fa-IR", { dateStyle:"short", timeStyle:"short" });
+      if ($cloud("cloudLastSync")) $cloud("cloudLastSync").textContent = "آخرین همگام‌سازی: " + stamp;
+      lastSyncAt = Date.now();
+      status("اطلاعات با موفقیت همگام شد", true);
+      // Reload once so every existing screen and setting reflects the incoming cloud data.
+      setTimeout(() => location.reload(), 350);
+    } finally { applyingCloud = false; }
+  }
+  function dataRef() { return doc(db, "users", currentUser.uid, "planner", "main"); }
+  function deviceRef(id=deviceId) { return doc(db, "users", currentUser.uid, "devices", id); }
+  async function writeLocalToCloud() {
+    if (!currentUser || applyingCloud) return;
+    if (syncBusy) { queuedSync = true; return; }
+    syncBusy = true;
+    try {
+      const data = localSnapshot();
+      const serializedSize = new Blob([JSON.stringify(data)]).size;
+      if (serializedSize > 850000) throw new Error("حجم اطلاعات برای یک سند ابری زیاد است. فعلاً همگام‌سازی متوقف شد تا اطلاعات آسیب نبیند.");
+      lastLocalWriteAt = Date.now();
+      await setDoc(dataRef(), { data, updatedAt: lastLocalWriteAt, updatedBy: deviceId });
+      await setDoc(deviceRef(), { name:deviceName, userAgent:navigator.userAgent.slice(0,180), lastSeen:Date.now(), deviceId }, { merge:true });
+      lastSyncAt = Date.now();
+      if ($cloud("cloudLastSync")) $cloud("cloudLastSync").textContent = "آخرین همگام‌سازی: " + new Date(lastSyncAt).toLocaleString("fa-IR", { dateStyle:"short", timeStyle:"short" });
+      status("همگام‌سازی انجام شد", true);
+    } catch (error) {
+      console.error("Cloud sync error:", error);
+      status(error.message || "همگام‌سازی انجام نشد؛ اتصال اینترنت و قوانین دیتابیس را بررسی کن.");
+    } finally {
+      syncBusy = false;
+      if (queuedSync) { queuedSync = false; scheduleSync(500); }
+    }
+  }
+  function scheduleSync(delay=1200) {
+    if (!currentUser || applyingCloud) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(writeLocalToCloud, delay);
+  }
+  async function registerThisDevice() {
+    await setDoc(deviceRef(), { name:deviceName, userAgent:navigator.userAgent.slice(0,180), lastSeen:Date.now(), deviceId }, { merge:true });
+  }
+  function watchDevices() {
+    if (devicesUnsubscribe) devicesUnsubscribe();
+    devicesUnsubscribe = onSnapshot(collection(db, "users", currentUser.uid, "devices"), snapshot => {
+      const host = $cloud("cloudDeviceList");
+      if (!host) return;
+      host.innerHTML = "";
+      if (snapshot.empty) { host.textContent = "هنوز دستگاهی ثبت نشده است."; return; }
+      snapshot.forEach(item => {
+        const info = item.data();
+        const row = document.createElement("div");
+        row.className = "cloud-device-row";
+        const label = document.createElement("span");
+        label.textContent = (info.name || "دستگاه") + (item.id === deviceId ? " (این دستگاه)" : "");
+        const detail = document.createElement("small");
+        detail.textContent = info.lastSeen ? new Date(info.lastSeen).toLocaleString("fa-IR", { dateStyle:"short", timeStyle:"short" }) : "زمان نامشخص";
+        row.append(label, detail);
+        if (item.id === deviceId) {
+          const remove = document.createElement("button");
+          remove.type = "button"; remove.className = "cloud-device-remove"; remove.textContent = "قطع";
+          remove.addEventListener("click", async () => { await deleteDoc(deviceRef(deviceId)); status("این دستگاه از فهرست اتصال خارج شد."); });
+          row.append(remove);
+        }
+        host.append(row);
+      });
+    }, error => { console.error(error); status("دریافت فهرست دستگاه‌ها ممکن نشد."); });
+  }
+  async function startCloudSync() {
+    if (!currentUser) return;
+    if (dataUnsubscribe) dataUnsubscribe();
+    await registerThisDevice();
+    const ref = dataRef();
+    const existing = await getDoc(ref);
+    if (!existing.exists()) {
+      await setDoc(ref, { data:localSnapshot(), updatedAt:Date.now(), updatedBy:deviceId });
+      status("اطلاعات این دستگاه به حساب ابری منتقل شد", true);
+    } else {
+      const cloud = existing.data();
+      const merged = mergeInitialData(cloud.data || {});
+      const localJson = JSON.stringify(localSnapshot());
+      const mergedJson = JSON.stringify(merged);
+      if (mergedJson !== JSON.stringify(cloud.data || {}) || localJson !== mergedJson) {
+        for (const [key,value] of Object.entries(merged)) localStorage.setItem(key,value);
+        await setDoc(ref, { data:merged, updatedAt:Date.now(), updatedBy:deviceId });
+        location.reload();
+        return;
+      }
+    }
+    let firstSnapshot = true;
+    dataUnsubscribe = onSnapshot(ref, snapshot => {
+      if (!snapshot.exists()) return;
+      const cloud = snapshot.data();
+      if (firstSnapshot) { firstSnapshot = false; return; }
+      if (cloud.updatedBy === deviceId || Number(cloud.updatedAt || 0) <= lastLocalWriteAt) return;
+      const incoming = cloud.data || {};
+      const current = localSnapshot();
+      if (JSON.stringify(incoming) !== JSON.stringify(current)) applyCloudData(incoming);
+    }, error => { console.error(error); status("دریافت تغییرات دستگاه دیگر ممکن نشد."); });
+    watchDevices();
+    status("اتصال ابری فعال است", true);
+  }
+  function showSignedIn(user) {
+    $cloud("cloudSignedOut").hidden = true;
+    $cloud("cloudSignedIn").hidden = false;
+    $cloud("cloudUserEmail").textContent = user.email || "حساب گوگل متصل است";
+  }
+  $cloud("googleSignInBtn").addEventListener("click", async () => {
+    try { status("در حال اتصال به حساب گوگل…"); await signInWithPopup(auth, provider); }
+    catch (error) { console.error(error); status(error.code === "auth/unauthorized-domain" ? "دامنه مجاز نیست؛ Authorized domains را بررسی کن." : error.message || "ورود انجام نشد. دوباره تلاش کن."); }
+  });
+  $cloud("googleSignOutBtn").addEventListener("click", async () => {
+    try { if (dataUnsubscribe) dataUnsubscribe(); if (devicesUnsubscribe) devicesUnsubscribe(); if (currentUser) await deleteDoc(deviceRef(deviceId)).catch(()=>{}); await signOut(auth); status("از حساب خارج شدی؛ اطلاعات محلی این دستگاه باقی می‌ماند."); }
+    catch (error) { console.error(error); status("خروج از حساب انجام نشد."); }
+  });
+  $cloud("cloudSyncNowBtn").addEventListener("click", () => { status("در حال همگام‌سازی…"); writeLocalToCloud(); });
+  onAuthStateChanged(auth, async user => {
+    currentUser = user;
+    if (user) {
+      showSignedIn(user);
+      status("در حال آماده‌سازی همگام‌سازی…");
+      try { await startCloudSync(); }
+      catch (error) { console.error(error); status(error.message || "اتصال دیتابیس برقرار نشد. قوانین Firestore را بررسی کن."); }
+    } else {
+      if (dataUnsubscribe) dataUnsubscribe();
+      if (devicesUnsubscribe) devicesUnsubscribe();
+      $cloud("cloudSignedOut").hidden = false;
+      $cloud("cloudSignedIn").hidden = true;
+      status("برای همگام‌سازی، با حساب گوگل وارد شو.");
+    }
+  });
+  window.PlannerCloud = { scheduleSync };
+  window.addEventListener("online", () => { if (currentUser) scheduleSync(300); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && currentUser) registerThisDevice().catch(()=>{}); });
+</script>
+
 </body>
 </html>
