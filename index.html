@@ -181,7 +181,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.4</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.5</strong></div>
     </footer>
   </div>
 
@@ -334,7 +334,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.4</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.5</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -348,14 +348,14 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۴</h2></div>
-    <p class="muted">در این نسخه، اتصال حساب گوگل و همگام‌سازی ابری به برنامه اضافه شده است:</p>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۵</h2></div>
+    <p class="muted">در این نسخه، پایداری اتصال و همگام‌سازی بین دستگاه‌ها بهبود یافته است:</p>
     <ul class="release-notes-list">
-      <li>امکان ورود با حساب گوگل از پنجره «اتصال دستگاه‌ها» اضافه شد.</li>
-      <li>برنامه‌ها، پوشه‌ها، سوابق و یادداشت عمومی بین دستگاه‌های متصل همگام‌سازی می‌شوند.</li>
-      <li>فهرست دستگاه‌های متصل و زمان آخرین همگام‌سازی نمایش داده می‌شود.</li>
-      <li>استفاده بدون ورود همچنان مانند قبل و با ذخیره‌سازی محلی امکان‌پذیر است.</li>
-      <li>تصویر پس‌زمینه برای جلوگیری از ارسال فایل حجیم، فعلاً فقط روی همان دستگاه ذخیره می‌شود.</li>
+      <li>رفع بارگذاری مجدد ناخواسته صفحه هنگام دریافت اطلاعات از فضای ابری.</li>
+      <li>باز نگه داشتن پنجره اتصال هنگام همگام‌سازی و دریافت تغییرات.</li>
+      <li>نمایش فهرست دستگاه‌ها حتی هنگام آماده‌سازی اولیه اطلاعات.</li>
+      <li>ادغام امن‌تر اطلاعات محلی و ابری هنگام اتصال دستگاه جدید.</li>
+      <li>استفاده بدون ورود همچنان با ذخیره‌سازی محلی امکان‌پذیر است.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -547,6 +547,32 @@
         '<p class="muted tiny">با انجام دادن برنامه‌ها، سابقه‌ی آن‌ها اینجا نمایش داده می‌شود.</p>';
     }
     function renderAll() { renderFolders(); renderTasks(); renderHistory(); }
+    window.__plannerApplyCloudSnapshot = function(data) {
+      const safeArray = (key) => { try { const value = JSON.parse(data[key] || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };
+      tasks = safeArray(KEYS.tasks).map((task, index) => ({
+        id: task.id || String(Date.now() + index), title: task.title || task.text || "", date: task.date || "",
+        folder: task.folder || "", note: task.note || "", done: Boolean(task.done), doneAt: task.doneAt || null,
+        createdAt: task.createdAt || new Date().toISOString()
+      }));
+      folders = safeArray(KEYS.folders);
+      history = safeArray(KEYS.history);
+      renderAll();
+      if (Object.prototype.hasOwnProperty.call(data, KEYS.note)) $("globalNote").value = data[KEYS.note] || "";
+      if (Object.prototype.hasOwnProperty.call(data, KEYS.theme)) applyTheme(localStorage.getItem(KEYS.theme) || "purple");
+      if (Object.prototype.hasOwnProperty.call(data, "myPlannerWeeklyReports")) {
+        try { const incoming = JSON.parse(data.myPlannerWeeklyReports || "{}"); weeklyReports = incoming && typeof incoming === "object" ? incoming : {}; } catch (_) { weeklyReports = {}; }
+        if (typeof renderReportArchive === "function") renderReportArchive();
+      }
+      if (Object.prototype.hasOwnProperty.call(data, "myPlannerTimerSoundSettings")) {
+        timerSoundSettings = { ...timerSoundDefaults, ...read("myPlannerTimerSoundSettings", {}) };
+        $("timerSoundEnabled").checked = !!timerSoundSettings.enabled;
+        $("timerSoundVolume").value = timerSoundSettings.volume;
+        $("timerSoundVolumeValue").textContent = `${timerSoundSettings.volume}٪`;
+        const selectedSound = document.querySelector(`input[name="timerSoundChoice"][value="${timerSoundSettings.sound}"]`);
+        if (selectedSound) selectedSound.checked = true;
+      }
+      applyBackgroundSettings();
+    };
     function openModal(id) { $(id).classList.add("show"); }
     function closeModal(id) { $(id).classList.remove("show"); }
     let toastTimer;
@@ -1170,7 +1196,7 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.8.4";
+const APP_VERSION="1.8.5";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
@@ -1316,170 +1342,162 @@ setTimerSlide(0);
   provider.setCustomParameters({ prompt: "select_account" });
 
   const $cloud = id => document.getElementById(id);
-  const SYNC_KEYS = ["myTasks","myFolders","myHistory","myGlobalNote","myTheme","myCustomThemeBase","myCustomThemeAccent","myTimerView","myPlannerTimerState","myPlannerTimerSoundSettings","myPlannerStopwatchState","myPlannerCardStyle","myPlannerBackgroundOpacity","myPlannerDailyActivity","myPlannerWeeklyReports"];
+  // Timer/stopwatch running state stays local to avoid unexpected starts or stops on another device.
+  const SYNC_KEYS = ["myTasks","myFolders","myHistory","myGlobalNote","myTheme","myCustomThemeBase","myCustomThemeAccent","myTimerView","myPlannerTimerSoundSettings","myPlannerCardStyle","myPlannerBackgroundOpacity","myPlannerDailyActivity","myPlannerWeeklyReports"];
   const DEVICE_KEY = "myPlannerCloudDeviceId";
   const deviceId = localStorage.getItem(DEVICE_KEY) || (crypto.randomUUID ? crypto.randomUUID() : "device-" + Date.now() + "-" + Math.random().toString(16).slice(2));
   localStorage.setItem(DEVICE_KEY, deviceId);
   const deviceName = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? "گوشی یا تبلت" : "رایانه";
-  let currentUser = null;
-  let dataUnsubscribe = null;
-  let devicesUnsubscribe = null;
-  let syncTimer = null;
-  let applyingCloud = false;
-  let lastLocalWriteAt = 0;
-  let lastSyncAt = 0;
-  let syncBusy = false;
-  let queuedSync = false;
+  let currentUser = null, dataUnsubscribe = null, devicesUnsubscribe = null, syncTimer = null, presenceTimer = null;
+  let applyingCloud = false, syncBusy = false, queuedSync = false, lastLocalWriteAt = 0, lastSyncAt = 0;
 
   function status(message, good=false) {
     const dot = $cloud("cloudStatus")?.querySelector(".status-dot");
     if ($cloud("cloudStatusText")) $cloud("cloudStatusText").textContent = message;
     if (dot) dot.style.background = good ? "#25a56a" : "#d49b3f";
   }
-  function readJson(key, fallback) {
-    try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; }
-  }
   function localSnapshot() {
     const data = {};
-    for (const key of SYNC_KEYS) {
-      const value = localStorage.getItem(key);
-      if (value !== null) data[key] = value;
-    }
+    for (const key of SYNC_KEYS) { const value = localStorage.getItem(key); if (value !== null) data[key] = value; }
     return data;
   }
   function mergeById(localItems, cloudItems) {
     const result = new Map();
-    for (const item of Array.isArray(cloudItems) ? cloudItems : []) {
-      if (!item) continue;
-      const key = item.id != null ? String(item.id) : String(item.taskId || "") + ":" + String(item.at || JSON.stringify(item));
-      result.set(key, item);
-    }
-    for (const item of Array.isArray(localItems) ? localItems : []) {
-      if (!item) continue;
-      const key = item.id != null ? String(item.id) : String(item.taskId || "") + ":" + String(item.at || JSON.stringify(item));
-      result.set(key, item);
-    }
+    const keyOf = item => item.id != null ? String(item.id) : String(item.taskId || "") + ":" + String(item.at || JSON.stringify(item));
+    for (const item of Array.isArray(cloudItems) ? cloudItems : []) if (item) result.set(keyOf(item), item);
+    for (const item of Array.isArray(localItems) ? localItems : []) if (item) result.set(keyOf(item), item);
     return [...result.values()];
   }
-  function mergeInitialData(cloudData) {
-    const local = localSnapshot();
-    const merged = { ...cloudData };
+  function mergeSnapshots(local, cloudData, preferLocal=false) {
+    const merged = { ...(cloudData || {}) };
     for (const key of ["myTasks","myFolders","myHistory"]) {
-      const localValue = readJson(key, []);
-      const cloudValue = (() => { try { return JSON.parse(cloudData[key] || "[]"); } catch { return []; } })();
-      merged[key] = JSON.stringify(mergeById(localValue, cloudValue));
+      const parse = value => { try { const v = JSON.parse(value || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+      merged[key] = JSON.stringify(mergeById(parse(local[key]), parse(cloudData?.[key])));
     }
-    const localNote = localStorage.getItem("myGlobalNote") || "";
-    const cloudNote = cloudData.myGlobalNote || "";
-    merged.myGlobalNote = localNote || cloudNote;
-    for (const key of SYNC_KEYS) if (merged[key] == null && local[key] != null) merged[key] = local[key];
+    // On first connection, an existing cloud preference wins over a fresh device's defaults.
+    // During a manual/local change sync, the current device's preference is uploaded.
+    for (const key of SYNC_KEYS) {
+      if (["myTasks","myFolders","myHistory"].includes(key)) continue;
+      if (local[key] != null && (preferLocal || cloudData?.[key] == null)) merged[key] = local[key];
+    }
     return merged;
+  }
+  function dataRef() { return doc(db, "users", currentUser.uid, "planner", "main"); }
+  function deviceRef(id=deviceId) { return doc(db, "users", currentUser.uid, "devices", id); }
+  function showLastSync(time=Date.now()) {
+    lastSyncAt = time;
+    if ($cloud("cloudLastSync")) $cloud("cloudLastSync").textContent = "آخرین همگام‌سازی: " + new Date(time).toLocaleString("fa-IR", { dateStyle:"short", timeStyle:"short" });
   }
   function applyCloudData(data) {
     applyingCloud = true;
     try {
-      for (const key of SYNC_KEYS) {
-        if (Object.prototype.hasOwnProperty.call(data || {}, key)) localStorage.setItem(key, data[key]);
-        else localStorage.removeItem(key);
-      }
-      const stamp = new Date().toLocaleString("fa-IR", { dateStyle:"short", timeStyle:"short" });
-      if ($cloud("cloudLastSync")) $cloud("cloudLastSync").textContent = "آخرین همگام‌سازی: " + stamp;
-      lastSyncAt = Date.now();
+      for (const key of SYNC_KEYS) if (Object.prototype.hasOwnProperty.call(data || {}, key)) localStorage.setItem(key, data[key]);
+      window.__plannerApplyCloudSnapshot?.(data || {});
+      showLastSync();
       status("اطلاعات با موفقیت همگام شد", true);
-      // Reload once so every existing screen and setting reflects the incoming cloud data.
-      setTimeout(() => location.reload(), 350);
+    } catch (error) {
+      console.error("Cloud apply error:", error);
+      status("دریافت اطلاعات انجام شد، اما نمایش تغییرات با مشکل روبه‌رو شد.");
     } finally { applyingCloud = false; }
   }
-  function dataRef() { return doc(db, "users", currentUser.uid, "planner", "main"); }
-  function deviceRef(id=deviceId) { return doc(db, "users", currentUser.uid, "devices", id); }
+  async function registerThisDevice() {
+    if (!currentUser) return;
+    await setDoc(deviceRef(), { name:deviceName, userAgent:navigator.userAgent.slice(0,120), lastSeen:Date.now(), deviceId }, { merge:true });
+  }
+  function watchDevices() {
+    if (devicesUnsubscribe) devicesUnsubscribe();
+    $cloud("cloudDeviceList").textContent = "در حال دریافت فهرست دستگاه‌ها…";
+    devicesUnsubscribe = onSnapshot(collection(db, "users", currentUser.uid, "devices"), snapshot => {
+      const host = $cloud("cloudDeviceList");
+      if (!host) return;
+      host.replaceChildren();
+      if (snapshot.empty) { host.textContent = "هنوز دستگاهی ثبت نشده است."; return; }
+      snapshot.forEach(item => {
+        const info = item.data(), row = document.createElement("div"), label = document.createElement("span"), detail = document.createElement("small");
+        row.className = "cloud-device-row";
+        label.textContent = (info.name || "دستگاه") + (item.id === deviceId ? " (این دستگاه)" : "");
+        detail.textContent = info.lastSeen ? new Date(info.lastSeen).toLocaleString("fa-IR", { dateStyle:"short", timeStyle:"short" }) : "زمان نامشخص";
+        row.append(label, detail);
+        if (item.id === deviceId) {
+          const remove = document.createElement("button");
+          remove.type = "button"; remove.className = "cloud-device-remove"; remove.textContent = "قطع";
+          remove.addEventListener("click", async () => {
+            try { await deleteDoc(deviceRef(deviceId)); status("این دستگاه از فهرست اتصال خارج شد."); }
+            catch (error) { console.error(error); status("قطع دستگاه انجام نشد."); }
+          });
+          row.append(remove);
+        }
+        host.append(row);
+      });
+    }, error => { console.error("Device list error:", error); status("دریافت فهرست دستگاه‌ها ممکن نشد؛ اتصال اینترنت را بررسی کن."); });
+  }
   async function writeLocalToCloud() {
     if (!currentUser || applyingCloud) return;
     if (syncBusy) { queuedSync = true; return; }
     syncBusy = true;
     try {
-      const data = localSnapshot();
-      const serializedSize = new Blob([JSON.stringify(data)]).size;
-      if (serializedSize > 850000) throw new Error("حجم اطلاعات برای یک سند ابری زیاد است. فعلاً همگام‌سازی متوقف شد تا اطلاعات آسیب نبیند.");
-      lastLocalWriteAt = Date.now();
-      await setDoc(dataRef(), { data, updatedAt: lastLocalWriteAt, updatedBy: deviceId });
-      await setDoc(deviceRef(), { name:deviceName, userAgent:navigator.userAgent.slice(0,180), lastSeen:Date.now(), deviceId }, { merge:true });
-      lastSyncAt = Date.now();
-      if ($cloud("cloudLastSync")) $cloud("cloudLastSync").textContent = "آخرین همگام‌سازی: " + new Date(lastSyncAt).toLocaleString("fa-IR", { dateStyle:"short", timeStyle:"short" });
+      const ref = dataRef();
+      const local = localSnapshot();
+      const existing = await getDoc(ref);
+      const cloudData = existing.exists() ? (existing.data().data || {}) : {};
+      const merged = existing.exists() ? mergeSnapshots(local, cloudData, true) : local;
+      const serializedSize = new Blob([JSON.stringify(merged)]).size;
+      if (serializedSize > 850000) throw new Error("حجم اطلاعات برای یک سند ابری زیاد است؛ برای جلوگیری از آسیب، همگام‌سازی متوقف شد.");
+      const now = Date.now();
+      lastLocalWriteAt = now;
+      await setDoc(ref, { data:merged, updatedAt:now, updatedBy:deviceId });
+      if (JSON.stringify(merged) !== JSON.stringify(local)) applyCloudData(merged);
+      await registerThisDevice();
+      showLastSync(now);
       status("همگام‌سازی انجام شد", true);
     } catch (error) {
       console.error("Cloud sync error:", error);
       status(error.message || "همگام‌سازی انجام نشد؛ اتصال اینترنت و قوانین دیتابیس را بررسی کن.");
     } finally {
       syncBusy = false;
-      if (queuedSync) { queuedSync = false; scheduleSync(500); }
+      if (queuedSync) { queuedSync = false; scheduleSync(700); }
     }
   }
-  function scheduleSync(delay=1200) {
+  function scheduleSync(delay=1400) {
     if (!currentUser || applyingCloud) return;
     clearTimeout(syncTimer);
     syncTimer = setTimeout(writeLocalToCloud, delay);
-  }
-  async function registerThisDevice() {
-    await setDoc(deviceRef(), { name:deviceName, userAgent:navigator.userAgent.slice(0,180), lastSeen:Date.now(), deviceId }, { merge:true });
-  }
-  function watchDevices() {
-    if (devicesUnsubscribe) devicesUnsubscribe();
-    devicesUnsubscribe = onSnapshot(collection(db, "users", currentUser.uid, "devices"), snapshot => {
-      const host = $cloud("cloudDeviceList");
-      if (!host) return;
-      host.innerHTML = "";
-      if (snapshot.empty) { host.textContent = "هنوز دستگاهی ثبت نشده است."; return; }
-      snapshot.forEach(item => {
-        const info = item.data();
-        const row = document.createElement("div");
-        row.className = "cloud-device-row";
-        const label = document.createElement("span");
-        label.textContent = (info.name || "دستگاه") + (item.id === deviceId ? " (این دستگاه)" : "");
-        const detail = document.createElement("small");
-        detail.textContent = info.lastSeen ? new Date(info.lastSeen).toLocaleString("fa-IR", { dateStyle:"short", timeStyle:"short" }) : "زمان نامشخص";
-        row.append(label, detail);
-        if (item.id === deviceId) {
-          const remove = document.createElement("button");
-          remove.type = "button"; remove.className = "cloud-device-remove"; remove.textContent = "قطع";
-          remove.addEventListener("click", async () => { await deleteDoc(deviceRef(deviceId)); status("این دستگاه از فهرست اتصال خارج شد."); });
-          row.append(remove);
-        }
-        host.append(row);
-      });
-    }, error => { console.error(error); status("دریافت فهرست دستگاه‌ها ممکن نشد."); });
   }
   async function startCloudSync() {
     if (!currentUser) return;
     if (dataUnsubscribe) dataUnsubscribe();
     await registerThisDevice();
+    watchDevices();
+    if (presenceTimer) clearInterval(presenceTimer);
+    presenceTimer = setInterval(() => registerThisDevice().catch(error => console.warn("Presence update:", error)), 60000);
+
     const ref = dataRef();
     const existing = await getDoc(ref);
     if (!existing.exists()) {
-      await setDoc(ref, { data:localSnapshot(), updatedAt:Date.now(), updatedBy:deviceId });
+      const local = localSnapshot();
+      const now = Date.now(); lastLocalWriteAt = now;
+      await setDoc(ref, { data:local, updatedAt:now, updatedBy:deviceId });
+      showLastSync(now);
       status("اطلاعات این دستگاه به حساب ابری منتقل شد", true);
     } else {
-      const cloud = existing.data();
-      const merged = mergeInitialData(cloud.data || {});
-      const localJson = JSON.stringify(localSnapshot());
-      const mergedJson = JSON.stringify(merged);
-      if (mergedJson !== JSON.stringify(cloud.data || {}) || localJson !== mergedJson) {
-        for (const [key,value] of Object.entries(merged)) localStorage.setItem(key,value);
-        await setDoc(ref, { data:merged, updatedAt:Date.now(), updatedBy:deviceId });
-        location.reload();
-        return;
+      const cloudData = existing.data().data || {};
+      const merged = mergeSnapshots(localSnapshot(), cloudData, false);
+      if (JSON.stringify(merged) !== JSON.stringify(cloudData)) {
+        const now = Date.now(); lastLocalWriteAt = now;
+        await setDoc(ref, { data:merged, updatedAt:now, updatedBy:deviceId });
       }
+      applyCloudData(merged);
     }
+
     let firstSnapshot = true;
     dataUnsubscribe = onSnapshot(ref, snapshot => {
       if (!snapshot.exists()) return;
       const cloud = snapshot.data();
       if (firstSnapshot) { firstSnapshot = false; return; }
-      if (cloud.updatedBy === deviceId || Number(cloud.updatedAt || 0) <= lastLocalWriteAt) return;
+      if (cloud.updatedBy === deviceId) return;
       const incoming = cloud.data || {};
-      const current = localSnapshot();
-      if (JSON.stringify(incoming) !== JSON.stringify(current)) applyCloudData(incoming);
-    }, error => { console.error(error); status("دریافت تغییرات دستگاه دیگر ممکن نشد."); });
-    watchDevices();
+      if (JSON.stringify(incoming) !== JSON.stringify(localSnapshot())) applyCloudData(incoming);
+    }, error => { console.error("Data listener error:", error); status("دریافت تغییرات دستگاه دیگر ممکن نشد؛ اتصال اینترنت را بررسی کن."); });
     status("اتصال ابری فعال است", true);
   }
   function showSignedIn(user) {
@@ -1492,8 +1510,12 @@ setTimerSlide(0);
     catch (error) { console.error(error); status(error.code === "auth/unauthorized-domain" ? "دامنه مجاز نیست؛ Authorized domains را بررسی کن." : error.message || "ورود انجام نشد. دوباره تلاش کن."); }
   });
   $cloud("googleSignOutBtn").addEventListener("click", async () => {
-    try { if (dataUnsubscribe) dataUnsubscribe(); if (devicesUnsubscribe) devicesUnsubscribe(); if (currentUser) await deleteDoc(deviceRef(deviceId)).catch(()=>{}); await signOut(auth); status("از حساب خارج شدی؛ اطلاعات محلی این دستگاه باقی می‌ماند."); }
-    catch (error) { console.error(error); status("خروج از حساب انجام نشد."); }
+    try {
+      if (dataUnsubscribe) dataUnsubscribe(); if (devicesUnsubscribe) devicesUnsubscribe();
+      if (presenceTimer) clearInterval(presenceTimer); clearTimeout(syncTimer);
+      if (currentUser) await deleteDoc(deviceRef(deviceId)).catch(()=>{});
+      await signOut(auth); status("از حساب خارج شدی؛ اطلاعات محلی این دستگاه باقی می‌ماند.");
+    } catch (error) { console.error(error); status("خروج از حساب انجام نشد."); }
   });
   $cloud("cloudSyncNowBtn").addEventListener("click", () => { status("در حال همگام‌سازی…"); writeLocalToCloud(); });
   onAuthStateChanged(auth, async user => {
@@ -1502,17 +1524,17 @@ setTimerSlide(0);
       showSignedIn(user);
       status("در حال آماده‌سازی همگام‌سازی…");
       try { await startCloudSync(); }
-      catch (error) { console.error(error); status(error.message || "اتصال دیتابیس برقرار نشد. قوانین Firestore را بررسی کن."); }
+      catch (error) { console.error("Initial cloud sync error:", error); status(error.message || "اتصال دیتابیس برقرار نشد؛ قوانین Firestore و اینترنت را بررسی کن."); }
     } else {
-      if (dataUnsubscribe) dataUnsubscribe();
-      if (devicesUnsubscribe) devicesUnsubscribe();
-      $cloud("cloudSignedOut").hidden = false;
-      $cloud("cloudSignedIn").hidden = true;
+      if (dataUnsubscribe) dataUnsubscribe(); if (devicesUnsubscribe) devicesUnsubscribe();
+      if (presenceTimer) clearInterval(presenceTimer); clearTimeout(syncTimer);
+      $cloud("cloudSignedOut").hidden = false; $cloud("cloudSignedIn").hidden = true;
+      if ($cloud("cloudDeviceList")) $cloud("cloudDeviceList").textContent = "برای دیدن دستگاه‌ها وارد حساب گوگل شو.";
       status("برای همگام‌سازی، با حساب گوگل وارد شو.");
     }
   });
   window.PlannerCloud = { scheduleSync };
-  window.addEventListener("online", () => { if (currentUser) scheduleSync(300); });
+  window.addEventListener("online", () => { if (currentUser) scheduleSync(400); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && currentUser) registerThisDevice().catch(()=>{}); });
 </script>
 
