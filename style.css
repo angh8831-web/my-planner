@@ -520,3 +520,19 @@ body.has-custom-background > .app-toast { position:fixed; z-index:80; }
 .settings-appearance-group { display:block; }
 .weekly-report-entry { position:relative; z-index:1; }
 @media(max-width:420px){.weekly-report-entry{align-items:center;flex-direction:row}.weekly-report-entry .text-btn{align-self:center}}
+
+
+/* نسخه 1.8.2: تنظیمات صدای پایان تایمر */
+.timer-sound-settings{margin-top:4px}
+.timer-sound-toggle{display:flex!important;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2);font-size:12px}
+.timer-sound-toggle input,.timer-sound-option input{width:auto;margin:0;accent-color:var(--primary)}
+.timer-sound-list{display:grid;gap:8px;margin:12px 0}
+.timer-sound-option{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.timer-sound-option:has(input:checked){border-color:var(--primary);background:var(--soft)}
+.timer-sound-option label{display:flex;align-items:center;gap:9px;min-width:0;margin:0;cursor:pointer}
+.timer-sound-option label span{display:grid;gap:3px}
+.timer-sound-option strong{font-size:12px;color:var(--text)}
+.timer-sound-option small{font-size:10px;color:var(--muted)}
+.timer-sound-preview{flex-shrink:0;border:1px solid var(--border);border-radius:9px;padding:7px 10px;background:var(--surface);color:var(--primary);font:inherit;font-size:10px;cursor:pointer}
+.timer-sound-settings input[type=range]{accent-color:var(--primary)}
+@media(max-width:360px){.timer-sound-option{align-items:flex-start;flex-direction:column}.timer-sound-preview{align-self:flex-end}}

@@ -181,7 +181,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.1</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.2</strong></div>
     </footer>
   </div>
 
@@ -301,6 +301,23 @@
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section>
       <div class="settings-divider"></div>
+      <section class="settings-group timer-sound-settings" aria-labelledby="timerSoundTitle">
+        <h3 class="settings-main-title" id="timerSoundTitle">🔔 صدای تایمر</h3>
+        <p class="muted small-text">صدای دلخواهت را انتخاب کن و قبل از ذخیره، پیش‌نمایش آن را بشنو.</p>
+        <label class="timer-sound-toggle"><input type="checkbox" id="timerSoundEnabled" checked> پخش صدا هنگام پایان تایمر</label>
+        <div class="timer-sound-list" id="timerSoundList">
+          <div class="timer-sound-option"><label><input type="radio" name="timerSoundChoice" value="classic" checked><span><strong>زنگ کلاسیک</strong><small>سه نت زنگی و آشنا</small></span></label><button type="button" class="timer-sound-preview" data-preview-sound="classic">▶ پیش‌نمایش</button></div>
+          <div class="timer-sound-option"><label><input type="radio" name="timerSoundChoice" value="digital"><span><strong>زنگ دیجیتال</strong><small>بوق الکترونیکی کوتاه</small></span></label><button type="button" class="timer-sound-preview" data-preview-sound="digital">▶ پیش‌نمایش</button></div>
+          <div class="timer-sound-option"><label><input type="radio" name="timerSoundChoice" value="double"><span><strong>زنگ دوضرب</strong><small>دو ضرب‌آهنگ مشخص</small></span></label><button type="button" class="timer-sound-preview" data-preview-sound="double">▶ پیش‌نمایش</button></div>
+          <div class="timer-sound-option"><label><input type="radio" name="timerSoundChoice" value="gentle"><span><strong>زنگ ملایم</strong><small>آرام و نرم</small></span></label><button type="button" class="timer-sound-preview" data-preview-sound="gentle">▶ پیش‌نمایش</button></div>
+          <div class="timer-sound-option"><label><input type="radio" name="timerSoundChoice" value="clock"><span><strong>زنگ ساعت</strong><small>ریتم کوتاه شبیه ساعت</small></span></label><button type="button" class="timer-sound-preview" data-preview-sound="clock">▶ پیش‌نمایش</button></div>
+          <div class="timer-sound-option"><label><input type="radio" name="timerSoundChoice" value="modern"><span><strong>زنگ مدرن</strong><small>چند نت شفاف و امروزی</small></span></label><button type="button" class="timer-sound-preview" data-preview-sound="modern">▶ پیش‌نمایش</button></div>
+        </div>
+        <label for="timerSoundVolume">بلندی صدا: <strong id="timerSoundVolumeValue">۶۰٪</strong></label>
+        <input type="range" id="timerSoundVolume" min="0" max="100" value="60">
+        <p class="muted small-text" id="timerSoundHint" aria-live="polite">انتخاب‌ها به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</p>
+      </section>
+      <div class="settings-divider"></div>
       <h3 class="settings-subtitle">راهنمای سایت</h3>
       <button class="secondary-btn" id="openGuideBtn" type="button">📖 نمایش دوباره‌ی راهنمای خوش‌آمدگویی</button>
       <div class="settings-divider"></div>
@@ -308,7 +325,7 @@
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.1</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.2</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -331,6 +348,7 @@
       <li>برنامه‌های عقب‌افتاده کمی بزرگ‌تر دیده می‌شوند و امکان انجام، انتقال یا حذف آن‌ها وجود دارد.</li>
       <li>چیدمان پنجره‌های شناور هنگام انتخاب تصویر پس‌زمینه اصلاح شد.</li>
       <li>محدوده شفافیت تصویر پس‌زمینه از ۵ تا ۷۵ درصد افزایش یافت.</li>
+      <li>بخش مستقل صدای تایمر با شش زنگ، پیش‌نمایش و تنظیم بلندی صدا اضافه شد.</li>
       <li>فاصله بخش گزارش هفتگی و دکمه آرشیو آن بهبود پیدا کرد.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
@@ -662,23 +680,89 @@
       $("timerStartBtn").textContent = timerRunning ? "Ⅱ توقف" : (timerRemaining < timerDuration && timerRemaining > 0 ? "▶ ادامه" : "▶ شروع");
       ["timerHours","timerMinutes","timerSeconds"].forEach(id => $(id).disabled = timerRunning);
     }
-    function timerBeep() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        [0,0.28,0.56].forEach((delay) => {
-          const oscillator = ctx.createOscillator();
-          const gain = ctx.createGain();
-          oscillator.connect(gain); gain.connect(ctx.destination);
-          oscillator.frequency.value = 660;
-          gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
-          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + delay + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + 0.2);
-          oscillator.start(ctx.currentTime + delay); oscillator.stop(ctx.currentTime + delay + 0.22);
-        });
-      } catch (error) { /* صدای هشدار به پشتیبانی مرورگر بستگی دارد. */ }
+    // صداها به‌صورت موج صوتی در خود برنامه ساخته می‌شوند؛ فایل یا سرویس بیرونی لازم نیست.
+    const TIMER_SOUND_KEY = "myPlannerTimerSoundSettings";
+    const timerSoundDefaults = { enabled:true, sound:"classic", volume:60 };
+    let timerSoundSettings = { ...timerSoundDefaults, ...read(TIMER_SOUND_KEY, {}) };
+    let timerAudioContext = null;
+    let timerSoundNodes = [];
+    const timerSoundPatterns = {
+      classic: [{f:784,d:.18},{f:988,d:.2},{f:1175,d:.32}],
+      digital: [{f:880,d:.11,w:"square"},{f:660,d:.11,w:"square"},{f:880,d:.2,w:"square"}],
+      double: [{f:1046,d:.16},{f:1046,d:.16},{f:784,d:.28}],
+      gentle: [{f:659,d:.28},{f:784,d:.3},{f:988,d:.42}],
+      clock: [{f:1318,d:.09},{f:988,d:.09},{f:1318,d:.09},{f:988,d:.24}],
+      modern: [{f:523,d:.13},{f:659,d:.13},{f:831,d:.13},{f:1046,d:.32}]
+    };
+    function timerSoundSave() {
+      safeStorageSet(TIMER_SOUND_KEY, JSON.stringify(timerSoundSettings));
     }
+    function timerStopSound() {
+      timerSoundNodes.forEach(node => { try { node.stop(); } catch (_) {} });
+      timerSoundNodes = [];
+    }
+    async function timerPlaySound(soundName = timerSoundSettings.sound, preview = false) {
+      if (!preview && !timerSoundSettings.enabled) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        $("timerSoundHint").textContent = "مرورگر این دستگاه از پخش صدای داخلی پشتیبانی نمی‌کند.";
+        return;
+      }
+      try {
+        timerStopSound();
+        if (!timerAudioContext || timerAudioContext.state === "closed") timerAudioContext = new AudioCtx();
+        if (timerAudioContext.state === "suspended") await timerAudioContext.resume();
+        const ctx = timerAudioContext;
+        const pattern = timerSoundPatterns[soundName] || timerSoundPatterns.classic;
+        let at = ctx.currentTime + .04;
+        const volume = Math.max(0, Math.min(1, Number(timerSoundSettings.volume) / 100)) * .22;
+        pattern.forEach(note => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = note.w || "sine";
+          osc.frequency.setValueAtTime(note.f, at);
+          gain.gain.setValueAtTime(.0001, at);
+          gain.gain.exponentialRampToValueAtTime(Math.max(.0002, volume), at + .018);
+          gain.gain.setValueAtTime(Math.max(.0002, volume), at + Math.max(.03, note.d - .045));
+          gain.gain.exponentialRampToValueAtTime(.0001, at + note.d);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(at); osc.stop(at + note.d + .015);
+          timerSoundNodes.push(osc);
+          at += note.d + (soundName === "gentle" ? .055 : .075);
+        });
+        $("timerSoundHint").textContent = preview ? "پیش‌نمایش صدا پخش شد." : "";
+        const total = pattern.reduce((sum,n)=>sum+n.d,0) + pattern.length * .08;
+        window.setTimeout(() => { timerSoundNodes = []; }, total * 1000 + 300);
+      } catch (error) {
+        $("timerSoundHint").textContent = "پخش صدا ممکن نشد؛ یک بار دکمه پیش‌نمایش را لمس کن.";
+      }
+    }
+    function timerSoundInit() {
+      $("timerSoundEnabled").checked = !!timerSoundSettings.enabled;
+      $("timerSoundVolume").value = timerSoundSettings.volume;
+      $("timerSoundVolumeValue").textContent = `${timerSoundSettings.volume}٪`;
+      const selected = document.querySelector(`input[name="timerSoundChoice"][value="${timerSoundSettings.sound}"]`);
+      if (selected) selected.checked = true;
+      $("timerSoundEnabled").addEventListener("change", event => {
+        timerSoundSettings.enabled = event.target.checked; timerSoundSave();
+      });
+      document.querySelectorAll('input[name="timerSoundChoice"]').forEach(input => input.addEventListener("change", event => {
+        timerSoundSettings.sound = event.target.value; timerSoundSave();
+      }));
+      $("timerSoundVolume").addEventListener("input", event => {
+        timerSoundSettings.volume = Number(event.target.value);
+        $("timerSoundVolumeValue").textContent = `${timerSoundSettings.volume}٪`;
+        timerSoundSave();
+      });
+      document.querySelectorAll("[data-preview-sound]").forEach(button => button.addEventListener("click", () => {
+        const choice = button.dataset.previewSound;
+        document.querySelector(`input[name="timerSoundChoice"][value="${choice}"]`).checked = true;
+        timerSoundSettings.sound = choice; timerSoundSave();
+        timerPlaySound(choice, true);
+      }));
+    }
+    timerSoundInit();
+    function timerBeep() { timerPlaySound(timerSoundSettings.sound, false); }
     function timerComplete() {
       clearInterval(timerInterval); timerInterval = null;
       timerRunning = false; timerRemaining = 0; timerEndAt = null; timerFinished = true;
@@ -1058,7 +1142,7 @@
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
   </script>
   <script>
-const APP_VERSION="1.8.1";
+const APP_VERSION="1.8.2";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
