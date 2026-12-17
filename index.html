@@ -42,6 +42,13 @@
       </div>
     </section>
 
+    <section class="exam-island" id="examIsland" hidden role="button" tabindex="0" aria-label="نمایش نزدیک‌ترین امتحان">
+      <span class="exam-island-icon">📚</span>
+      <span class="exam-island-copy"><strong id="examIslandTitle">امتحان بعدی</strong><small id="examIslandCountdown">—</small></span>
+      <span class="exam-island-date" id="examIslandDate"></span>
+    </section>
+    <button type="button" class="exam-entry-btn" id="openExamPlanner">📚 برنامه امتحانی <span>↗</span></button>
+
     <section class="stats-grid">
       <div class="stat-card"><span>📋</span><div><strong id="totalCount">0</strong><small>همه برنامه‌ها</small></div></div>
       <div class="stat-card"><span>✅</span><div><strong id="doneCount">0</strong><small>انجام‌شده</small></div></div>
@@ -183,7 +190,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.7</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.8</strong></div>
     </footer>
   </div>
 
@@ -338,7 +345,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.7</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.8</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -362,15 +369,15 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۷</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۸</h2></div>
     <p class="muted">امکانات و اصلاحات این نسخه:</p>
     <ul class="release-notes-list">
-      <li>رفع مشکل بازگشت برنامه‌های حذف‌شده هنگام همگام‌سازی دستگاه‌ها.</li>
-      <li>افزودن ایمیل سازنده در بخش ارتباط با سازنده.</li>
-      <li>امکان ساخت PDF از یادداشت‌های کلی با پشتیبانی از متن فارسی و چندصفحه‌ای.</li>
-      <li>نمایش گزارش زنده‌ی هفته‌ی جاری و ذخیره‌ی گزارش نهایی در آرشیو پس از پایان هفته.</li>
-      <li>افزودن نام و خوشامدگویی زمان‌محور؛ همگام‌سازی نام کاملاً اختیاری است.</li>
-      <li>تبدیل کارت‌ها و فیلدها به ظاهر شیشه‌ای هنگام انتخاب تصویر پس‌زمینه.</li>
+      <li>اصلاح راست‌چین بودن و نمایش متن گزینه همگام‌سازی نام در صفحه ثبت نام.</li>
+      <li>افزودن صفحه مستقل برنامه امتحانی با جدول قابل افزودن، ویرایش و حذف.</li>
+      <li>ثبت تاریخ شمسی، روز هفته، ساعت شروع و محدوده درس برای هر امتحان.</li>
+      <li>نمایش داینامیک آیلند نزدیک‌ترین امتحان و شمارش معکوس آن در صفحه اصلی.</li>
+      <li>افزودن وضعیت آمادگی و امکان علامت‌گذاری امتحان برگزارشده.</li>
+      <li>همگام‌سازی برنامه امتحانی بین دستگاه‌های متصل به همان حساب گوگل.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -406,6 +413,26 @@
     </section>
   </div>
 
+  <div class="modal-backdrop" id="examPlannerModal"><section class="modal exam-modal">
+    <div class="modal-head"><h2>📚 برنامه امتحانی</h2><button class="close-btn" data-close="examPlannerModal" type="button">×</button></div>
+    <p class="muted small-text">امتحان‌هایت را اینجا ثبت کن؛ این بخش مستقل از برنامه‌های روزانه است.</p>
+    <form id="examForm" class="exam-form">
+      <input type="hidden" id="examEditId">
+      <label for="examSubject">نام درس</label><input id="examSubject" type="text" maxlength="70" placeholder="مثلاً ریاضی" required>
+      <div class="exam-form-grid">
+        <div><label for="examDate">تاریخ امتحان (شمسی در نمایش)</label><input id="examDate" type="date" required><small id="examJalaliHint" class="jalali-date-hint">تاریخ شمسی: —</small></div>
+        <div><label for="examTime">ساعت شروع</label><input id="examTime" type="time" value="08:00" required></div>
+      </div>
+      <label for="examRange">محدوده درس / محتوای امتحان</label><input id="examRange" type="text" maxlength="160" placeholder="مثلاً فصل ۲ تا ۵">
+      <label for="examStatus">وضعیت آمادگی</label><select id="examStatus"><option value="not-started">مطالعه نکرده‌ام</option><option value="in-progress">در حال مطالعه</option><option value="ready">آماده امتحان هستم</option><option value="held">امتحان برگزار شده</option></select>
+      <button class="primary-btn" id="examSaveBtn" type="submit">＋ افزودن امتحان</button>
+      <button class="secondary-btn exam-cancel-edit" id="examCancelEdit" type="button" hidden>لغو ویرایش</button>
+    </form>
+    <div class="exam-list-heading"><strong>امتحان‌های ثبت‌شده</strong><small id="examCount">۰ امتحان</small></div>
+    <div id="examList" class="exam-list"><p class="muted small-text">هنوز امتحانی ثبت نکرده‌ای.</p></div>
+    <button class="primary-btn exam-finish-btn" id="finishExamEditing" type="button">اتمام ویرایش</button>
+  </section></div>
+
   <div class="modal-backdrop" id="editModal">
     <section class="modal">
       <div class="modal-head"><h2>ویرایش برنامه</h2><button class="close-btn" data-close="editModal">×</button></div>
@@ -431,6 +458,14 @@
       try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
       catch { return fallback; }
     };
+    const EXAMS_KEY = "myPlannerExams";
+    const DELETED_EXAMS_KEY = "myPlannerDeletedExamIds";
+    let deletedExamIds = read(DELETED_EXAMS_KEY, []);
+    if (!Array.isArray(deletedExamIds)) deletedExamIds = [];
+    const deletedExamSet = new Set(deletedExamIds.map(String));
+    let exams = read(EXAMS_KEY, []);
+    if (!Array.isArray(exams)) exams = [];
+    exams = exams.filter(exam => !deletedExamSet.has(String(exam.id)));
     const DELETED_TASKS_KEY = "myPlannerDeletedTaskIds";
     let deletedTaskIds = read(DELETED_TASKS_KEY, []);
     if (!Array.isArray(deletedTaskIds)) deletedTaskIds = [];
@@ -601,7 +636,11 @@
       }));
       folders = safeArray(KEYS.folders);
       history = safeArray(KEYS.history);
+      const deletedExams = safeArray(DELETED_EXAMS_KEY); deletedExamSet.clear(); deletedExams.forEach(id => deletedExamSet.add(String(id)));
+      exams = safeArray(EXAMS_KEY).filter(exam => !deletedExamSet.has(String(exam.id)));
       renderAll();
+      renderExams();
+      updateExamIsland();
       if (Object.prototype.hasOwnProperty.call(data, KEYS.note)) $("globalNote").value = data[KEYS.note] || "";
       if (Object.prototype.hasOwnProperty.call(data, KEYS.theme)) applyTheme(localStorage.getItem(KEYS.theme) || "purple");
       if (Object.prototype.hasOwnProperty.call(data, "myPlannerWeeklyReports")) {
@@ -1250,13 +1289,72 @@
     checkWeeklyReport();
     const weeklyFinalizeTimer=setInterval(()=>{const now=new Date();if(now.getDay()===6&&now.getHours()===0&&now.getMinutes()<2)checkWeeklyReport();},60000);
 
+    // برنامه امتحانی مستقل از فهرست برنامه‌های روزانه نگهداری می‌شود.
+    const examWeekdays = ["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"];
+    function examLocalDateTime(exam){ return new Date(`${exam.date}T${exam.time || "00:00"}:00`); }
+    function examJalali(dateValue){
+      if(!dateValue)return "—";
+      const d=new Date(dateValue+"T12:00:00");
+      return new Intl.DateTimeFormat("fa-IR-u-ca-persian-nu-latn",{year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+    }
+    function updateExamDateHint(){ $("examJalaliHint").textContent="تاریخ شمسی: "+examJalali($("examDate").value); }
+    function saveExams(){
+      try{ localStorage.setItem(EXAMS_KEY,JSON.stringify(exams)); localStorage.setItem(DELETED_EXAMS_KEY,JSON.stringify([...deletedExamSet])); window.PlannerCloud?.scheduleSync(); return true; }
+      catch(err){ console.error("Exam save error:",err); alert("ذخیره برنامه امتحانی انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن."); return false; }
+    }
+    function examStatusLabel(status){return ({"not-started":"مطالعه نکرده‌ام","in-progress":"در حال مطالعه","ready":"آماده امتحان هستم","held":"برگزار شده"})[status]||"مطالعه نکرده‌ام";}
+    function renderExams(){
+      const list=$("examList");
+      const sorted=exams.slice().sort((a,b)=>examLocalDateTime(a)-examLocalDateTime(b));
+      $("examCount").textContent=faNumber(sorted.length)+" امتحان";
+      if(!sorted.length){list.innerHTML='<p class="muted small-text">هنوز امتحانی ثبت نکرده‌ای. از فرم بالا اولین امتحانت را اضافه کن.</p>';return;}
+      list.innerHTML=`<div class="exam-table-wrap"><table class="exam-table"><thead><tr><th>درس</th><th>روز و تاریخ</th><th>ساعت</th><th>محتوای امتحان</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>${sorted.map(exam=>{
+        const d=new Date(exam.date+"T12:00:00"), weekday=examWeekdays[d.getDay()];
+        const past=examLocalDateTime(exam)<new Date()&&exam.status!=="held";
+        return `<tr class="${exam.status==="held"?"exam-held":""}"><td><strong>${safeText(exam.subject)}</strong></td><td>${safeText(weekday)}<small>${safeText(examJalali(exam.date))}</small></td><td>${safeText(exam.time)}</td><td>${safeText(exam.range||"—")}</td><td><span class="exam-status exam-status-${safeText(exam.status)}">${past?"تاریخ گذشته · ":""}${examStatusLabel(exam.status)}</span></td><td class="exam-table-actions"><button type="button" class="mini-btn" data-exam-edit="${safeText(exam.id)}" title="ویرایش">✏️</button><button type="button" class="mini-btn" data-exam-delete="${safeText(exam.id)}" title="حذف">🗑️</button></td></tr>`;
+      }).join("")}</tbody></table></div>`;
+    }
+    function resetExamForm(){ $("examForm").reset(); $("examEditId").value=""; $("examTime").value="08:00"; $("examStatus").value="not-started"; $("examSaveBtn").textContent="＋ افزودن امتحان"; $("examCancelEdit").hidden=true; updateExamDateHint(); }
+    function updateExamIsland(){
+      const now=new Date();
+      const next=exams.filter(e=>e.status!=="held"&&e.date&&e.time&&examLocalDateTime(e)>now).sort((a,b)=>examLocalDateTime(a)-examLocalDateTime(b))[0];
+      const island=$("examIsland");
+      if(!next){island.hidden=true;return;}
+      island.hidden=false;
+      $("examIslandTitle").textContent="امتحان بعدی: "+next.subject;
+      const diff=examLocalDateTime(next)-now, days=Math.floor(diff/86400000), hours=Math.floor(diff%86400000/3600000), mins=Math.floor(diff%3600000/60000), secs=Math.floor(diff%60000/1000);
+      $("examIslandCountdown").textContent=days?`${faNumber(days)} روز و ${faNumber(hours)} ساعت باقی‌مانده`:`${faNumber(hours)}:${faNumber(String(mins).padStart(2,"0"))}:${faNumber(String(secs).padStart(2,"0"))} باقی‌مانده`;
+      $("examIslandDate").textContent=examJalali(next.date)+" · "+next.time;
+    }
+    $("examDate").addEventListener("change",updateExamDateHint);
+    $("examForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const subject=$("examSubject").value.trim(), date=$("examDate").value, time=$("examTime").value;
+      if(!subject||!date||!time){alert("نام درس، تاریخ و ساعت امتحان را وارد کن.");return;}
+      const id=$("examEditId").value;
+      const item={id:id||("exam-"+Date.now()+"-"+Math.random().toString(16).slice(2)),subject,date,time,range:$("examRange").value.trim(),status:$("examStatus").value,updatedAt:Date.now()};
+      if(id){const index=exams.findIndex(x=>String(x.id)===id);if(index>=0)exams[index]=item;}else exams.push(item);
+      if(saveExams()){renderExams();updateExamIsland();resetExamForm();showToast(id?"امتحان ویرایش شد ✓":"امتحان اضافه شد ✓");}
+    });
+    $("examList").addEventListener("click",e=>{
+      const edit=e.target.closest("[data-exam-edit]")?.dataset.examEdit, del=e.target.closest("[data-exam-delete]")?.dataset.examDelete;
+      if(edit){const x=exams.find(v=>String(v.id)===edit);if(!x)return;$("examEditId").value=x.id;$("examSubject").value=x.subject;$("examDate").value=x.date;$("examTime").value=x.time;$("examRange").value=x.range||"";$("examStatus").value=x.status||"not-started";$("examSaveBtn").textContent="ذخیره تغییرات";$("examCancelEdit").hidden=false;updateExamDateHint();$("examSubject").focus();}
+      if(del&&confirm("این امتحان حذف شود؟")){deletedExamSet.add(String(del));exams=exams.filter(x=>String(x.id)!==del);if(saveExams()){renderExams();updateExamIsland();}}
+    });
+    $("examCancelEdit").addEventListener("click",resetExamForm);
+    $("finishExamEditing").addEventListener("click",()=>{closeModal("examPlannerModal");resetExamForm();});
+    $("openExamPlanner").addEventListener("click",()=>{renderExams();openModal("examPlannerModal");});
+    $("examIsland").addEventListener("click",()=>{$("openExamPlanner").click();});
+    $("examIsland").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("openExamPlanner").click();}});
+    renderExams(); updateExamIsland(); setInterval(updateExamIsland,1000);
+
     updateDateCard();
     renderAll();
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
     else if(!localStorage.getItem(USER_NAME_KEY)) setTimeout(showNameSetup,180);
   </script>
   <script>
-const APP_VERSION="1.8.7";
+const APP_VERSION="1.8.8";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
@@ -1417,7 +1515,7 @@ setTimerSlide(0);
   const $cloud = id => document.getElementById(id);
   window.PlannerCloud = window.PlannerCloud || {};
   // Timer/stopwatch running state stays local to avoid unexpected starts or stops on another device.
-  const SYNC_KEYS = ["myTasks","myFolders","myHistory","myGlobalNote","myTheme","myCustomThemeBase","myCustomThemeAccent","myTimerView","myPlannerTimerSoundSettings","myPlannerCardStyle","myPlannerBackgroundOpacity","myPlannerDailyActivity","myPlannerWeeklyReports","myPlannerDeletedTaskIds","myPlannerSharedName"];
+  const SYNC_KEYS = ["myTasks","myFolders","myHistory","myGlobalNote","myTheme","myCustomThemeBase","myCustomThemeAccent","myTimerView","myPlannerTimerSoundSettings","myPlannerCardStyle","myPlannerBackgroundOpacity","myPlannerDailyActivity","myPlannerWeeklyReports","myPlannerDeletedTaskIds","myPlannerSharedName","myPlannerExams","myPlannerDeletedExamIds"];
   const DEVICE_KEY = "myPlannerCloudDeviceId";
   const deviceId = localStorage.getItem(DEVICE_KEY) || (crypto.randomUUID ? crypto.randomUUID() : "device-" + Date.now() + "-" + Math.random().toString(16).slice(2));
   localStorage.setItem(DEVICE_KEY, deviceId);
@@ -1470,8 +1568,12 @@ setTimerSlide(0);
       parse(cloudData?.myTasks).filter(item=>!deletedSet.has(String(item.id)))
     ).filter(item=>!deletedSet.has(String(item.id))));
     for (const key of ["myFolders","myHistory"]) merged[key] = JSON.stringify(mergeById(parse(local[key]), parse(cloudData?.[key])));
+    const deletedExamIds=[...new Set([...parse(local.myPlannerDeletedExamIds),...parse(cloudData?.myPlannerDeletedExamIds)].map(String))];
+    const deletedExamSet=new Set(deletedExamIds);
+    merged.myPlannerExams=JSON.stringify(mergeById(parse(local.myPlannerExams).filter(x=>!deletedExamSet.has(String(x.id))),parse(cloudData?.myPlannerExams).filter(x=>!deletedExamSet.has(String(x.id)))).filter(x=>!deletedExamSet.has(String(x.id))));
+    merged.myPlannerDeletedExamIds=JSON.stringify(deletedExamIds);
     for (const key of SYNC_KEYS) {
-      if (["myTasks","myFolders","myHistory","myPlannerDeletedTaskIds"].includes(key)) continue;
+      if (["myTasks","myFolders","myHistory","myPlannerDeletedTaskIds","myPlannerExams","myPlannerDeletedExamIds"].includes(key)) continue;
       if (local[key] != null && (preferLocal || cloudData?.[key] == null)) merged[key] = local[key];
     }
     // Deletion records are always the union of local and cloud records.

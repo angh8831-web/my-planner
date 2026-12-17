@@ -1,4 +1,4 @@
-const APP_VERSION="1.8.7";
+const APP_VERSION="1.8.8";
 const CACHE_NAME=`my-planner-v${APP_VERSION}`;
 const CACHE_PREFIX="my-planner-";
 const FILES_TO_CACHE=["./","./index.html","./style.css","./manifest.json","./icons/icon-192.png","./icons/icon-512.png"];
