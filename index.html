@@ -30,6 +30,7 @@
       <div class="date-main">
         <div class="date-icon">📅</div>
         <div>
+          <div class="greeting" id="greeting" aria-live="polite"></div>
           <div class="weekday" id="weekday">امروز</div>
           <div class="date-solar" id="solarDate">—</div>
           <div class="date-gregorian" id="gregorianDate">—</div>
@@ -154,6 +155,7 @@
           <div class="section-title"><h2>یادداشت‌های کلی</h2><span>📝</span></div>
           <p class="muted">چیزهایی که می‌خواهی همیشه جلوی چشمت باشند.</p>
           <textarea id="globalNote" rows="7" maxlength="3000" placeholder="یادداشت‌های روزانه‌ات را اینجا بنویس..."></textarea>
+          <button type="button" class="secondary-btn note-pdf-btn" id="exportNotePdf">📄 ساخت PDF</button>
           <div class="save-hint" id="noteSaveHint">ذخیره به‌صورت خودکار</div>
         </section>
 
@@ -176,12 +178,12 @@
     </main>
 
     <section class="panel weekly-report-entry" id="weeklyReportEntry">
-      <div><strong>📊 گزارش هفتگی</strong><small>مرور عملکرد هفته‌ی گذشته</small></div>
-      <button type="button" id="openReportArchive" class="text-btn">آرشیو گزارش‌ها ↗</button>
+      <div><strong>📊 گزارش هفتگی</strong><small id="weeklyReportSubtitle">گزارش زنده‌ی هفته‌ی جاری</small></div>
+      <div class="weekly-report-actions"><button type="button" id="openCurrentWeekReport" class="text-btn">گزارش این هفته</button><button type="button" id="openReportArchive" class="text-btn">آرشیو گزارش‌ها ↗</button></div>
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.6</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.7</strong></div>
     </footer>
   </div>
 
@@ -318,12 +320,14 @@
       <section class="settings-tab-panel" data-settings-panel="help" hidden>
       <section class="settings-group">
       <h3 class="settings-main-title">❔ راهنمای سایت</h3>
+      <button class="secondary-btn" id="editUserNameBtn" type="button">👤 ویرایش نام و تنظیم همگام‌سازی</button>
       <button class="secondary-btn" id="openGuideBtn" type="button">📖 نمایش دوباره‌ی راهنمای خوش‌آمدگویی</button>
       <div class="settings-divider"></div>
       <h3 class="settings-main-title">💬 ارتباط با سازنده</h3>
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
+      <a class="contact-link email-contact-link" href="mailto:angh8831@gmail.com"><span class="telegram-icon">✉</span><span><strong>ایمیل سازنده</strong><small>angh8831@gmail.com</small></span><b>↗</b></a>
       <div class="settings-divider"></div>
       <h3 class="settings-main-title">📱 نمایش مناسب دستگاه</h3>
       <label for="deviceSelect">انتخاب نوع نمایش</label>
@@ -334,11 +338,21 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.6</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.7</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
 
+  <div class="modal-backdrop" id="nameSetupModal"><section class="modal name-setup-modal">
+    <div class="modal-head"><h2>خوش اومدی! 👋</h2></div>
+    <p class="muted">دوست داری با چه اسمی صدات کنیم؟</p>
+    <form id="nameSetupForm">
+      <label for="userDisplayName">نام شما</label><input id="userDisplayName" type="text" maxlength="35" autocomplete="given-name" placeholder="نامت را بنویس" required>
+      <label class="name-sync-option"><input id="syncDisplayName" type="checkbox"> همگام‌سازی نام بین دستگاه‌های متصل به همین حساب گوگل</label>
+      <p class="muted tiny">این گزینه اختیاری است و به‌صورت پیش‌فرض خاموش می‌ماند. اگر خاموش باشد، هر دستگاه نام مستقل خودش را دارد.</p>
+      <button class="primary-btn" type="submit">ادامه</button>
+    </form>
+  </section></div>
   <div class="modal-backdrop" id="updateModal"><section class="modal update-modal">
     <div class="modal-head"><h2>نسخه جدید آماده است</h2><button class="close-btn" id="updateCloseBtn" type="button">×</button></div>
     <p class="muted">یک به‌روزرسانی جدید برای برنامه‌ریز من منتشر شده است.</p>
@@ -348,17 +362,15 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۶</h2></div>
-    <p class="muted">در این نسخه، پایداری اتصال و همگام‌سازی بین دستگاه‌ها بهبود یافته است:</p>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۷</h2></div>
+    <p class="muted">امکانات و اصلاحات این نسخه:</p>
     <ul class="release-notes-list">
-      <li>رفع بارگذاری مجدد ناخواسته صفحه هنگام دریافت اطلاعات از فضای ابری.</li>
-      <li>باز نگه داشتن پنجره اتصال هنگام همگام‌سازی و دریافت تغییرات.</li>
-      <li>نمایش فهرست دستگاه‌ها حتی هنگام آماده‌سازی اولیه اطلاعات.</li>
-      <li>ادغام امن‌تر اطلاعات محلی و ابری هنگام اتصال دستگاه جدید.</li>
-      <li>نمایش خطای مشخص در صورت در دسترس نبودن کتابخانه یا سرورهای Firebase.</li>
-      <li>توقف انتظار بی‌نهایت برای درخواست‌های ابری و اعلام خطای زمان‌پایان.</li>
-      <li>تلاش دوباره برای اتصال پس از بازگشت اینترنت و با زدن دکمه همگام‌سازی.</li>
-      <li>استفاده بدون ورود همچنان با ذخیره‌سازی محلی امکان‌پذیر است.</li>
+      <li>رفع مشکل بازگشت برنامه‌های حذف‌شده هنگام همگام‌سازی دستگاه‌ها.</li>
+      <li>افزودن ایمیل سازنده در بخش ارتباط با سازنده.</li>
+      <li>امکان ساخت PDF از یادداشت‌های کلی با پشتیبانی از متن فارسی و چندصفحه‌ای.</li>
+      <li>نمایش گزارش زنده‌ی هفته‌ی جاری و ذخیره‌ی گزارش نهایی در آرشیو پس از پایان هفته.</li>
+      <li>افزودن نام و خوشامدگویی زمان‌محور؛ همگام‌سازی نام کاملاً اختیاری است.</li>
+      <li>تبدیل کارت‌ها و فیلدها به ظاهر شیشه‌ای هنگام انتخاب تصویر پس‌زمینه.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -419,8 +431,12 @@
       try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
       catch { return fallback; }
     };
+    const DELETED_TASKS_KEY = "myPlannerDeletedTaskIds";
+    let deletedTaskIds = read(DELETED_TASKS_KEY, []);
+    if (!Array.isArray(deletedTaskIds)) deletedTaskIds = [];
+    const deletedTaskSet = new Set(deletedTaskIds.map(String));
     const storedTasks = read(KEYS.tasks, []);
-    let tasks = (Array.isArray(storedTasks) ? storedTasks : []).map((task, index) => ({
+    let tasks = (Array.isArray(storedTasks) ? storedTasks : []).filter(task => !deletedTaskSet.has(String(task.id))).map((task, index) => ({
       id: task.id || String(Date.now() + index),
       title: task.title || task.text || "",
       date: task.date || "",
@@ -442,7 +458,8 @@
       const updates = [
         [KEYS.tasks, JSON.stringify(tasks)],
         [KEYS.folders, JSON.stringify(folders)],
-        [KEYS.history, JSON.stringify(history)]
+        [KEYS.history, JSON.stringify(history)],
+        [DELETED_TASKS_KEY, JSON.stringify([...deletedTaskSet])]
       ];
       const previous = updates.map(([key]) => [key, localStorage.getItem(key)]);
       try {
@@ -482,9 +499,33 @@
     $("taskDate").addEventListener("change", () => updateJalaliHint("taskDate", "taskJalaliDate"));
     $("editDate").addEventListener("change", () => updateJalaliHint("editDate", "editJalaliDate"));
 
+    const USER_NAME_KEY = "myPlannerUserName";
+    const SYNC_NAME_OPT_IN_KEY = "myPlannerSyncNameOptIn";
+    function updateGreeting(){
+      const name=(localStorage.getItem(USER_NAME_KEY)||"").trim();
+      if(!$("greeting"))return;
+      const hour=new Date().getHours();
+      const greeting=hour<11?"صبح بخیر":hour<15?"ظهر بخیر":hour<19?"عصر بخیر":"شب بخیر";
+      $("greeting").textContent=name?`${greeting} ${name} 🌿`:"";
+    }
+    function showNameSetup(){
+      $("nameSetupModal").querySelector("h2").textContent=localStorage.getItem(USER_NAME_KEY)?"تنظیم نام و همگام‌سازی":"خوش اومدی! 👋";
+      $("userDisplayName").value=localStorage.getItem(USER_NAME_KEY)||"";
+      $("syncDisplayName").checked=localStorage.getItem(SYNC_NAME_OPT_IN_KEY)==="yes";
+      openModal("nameSetupModal");
+    }
+    $("nameSetupForm").addEventListener("submit",e=>{
+      e.preventDefault(); const name=$("userDisplayName").value.trim(); if(!name)return;
+      safeStorageSet(USER_NAME_KEY,name); safeStorageSet(SYNC_NAME_OPT_IN_KEY,$("syncDisplayName").checked?"yes":"no");
+      updateGreeting(); closeModal("nameSetupModal");
+      if(window.PlannerCloud?.setNameSyncPreference) window.PlannerCloud.setNameSyncPreference(name,$("syncDisplayName").checked);
+    });
+    updateGreeting();
+    setInterval(updateGreeting,60000);
     function updateDateCard() {
       const now = new Date();
       $("weekday").textContent = new Intl.DateTimeFormat("fa-IR", { weekday:"long" }).format(now);
+      updateGreeting();
       $("solarDate").textContent = new Intl.DateTimeFormat("fa-IR-u-ca-persian-nu-latn", { year:"numeric", month:"long", day:"numeric" }).format(now);
       $("gregorianDate").textContent = new Intl.DateTimeFormat("en-GB", { year:"numeric", month:"long", day:"numeric" }).format(now);
       $("todayNumber").textContent = faNumber(new Intl.DateTimeFormat("fa-IR-u-ca-persian-nu-latn", { day:"numeric" }).format(now));
@@ -552,7 +593,8 @@
     function renderAll() { renderFolders(); renderTasks(); renderHistory(); }
     window.__plannerApplyCloudSnapshot = function(data) {
       const safeArray = (key) => { try { const value = JSON.parse(data[key] || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };
-      tasks = safeArray(KEYS.tasks).map((task, index) => ({
+      const deleted = safeArray(DELETED_TASKS_KEY); deletedTaskSet.clear(); deleted.forEach(id => deletedTaskSet.add(String(id)));
+      tasks = safeArray(KEYS.tasks).filter(task => !deletedTaskSet.has(String(task.id))).map((task, index) => ({
         id: task.id || String(Date.now() + index), title: task.title || task.text || "", date: task.date || "",
         folder: task.folder || "", note: task.note || "", done: Boolean(task.done), doneAt: task.doneAt || null,
         createdAt: task.createdAt || new Date().toISOString()
@@ -631,7 +673,8 @@
         updateJalaliHint("editDate", "editJalaliDate"); openModal("editModal");
       }
       if (deleteId && confirm("این برنامه حذف شود؟")) {
-        tasks = tasks.filter(t => t.id !== deleteId); saveAll(); renderAll();
+        deletedTaskSet.add(String(deleteId));
+        tasks = tasks.filter(t => String(t.id) !== String(deleteId)); saveAll(); renderAll();
       }
     });
     $("editForm").addEventListener("submit", e => {
@@ -671,10 +714,20 @@
       saveTimer = setTimeout(() => { if (safeStorageSet(KEYS.note, $("globalNote").value)) { $("noteSaveHint").textContent = "ذخیره شد ✓"; }
       else $("noteSaveHint").textContent = "ذخیره نشد؛ فضای مرورگر را بررسی کن."; }, 350);
     });
+    $("exportNotePdf").addEventListener("click", () => {
+      const content = $("globalNote").value || "";
+      const printWindow = window.open("", "_blank");
+      if (!printWindow) { showToast("برای ساخت PDF، اجازه‌ی بازشدن پنجره‌ی جدید را بده."); return; }
+      const escaped = content.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;");
+      printWindow.document.open();
+      printWindow.document.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>یادداشت‌های کلی - برنامه‌ریز من</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:18mm}body{font-family:Vazirmatn,Tahoma,sans-serif;color:#222;direction:rtl}h1{font-size:20px;border-bottom:1px solid #ddd;padding-bottom:12px}article{font-size:13px;line-height:2.2;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}</style></head><body><h1>یادداشت‌های کلی</h1><article>${escaped || "یادداشتی ثبت نشده است."}</article><script>window.onload=()=>{document.fonts.ready.then(()=>setTimeout(()=>window.print(),250))};<\/script></body></html>`);
+      printWindow.document.close();
+    });
     $("clearHistoryBtn").addEventListener("click", () => {
       if (history.length && confirm("تمام سابقه پاک شود؟")) { history = []; saveAll(); renderHistory(); }
     });
     $("settingsBtn").addEventListener("click", () => openModal("settingsModal"));
+    $("editUserNameBtn").addEventListener("click", showNameSetup);
     // جابه‌جایی بین سه بخش مستقل تنظیمات
     document.querySelectorAll("[data-settings-tab]").forEach(button=>{
       button.addEventListener("click",()=>{
@@ -1030,6 +1083,7 @@
     function finishWelcome() {
       safeStorageSet("myWelcomeSeen", "yes");
       closeModal("welcomeModal");
+      if(!localStorage.getItem(USER_NAME_KEY)) setTimeout(showNameSetup,180);
       $("welcomeIntro").hidden = false;
       $("tourContent").hidden = true;
     }
@@ -1176,10 +1230,16 @@
       <p class="muted small-text">${report.total===0?"این هفته برنامه‌ای با تاریخ مشخص ثبت نشده است.":report.percent>=75?"پیشرفت خوبی داشتی؛ همین روند را ادامه بده.":report.percent>=40?"بخشی از برنامه‌ها انجام شده‌اند؛ برای هفته بعد کمی منظم‌تر پیش برو.":"این هفته فرصت داری برنامه‌ها را ساده‌تر و قابل‌اجراتر بچینی."}</p>`;
     }
     function showWeeklyReport(report){$("weeklyReportTitle").textContent=`گزارش هفته ${formatDate(report.start)} تا ${formatDate(report.end)}`;$("weeklyReportContent").innerHTML=reportMarkup(report);openModal("weeklyReportModal");}
+    function showCurrentWeekReport(){const start=weekStartSaturday(new Date());showWeeklyReport(getWeekReport(start));}
+    $("openCurrentWeekReport").addEventListener("click",showCurrentWeekReport);
+    function updateCurrentWeekSummary(){const start=weekStartSaturday(new Date()),end=new Date(start);end.setDate(end.getDate()+6);$("weeklyReportSubtitle").textContent=`گزارش زنده‌ی ${formatDate(dateKeyFromDate(start))} تا ${formatDate(dateKeyFromDate(end))}`;}
     function checkWeeklyReport(){
       const today=new Date(), currentStart=weekStartSaturday(today), previousStart=new Date(currentStart);previousStart.setDate(previousStart.getDate()-7);
       const prevKey=dateKeyFromDate(previousStart);
-      if(today.getDay()!==5&&!weeklyReports[prevKey]){const report=getWeekReport(previousStart);weeklyReports[prevKey]=report;safeStorageSet(REPORTS_KEY,JSON.stringify(weeklyReports));showWeeklyReport(report);}
+      if(today.getDay()===6&&!weeklyReports[prevKey]){
+        const report=getWeekReport(previousStart); weeklyReports[prevKey]=report; safeStorageSet(REPORTS_KEY,JSON.stringify(weeklyReports));
+      }
+      updateCurrentWeekSummary();
     }
     function renderReportArchive(){
       const reports=Object.values(weeklyReports).sort((a,b)=>b.start.localeCompare(a.start));
@@ -1188,18 +1248,15 @@
     $("openReportArchive").addEventListener("click",()=>{renderReportArchive();openModal("reportArchiveModal");});
     $("reportArchiveList").addEventListener("click",e=>{const id=e.target.closest("[data-open-report]")?.dataset.openReport;if(id&&weeklyReports[id]){closeModal("reportArchiveModal");showWeeklyReport(weeklyReports[id]);}});
     checkWeeklyReport();
-    // اگر سایت در جمعه باز باشد، پس از شروع شنبه گزارش هفته‌ی پایان‌یافته ساخته شود.
-    if(new Date().getDay()===5){
-      const now=new Date(), nextDay=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,2);
-      setTimeout(checkWeeklyReport,Math.max(1000,nextDay-now));
-    }
+    const weeklyFinalizeTimer=setInterval(()=>{const now=new Date();if(now.getDay()===6&&now.getHours()===0&&now.getMinutes()<2)checkWeeklyReport();},60000);
 
     updateDateCard();
     renderAll();
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
+    else if(!localStorage.getItem(USER_NAME_KEY)) setTimeout(showNameSetup,180);
   </script>
   <script>
-const APP_VERSION="1.8.6";
+const APP_VERSION="1.8.7";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
@@ -1358,13 +1415,25 @@ setTimerSlide(0);
   provider.setCustomParameters({ prompt: "select_account" });
 
   const $cloud = id => document.getElementById(id);
+  window.PlannerCloud = window.PlannerCloud || {};
   // Timer/stopwatch running state stays local to avoid unexpected starts or stops on another device.
-  const SYNC_KEYS = ["myTasks","myFolders","myHistory","myGlobalNote","myTheme","myCustomThemeBase","myCustomThemeAccent","myTimerView","myPlannerTimerSoundSettings","myPlannerCardStyle","myPlannerBackgroundOpacity","myPlannerDailyActivity","myPlannerWeeklyReports"];
+  const SYNC_KEYS = ["myTasks","myFolders","myHistory","myGlobalNote","myTheme","myCustomThemeBase","myCustomThemeAccent","myTimerView","myPlannerTimerSoundSettings","myPlannerCardStyle","myPlannerBackgroundOpacity","myPlannerDailyActivity","myPlannerWeeklyReports","myPlannerDeletedTaskIds","myPlannerSharedName"];
   const DEVICE_KEY = "myPlannerCloudDeviceId";
   const deviceId = localStorage.getItem(DEVICE_KEY) || (crypto.randomUUID ? crypto.randomUUID() : "device-" + Date.now() + "-" + Math.random().toString(16).slice(2));
   localStorage.setItem(DEVICE_KEY, deviceId);
   const deviceName = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? "گوشی یا تبلت" : "رایانه";
   let currentUser = null, dataUnsubscribe = null, devicesUnsubscribe = null, syncTimer = null, presenceTimer = null;
+  let nameSyncOptIn = localStorage.getItem("myPlannerSyncNameOptIn")==="yes";
+  function syncNameIfAllowed(){
+    if(!currentUser||!nameSyncOptIn)return;
+    const name=localStorage.getItem("myPlannerUserName")||"";
+    if(name) safeSetSharedName(name);
+  }
+  async function safeSetSharedName(name){
+    if(!currentUser||!nameSyncOptIn||!name)return;
+    try{const ref=dataRef();const snap=await getDoc(ref);const data=snap.exists()?(snap.data().data||{}):{};data.myPlannerSharedName=JSON.stringify(name);await setDoc(ref,{data,updatedAt:Date.now(),updatedBy:deviceId});}
+    catch(error){console.warn("Name sync failed:",error);}
+  }
   let applyingCloud = false, syncBusy = false, queuedSync = false, lastLocalWriteAt = 0, lastSyncAt = 0;
 
   function status(message, good=false) {
@@ -1392,17 +1461,21 @@ setTimerSlide(0);
     return [...result.values()];
   }
   function mergeSnapshots(local, cloudData, preferLocal=false) {
+    const parse = value => { try { const v=JSON.parse(value||"[]"); return Array.isArray(v)?v:[]; } catch { return []; } };
+    const deletedIds = [...new Set([...parse(local.myPlannerDeletedTaskIds), ...parse(cloudData?.myPlannerDeletedTaskIds)].map(String))];
+    const deletedSet = new Set(deletedIds);
     const merged = { ...(cloudData || {}) };
-    for (const key of ["myTasks","myFolders","myHistory"]) {
-      const parse = value => { try { const v = JSON.parse(value || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
-      merged[key] = JSON.stringify(mergeById(parse(local[key]), parse(cloudData?.[key])));
-    }
-    // On first connection, an existing cloud preference wins over a fresh device's defaults.
-    // During a manual/local change sync, the current device's preference is uploaded.
+    merged.myTasks = JSON.stringify(mergeById(
+      parse(local.myTasks).filter(item=>!deletedSet.has(String(item.id))),
+      parse(cloudData?.myTasks).filter(item=>!deletedSet.has(String(item.id)))
+    ).filter(item=>!deletedSet.has(String(item.id))));
+    for (const key of ["myFolders","myHistory"]) merged[key] = JSON.stringify(mergeById(parse(local[key]), parse(cloudData?.[key])));
     for (const key of SYNC_KEYS) {
-      if (["myTasks","myFolders","myHistory"].includes(key)) continue;
+      if (["myTasks","myFolders","myHistory","myPlannerDeletedTaskIds"].includes(key)) continue;
       if (local[key] != null && (preferLocal || cloudData?.[key] == null)) merged[key] = local[key];
     }
+    // Deletion records are always the union of local and cloud records.
+    merged.myPlannerDeletedTaskIds = JSON.stringify(deletedIds);
     return merged;
   }
   function dataRef() { return doc(db, "users", currentUser.uid, "planner", "main"); }
@@ -1416,6 +1489,7 @@ setTimerSlide(0);
     try {
       for (const key of SYNC_KEYS) if (Object.prototype.hasOwnProperty.call(data || {}, key)) localStorage.setItem(key, data[key]);
       window.__plannerApplyCloudSnapshot?.(data || {});
+      if(nameSyncOptIn && data?.myPlannerSharedName){try{const shared=JSON.parse(data.myPlannerSharedName);if(typeof shared==="string"&&shared.trim()){localStorage.setItem("myPlannerUserName",shared);window.dispatchEvent(new CustomEvent("planner-name-updated"));}}catch(_){}}
       showLastSync();
       status("اطلاعات با موفقیت همگام شد", true);
     } catch (error) {
@@ -1461,6 +1535,7 @@ setTimerSlide(0);
     try {
       const ref = dataRef();
       const local = localSnapshot();
+      if(nameSyncOptIn){const n=localStorage.getItem("myPlannerUserName");if(n)local.myPlannerSharedName=JSON.stringify(n);}
       const existing = await withTimeout(getDoc(ref), "دریافت اطلاعات ابری");
       const cloudData = existing.exists() ? (existing.data().data || {}) : {};
       const merged = existing.exists() ? mergeSnapshots(local, cloudData, true) : local;
@@ -1504,7 +1579,10 @@ setTimerSlide(0);
       status("اطلاعات این دستگاه به حساب ابری منتقل شد", true);
     } else {
       const cloudData = existing.data().data || {};
-      const merged = mergeSnapshots(localSnapshot(), cloudData, false);
+      const local = localSnapshot();
+      if(nameSyncOptIn && cloudData.myPlannerSharedName){local.myPlannerSharedName=cloudData.myPlannerSharedName;}
+      else if(nameSyncOptIn && localStorage.getItem("myPlannerUserName")){local.myPlannerSharedName=JSON.stringify(localStorage.getItem("myPlannerUserName"));}
+      const merged = mergeSnapshots(local, cloudData, false);
       if (JSON.stringify(merged) !== JSON.stringify(cloudData)) {
         const now = Date.now(); lastLocalWriteAt = now;
         await withTimeout(setDoc(ref, { data:merged, updatedAt:now, updatedBy:deviceId }), "ذخیره اطلاعات ابری");
@@ -1541,12 +1619,17 @@ setTimerSlide(0);
     } catch (error) { console.error(error); status("خروج از حساب انجام نشد."); }
   });
   $cloud("cloudSyncNowBtn").addEventListener("click", async () => { status("در حال تلاش دوباره برای اتصال…"); try { await startCloudSync(); } catch (error) { console.error("Manual reconnect error:", error); status(error.message || "اتصال برقرار نشد؛ اینترنت و دسترسی به Firebase را بررسی کن."); } });
+  window.PlannerCloud.setNameSyncPreference = (name,enabled) => {
+    nameSyncOptIn=!!enabled;
+    if(nameSyncOptIn && currentUser && name) safeSetSharedName(name);
+  };
+  window.addEventListener("planner-name-updated",()=>{const el=document.getElementById("greeting");if(el){const h=new Date().getHours(),g=h<11?"صبح بخیر":h<15?"ظهر بخیر":h<19?"عصر بخیر":"شب بخیر";el.textContent=`${g} ${localStorage.getItem("myPlannerUserName")||""} 🌿`;}});
   onAuthStateChanged(auth, async user => {
     currentUser = user;
     if (user) {
       showSignedIn(user);
       status("در حال آماده‌سازی همگام‌سازی…");
-      try { await startCloudSync(); }
+      try { await startCloudSync(); if(nameSyncOptIn)syncNameIfAllowed(); }
       catch (error) { console.error("Initial cloud sync error:", error); status(error.message || "اتصال دیتابیس برقرار نشد؛ قوانین Firestore و اینترنت را بررسی کن."); }
     } else {
       if (dataUnsubscribe) dataUnsubscribe(); if (devicesUnsubscribe) devicesUnsubscribe();
@@ -1556,7 +1639,7 @@ setTimerSlide(0);
       status("برای همگام‌سازی، با حساب گوگل وارد شو.");
     }
   });
-  window.PlannerCloud = { scheduleSync };
+  window.PlannerCloud.scheduleSync = scheduleSync;
   window.addEventListener("online", () => { if (currentUser) { status("اینترنت برگشت؛ در حال تلاش دوباره برای اتصال…"); startCloudSync().catch(error => { console.error("Reconnect error:", error); status(error.message || "اتصال دوباره برقرار نشد."); }); } });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && currentUser) registerThisDevice().catch(()=>{}); });
 </script>

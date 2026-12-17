@@ -559,3 +559,18 @@ body.has-custom-background > .app-toast { position:fixed; z-index:80; }
 .cloud-device-remove { border:0; border-radius:7px; background:var(--soft); color:var(--text); padding:5px 8px; font-size:10px; }
 .cloud-signout-btn { margin-top:8px; }
 .cloud-footnote { margin-top:15px; }
+
+
+/* نسخه 1.8.7: نام کاربر، خروجی یادداشت و شیشه‌ای‌شدن کارت‌ها */
+.greeting{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:5px;min-height:18px}
+.note-pdf-btn{width:100%;margin-top:10px}
+.weekly-report-actions{display:flex;gap:8px;flex-wrap:wrap}
+.name-setup-modal{width:min(420px,100%)}
+.name-setup-modal form{display:grid;gap:10px}
+.name-setup-modal input[type=text]{width:100%;box-sizing:border-box}
+.name-sync-option{display:flex;align-items:flex-start;gap:9px;margin-top:8px;font-size:12px;line-height:1.9}
+.name-sync-option input{margin-top:5px;flex:0 0 auto}
+body.has-custom-background .panel,body.has-custom-background .progress-card,body.has-custom-background .date-card,body.has-custom-background .stat-card,body.has-custom-background .icon-btn{background:rgba(var(--glass-rgb),.52);border-color:rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%)}
+body.has-custom-background input,body.has-custom-background textarea,body.has-custom-background select{background-color:rgba(var(--glass-rgb),.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body.has-custom-background .panel,body.has-custom-background .progress-card,body.has-custom-background .date-card,body.has-custom-background .stat-card{background:rgba(var(--glass-rgb),.9)}}
+@media(max-width:600px){.weekly-report-actions{width:100%}.weekly-report-actions .text-btn{flex:1}}
