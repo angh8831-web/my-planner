@@ -8,7 +8,7 @@
   <title>برنامه‌ریز من</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Gulzar&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -293,6 +293,13 @@
         <p class="muted small-text" id="customThemeHint" aria-live="polite">انتخاب‌ها را تغییر بده و سپس ذخیره کن.</p>
       </div>
       <div class="settings-divider"></div>
+      <h3 class="settings-subtitle">✍️ فونت نوشته‌های کاربر</h3>
+      <p class="muted small-text">این انتخاب فقط روی متن‌هایی که خودت می‌نویسی اثر می‌گذارد؛ منوها و عنوان‌های سایت با فونت معمولی باقی می‌مانند.</p>
+      <div class="user-font-options" role="group" aria-label="انتخاب فونت نوشته‌ها">
+        <button type="button" class="user-font-choice" data-user-font="normal">فونت معمولی</button>
+        <button type="button" class="user-font-choice" data-user-font="hand">دست‌نویس</button>
+      </div>
+      <div class="settings-divider"></div>
       <h3 class="settings-subtitle">🖼️ تصویر پس‌زمینه</h3>
       <p class="muted small-text">تصویر فقط روی همین دستگاه ذخیره می‌شود. برای خوانایی، کارت‌ها و کادرها سطح جداگانه دارند.</p>
       <label for="backgroundImageInput" class="secondary-btn background-upload-label">انتخاب تصویر از دستگاه</label>
@@ -327,10 +334,11 @@
       <section class="settings-tab-panel" data-settings-panel="help" hidden>
       <section class="settings-group">
       <h3 class="settings-main-title">❔ راهنمای سایت</h3>
-      <button class="secondary-btn" id="editUserNameBtn" type="button">👤 ویرایش نام و تنظیم همگام‌سازی</button>
+      <div class="help-action-stack"><button class="secondary-btn" id="editUserNameBtn" type="button">👤 ویرایش نام و تنظیم همگام‌سازی</button>
       <button class="secondary-btn" id="openGuideBtn" type="button">📖 نمایش دوباره‌ی راهنمای خوش‌آمدگویی</button>
+      <button class="secondary-btn" id="openInstallGuideBtn" type="button">📲 راهنمای نصب برنامه</button></div>
       <div class="settings-divider"></div>
-      <h3 class="settings-main-title">💬 ارتباط با سازنده</h3>
+      <h3 class="settings-main-title contact-heading">💬 ارتباط با سازنده</h3>
       <a class="contact-link" href="https://t.me/ALIREZA9052" target="_blank" rel="noopener noreferrer">
         <span class="telegram-icon">➤</span><span><strong>تلگرام سازنده</strong><small>@ALIREZA9052</small></span><b>↗</b>
       </a>
@@ -345,7 +353,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.8</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.9</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -369,15 +377,15 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۸</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۹</h2></div>
     <p class="muted">امکانات و اصلاحات این نسخه:</p>
     <ul class="release-notes-list">
-      <li>اصلاح راست‌چین بودن و نمایش متن گزینه همگام‌سازی نام در صفحه ثبت نام.</li>
-      <li>افزودن صفحه مستقل برنامه امتحانی با جدول قابل افزودن، ویرایش و حذف.</li>
-      <li>ثبت تاریخ شمسی، روز هفته، ساعت شروع و محدوده درس برای هر امتحان.</li>
-      <li>نمایش داینامیک آیلند نزدیک‌ترین امتحان و شمارش معکوس آن در صفحه اصلی.</li>
-      <li>افزودن وضعیت آمادگی و امکان علامت‌گذاری امتحان برگزارشده.</li>
-      <li>همگام‌سازی برنامه امتحانی بین دستگاه‌های متصل به همان حساب گوگل.</li>
+      <li>افزودن توضیحات اختصاصی به هر امتحان، همراه با ذخیره خودکار اطلاعات هنگام نوشتن.</li>
+      <li>امکان تغییر مستقیم وضعیت آمادگی هر امتحان از داخل فهرست امتحانات.</li>
+      <li>افزودن راهنمای تصویری نصب برنامه روی اندروید و ویندوز.</li>
+      <li>افزودن انتخاب فونت دست‌نویس فقط برای کادرهای ورودی و متن‌های نوشته‌شده توسط کاربر.</li>
+      <li>به‌روزرسانی رنگ قالب جنگل شب و هماهنگ‌سازی ظاهر صفحه برنامه امتحانی با کارت‌های شیشه‌ای و گوشه‌های گرد.</li>
+      <li>بهبود فاصله‌گذاری راهنما و پشتیبانی و تکمیل توضیحات راهنمای خوش‌آمدگویی.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -424,6 +432,7 @@
         <div><label for="examTime">ساعت شروع</label><input id="examTime" type="time" value="08:00" required></div>
       </div>
       <label for="examRange">محدوده درس / محتوای امتحان</label><input id="examRange" type="text" maxlength="160" placeholder="مثلاً فصل ۲ تا ۵">
+      <label for="examDetails">توضیحات امتحان</label><textarea id="examDetails" rows="3" maxlength="1200" placeholder="نکته‌ها، تکالیف یا مواردی که باید یادت بماند..."></textarea><small id="examDraftHint" class="exam-draft-hint" aria-live="polite">اطلاعات فرم هنگام نوشتن به‌صورت خودکار ذخیره می‌شوند.</small>
       <label for="examStatus">وضعیت آمادگی</label><select id="examStatus"><option value="not-started">مطالعه نکرده‌ام</option><option value="in-progress">در حال مطالعه</option><option value="ready">آماده امتحان هستم</option><option value="held">امتحان برگزار شده</option></select>
       <button class="primary-btn" id="examSaveBtn" type="submit">＋ افزودن امتحان</button>
       <button class="secondary-btn exam-cancel-edit" id="examCancelEdit" type="button" hidden>لغو ویرایش</button>
@@ -431,6 +440,15 @@
     <div class="exam-list-heading"><strong>امتحان‌های ثبت‌شده</strong><small id="examCount">۰ امتحان</small></div>
     <div id="examList" class="exam-list"><p class="muted small-text">هنوز امتحانی ثبت نکرده‌ای.</p></div>
     <button class="primary-btn exam-finish-btn" id="finishExamEditing" type="button">اتمام ویرایش</button>
+  </section></div>
+
+  <div class="modal-backdrop" id="installGuideModal"><section class="modal install-guide-modal">
+    <div class="modal-head"><h2>📲 راهنمای نصب برنامه</h2><button class="close-btn" data-close="installGuideModal" type="button">×</button></div>
+    <p class="muted small-text">دستگاهت را انتخاب کن تا مراحل نصب را همراه تصویر ببینی.</p>
+    <div class="install-platform-tabs"><button type="button" class="active" data-install-platform="android">🤖 اندروید</button><button type="button" data-install-platform="windows">💻 ویندوز</button></div>
+    <div class="install-step-progress" id="installStepProgress"></div>
+    <article class="install-step-card"><div class="install-step-image-wrap"><img id="installStepImage" src="" alt="تصویر راهنمای نصب" loading="lazy"></div><small id="installStepNumber"></small><h3 id="installStepTitle"></h3><p id="installStepDescription"></p></article>
+    <div class="install-step-controls"><button type="button" class="secondary-btn" id="installPrevStep">مرحله قبلی</button><button type="button" class="primary-btn" id="installNextStep">مرحله بعدی</button></div>
   </section></div>
 
   <div class="modal-backdrop" id="editModal">
@@ -1102,12 +1120,14 @@
       { icon:"✍️", title:"افزودن برنامه", description:"عنوان برنامه را بنویس، در صورت نیاز تاریخ انجام و پوشه‌اش را انتخاب کن و یک یادداشت مخصوص همان برنامه اضافه کن. سپس دکمه افزودن را بزن." },
       { icon:"☑️", title:"مدیریت برنامه‌ها", description:"با تیک زدن هر برنامه، آن را انجام‌شده علامت می‌زنی. از دکمه مداد برای ویرایش و از سطل زباله برای حذف برنامه استفاده کن. فیلترها هم نمایش برنامه‌ها را محدود می‌کنند." },
       { icon:"📁", title:"پوشه‌ها", description:"برای دسته‌بندی کارها پوشه بساز؛ مثلاً مدرسه، شخصی یا ورزش. حذف یک پوشه، برنامه‌های داخل آن را حذف نمی‌کند و آن برنامه‌ها بدون پوشه باقی می‌مانند." },
-      { icon:"📝", title:"یادداشت‌ها", description:"در بخش یادداشت‌های کلی، نکته‌هایی را بنویس که می‌خواهی همیشه در دسترست باشند. هر برنامه هم یادداشت جداگانه‌ی خودش را دارد." },
+      { icon:"📝", title:"یادداشت‌ها", description:"در بخش یادداشت‌های کلی، نکته‌هایی را بنویس که می‌خواهی همیشه در دسترست باشند. متن یادداشت‌ها را می‌توانی به PDF تبدیل کنی و چاپ یا ذخیره کنی. هر برنامه هم یادداشت جداگانه‌ی خودش را دارد." },
       { icon:"🕘", title:"سابقه‌ی انجام کارها", description:"وقتی برنامه‌ای را تکمیل می‌کنی، نام و زمان انجام آن در سابقه ثبت می‌شود. در صورت نیاز می‌توانی سابقه را پاک کنی." },
-      { icon:"🎨", title:"تنظیمات و رنگ‌ها", description:"از تنظیمات می‌توانی رنگ سایت را با دیدن نمونه‌ی رنگ‌ها تغییر بدهی و نمای دلخواه گوشی یا لپ‌تاپ را انتخاب کنی. راهنما و راه ارتباط با سازنده هم همین‌جاست." },
+      { icon:"🎨", title:"تنظیمات و رنگ‌ها", description:"از تنظیمات می‌توانی قالب رنگی، تصویر پس‌زمینه، میزان شفافیت و شکل کارت‌ها را تغییر بدهی. فونت دست‌نویس فقط برای کادرهایی است که خودت در آن‌ها متن وارد می‌کنی. راهنمای نصب و راه ارتباط با سازنده هم در بخش راهنما و پشتیبانی قرار دارد." },
       { icon:"⏱️", title:"تایمر تمرکز", description:"زمان دلخواهت را وارد کن و بین نمایش عقربه‌ای، دیجیتال و دایره‌ای انتخاب کن. تایمر در کل سایت یکی است و می‌توانی آن را متوقف یا بازنشانی کنی." },
       { icon:"🎵", title:"موسیقی", description:"از حافظه‌ی گوشی یا لپ‌تاپ چند آهنگ انتخاب کن. پخش‌کننده‌ی شیشه‌ای پایین صفحه هنگام جابه‌جایی در سایت در دسترس می‌ماند. آهنگ‌ها روی سرور آپلود نمی‌شوند." },
-      { icon:"🔗", title:"اتصال دستگاه‌ها و نسخه سایت", description:"آیکون زنجیر برای قابلیت اتصال گوشی و لپ‌تاپ در آینده است؛ فعلاً فعال نیست و اطلاعات فقط روی همین مرورگر ذخیره می‌شود. شماره نسخه هم پایین سایت و داخل تنظیمات دیده می‌شود." }
+      { icon:"🔗", title:"اتصال دستگاه‌ها و نسخه سایت", description:"از آیکون زنجیر می‌توانی با حساب گوگل دستگاه‌هایت را متصل کنی. همگام‌سازی نام اختیاری است و اگر فعالش نکنی، هر دستگاه نام مستقل خودش را نگه می‌دارد. شماره نسخه هم پایین سایت و داخل تنظیمات دیده می‌شود." },
+      { icon:"📚", title:"برنامه امتحانی", description:"از فیلد برنامه امتحانی، صفحه‌ای مستقل برای ثبت درس‌ها باز می‌شود. تاریخ شمسی، ساعت شروع، محدوده و توضیحات هر امتحان را وارد کن. اطلاعات هنگام نوشتن ذخیره می‌شوند؛ با افزودن امتحان آن را به فهرست اضافه کن و با اتمام ویرایش از صفحه خارج شو. نزدیک‌ترین امتحان و شمارش معکوس آن نیز در بالای صفحه اصلی دیده می‌شود؛ با انتخاب آن مستقیماً به برنامه امتحانی می‌روی. وضعیت هر امتحان را هم از داخل فهرست تغییر بده." },
+      { icon:"📖", title:"راهنمای نصب", description:"در تنظیمات و بخش راهنما و پشتیبانی، راهنمای نصب اندروید و ویندوز را باز کن. هر مرحله همراه تصویر و توضیح نمایش داده می‌شود و می‌توانی با دکمه‌های قبلی و بعدی بین مراحل جابه‌جا شوی." }
     ];
     let tourIndex = 0;
     function showTourStep() {
@@ -1308,13 +1328,20 @@
       const sorted=exams.slice().sort((a,b)=>examLocalDateTime(a)-examLocalDateTime(b));
       $("examCount").textContent=faNumber(sorted.length)+" امتحان";
       if(!sorted.length){list.innerHTML='<p class="muted small-text">هنوز امتحانی ثبت نکرده‌ای. از فرم بالا اولین امتحانت را اضافه کن.</p>';return;}
-      list.innerHTML=`<div class="exam-table-wrap"><table class="exam-table"><thead><tr><th>درس</th><th>روز و تاریخ</th><th>ساعت</th><th>محتوای امتحان</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>${sorted.map(exam=>{
+      list.innerHTML=`<div class="exam-table-wrap"><table class="exam-table"><thead><tr><th>درس و توضیحات</th><th>روز و تاریخ</th><th>ساعت</th><th>محتوای امتحان</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>${sorted.map(exam=>{
         const d=new Date(exam.date+"T12:00:00"), weekday=examWeekdays[d.getDay()];
         const past=examLocalDateTime(exam)<new Date()&&exam.status!=="held";
-        return `<tr class="${exam.status==="held"?"exam-held":""}"><td><strong>${safeText(exam.subject)}</strong></td><td>${safeText(weekday)}<small>${safeText(examJalali(exam.date))}</small></td><td>${safeText(exam.time)}</td><td>${safeText(exam.range||"—")}</td><td><span class="exam-status exam-status-${safeText(exam.status)}">${past?"تاریخ گذشته · ":""}${examStatusLabel(exam.status)}</span></td><td class="exam-table-actions"><button type="button" class="mini-btn" data-exam-edit="${safeText(exam.id)}" title="ویرایش">✏️</button><button type="button" class="mini-btn" data-exam-delete="${safeText(exam.id)}" title="حذف">🗑️</button></td></tr>`;
+        return `<tr class="${exam.status==="held"?"exam-held":""}"><td><strong>${safeText(exam.subject)}</strong>${exam.details?`<small class="exam-details-preview">${safeText(exam.details)}</small>`:""}</td><td>${safeText(weekday)}<small>${safeText(examJalali(exam.date))}</small></td><td>${safeText(exam.time)}</td><td>${safeText(exam.range||"—")}</td><td><select class="exam-status-select" data-exam-status="${safeText(exam.id)}" aria-label="تغییر وضعیت ${safeText(exam.subject)}"><option value="not-started" ${exam.status==="not-started"?"selected":""}>مطالعه نکرده‌ام</option><option value="in-progress" ${exam.status==="in-progress"?"selected":""}>در حال مطالعه</option><option value="ready" ${exam.status==="ready"?"selected":""}>آماده‌ام</option><option value="held" ${exam.status==="held"?"selected":""}>برگزار شده</option></select>${past?'<small>تاریخ گذشته</small>':''}</td><td class="exam-table-actions"><button type="button" class="mini-btn" data-exam-edit="${safeText(exam.id)}" title="ویرایش">✏️</button><button type="button" class="mini-btn" data-exam-delete="${safeText(exam.id)}" title="حذف">🗑️</button></td></tr>`;
       }).join("")}</tbody></table></div>`;
     }
-    function resetExamForm(){ $("examForm").reset(); $("examEditId").value=""; $("examTime").value="08:00"; $("examStatus").value="not-started"; $("examSaveBtn").textContent="＋ افزودن امتحان"; $("examCancelEdit").hidden=true; updateExamDateHint(); }
+    const EXAM_DRAFT_KEY="myPlannerExamDraft";
+    function readExamDraft(){try{return JSON.parse(localStorage.getItem(EXAM_DRAFT_KEY)||"{}")}catch(_){return {}}}
+    function persistExamDraft(){
+      const draft={id:$("examEditId").value,subject:$("examSubject").value,date:$("examDate").value,time:$("examTime").value,range:$("examRange").value,details:$("examDetails").value,status:$("examStatus").value,savedAt:Date.now()};
+      try{localStorage.setItem(EXAM_DRAFT_KEY,JSON.stringify(draft));$("examDraftHint").textContent="پیش‌نویس این فرم ذخیره شد ✓";}catch(_){$("examDraftHint").textContent="ذخیره خودکار در دسترس نیست؛ فضای مرورگر را بررسی کن.";}
+    }
+    function restoreExamDraft(){const d=readExamDraft();if(!d||!d.savedAt||Date.now()-d.savedAt>7*86400000)return;$("examEditId").value=d.id||"";$("examSubject").value=d.subject||"";$("examDate").value=d.date||"";$("examTime").value=d.time||"08:00";$("examRange").value=d.range||"";$("examDetails").value=d.details||"";$("examStatus").value=d.status||"not-started";if(d.id){$("examSaveBtn").textContent="ذخیره تغییرات";$("examCancelEdit").hidden=false;}updateExamDateHint();}
+    function resetExamForm(){ $("examForm").reset(); localStorage.removeItem(EXAM_DRAFT_KEY); $("examEditId").value=""; $("examTime").value="08:00"; $("examStatus").value="not-started"; $("examSaveBtn").textContent="＋ افزودن امتحان"; $("examCancelEdit").hidden=true; updateExamDateHint(); }
     function updateExamIsland(){
       const now=new Date();
       const next=exams.filter(e=>e.status!=="held"&&e.date&&e.time&&examLocalDateTime(e)>now).sort((a,b)=>examLocalDateTime(a)-examLocalDateTime(b))[0];
@@ -1326,19 +1353,29 @@
       $("examIslandCountdown").textContent=days?`${faNumber(days)} روز و ${faNumber(hours)} ساعت باقی‌مانده`:`${faNumber(hours)}:${faNumber(String(mins).padStart(2,"0"))}:${faNumber(String(secs).padStart(2,"0"))} باقی‌مانده`;
       $("examIslandDate").textContent=examJalali(next.date)+" · "+next.time;
     }
-    $("examDate").addEventListener("change",updateExamDateHint);
+    $("examDate").addEventListener("change",()=>{updateExamDateHint();persistExamDraft();});
+    ["examSubject","examTime","examRange","examDetails","examStatus"].forEach(id=>$(id).addEventListener("input",persistExamDraft));
+    $("examStatus").addEventListener("change",persistExamDraft);
+    restoreExamDraft();
     $("examForm").addEventListener("submit",e=>{
       e.preventDefault();
       const subject=$("examSubject").value.trim(), date=$("examDate").value, time=$("examTime").value;
       if(!subject||!date||!time){alert("نام درس، تاریخ و ساعت امتحان را وارد کن.");return;}
       const id=$("examEditId").value;
-      const item={id:id||("exam-"+Date.now()+"-"+Math.random().toString(16).slice(2)),subject,date,time,range:$("examRange").value.trim(),status:$("examStatus").value,updatedAt:Date.now()};
+      const item={id:id||("exam-"+Date.now()+"-"+Math.random().toString(16).slice(2)),subject,date,time,range:$("examRange").value.trim(),details:$("examDetails").value.trim(),status:$("examStatus").value,updatedAt:Date.now()};
       if(id){const index=exams.findIndex(x=>String(x.id)===id);if(index>=0)exams[index]=item;}else exams.push(item);
-      if(saveExams()){renderExams();updateExamIsland();resetExamForm();showToast(id?"امتحان ویرایش شد ✓":"امتحان اضافه شد ✓");}
+      if(saveExams()){localStorage.removeItem(EXAM_DRAFT_KEY);renderExams();updateExamIsland();resetExamForm();showToast(id?"امتحان ویرایش شد ✓":"امتحان اضافه شد ✓");}
+    });
+    $("examList").addEventListener("change",e=>{
+      const statusId=e.target.closest("[data-exam-status]")?.dataset.examStatus;
+      if(!statusId)return;
+      const item=exams.find(x=>String(x.id)===statusId);if(!item)return;
+      item.status=e.target.value;item.updatedAt=Date.now();
+      if(saveExams()){renderExams();updateExamIsland();showToast("وضعیت امتحان ذخیره شد ✓");}
     });
     $("examList").addEventListener("click",e=>{
       const edit=e.target.closest("[data-exam-edit]")?.dataset.examEdit, del=e.target.closest("[data-exam-delete]")?.dataset.examDelete;
-      if(edit){const x=exams.find(v=>String(v.id)===edit);if(!x)return;$("examEditId").value=x.id;$("examSubject").value=x.subject;$("examDate").value=x.date;$("examTime").value=x.time;$("examRange").value=x.range||"";$("examStatus").value=x.status||"not-started";$("examSaveBtn").textContent="ذخیره تغییرات";$("examCancelEdit").hidden=false;updateExamDateHint();$("examSubject").focus();}
+      if(edit){const x=exams.find(v=>String(v.id)===edit);if(!x)return;$("examEditId").value=x.id;$("examSubject").value=x.subject;$("examDate").value=x.date;$("examTime").value=x.time;$("examRange").value=x.range||"";$("examDetails").value=x.details||"";$("examStatus").value=x.status||"not-started";$("examSaveBtn").textContent="ذخیره تغییرات";$("examCancelEdit").hidden=false;updateExamDateHint();$("examSubject").focus();}
       if(del&&confirm("این امتحان حذف شود؟")){deletedExamSet.add(String(del));exams=exams.filter(x=>String(x.id)!==del);if(saveExams()){renderExams();updateExamIsland();}}
     });
     $("examCancelEdit").addEventListener("click",resetExamForm);
@@ -1348,13 +1385,42 @@
     $("examIsland").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("openExamPlanner").click();}});
     renderExams(); updateExamIsland(); setInterval(updateExamIsland,1000);
 
+
+    // فونت دست‌نویس فقط برای ورودی‌هایی که کاربر خودش پر می‌کند.
+    const USER_FONT_KEY="myPlannerUserInputFont";
+    function applyUserInputFont(mode){document.body.classList.toggle("user-handwriting",mode==="hand");safeStorageSet(USER_FONT_KEY,mode);document.querySelectorAll("[data-user-font]").forEach(b=>b.classList.toggle("selected",b.dataset.userFont===mode));}
+    document.querySelectorAll("[data-user-font]").forEach(b=>b.addEventListener("click",()=>applyUserInputFont(b.dataset.userFont)));
+    applyUserInputFont(localStorage.getItem(USER_FONT_KEY)||"normal");
+
+    // راهنمای تصویری نصب؛ تصاویر داخل خود بسته سایت قرار دارند.
+    const installGuides={
+      android:[
+        {image:"guide/android-1.webp",title:"باز کردن منوی مرورگر",description:"سایت برنامه‌ریز من را در مرورگر گوشی باز کنید و روی علامت سه‌نقطه بالای صفحه بزنید."},
+        {image:"guide/android-2.webp",title:"انتخاب Install and create shortcut",description:"از منوی بازشده، گزینه Install and create shortcut را انتخاب کنید تا گزینه‌های نصب نمایش داده شوند."},
+        {image:"guide/android-3.webp",title:"انتخاب Install",description:"در پنجره پایین صفحه، گزینه Install را انتخاب کنید؛ گزینه Create shortcut فقط میانبر می‌سازد."},
+        {image:"guide/android-4.webp",title:"تأیید نصب",description:"نام و آیکون برنامه‌ریز من را بررسی کنید و برای تکمیل نصب، دکمه Install را بزنید."}
+      ],
+      windows:[
+        {image:"guide/windows-1.webp",title:"انتخاب آیکون نصب",description:"سایت را در Chrome باز کنید و روی آیکون نصب در نوار آدرس مرورگر کلیک کنید."},
+        {image:"guide/windows-2.webp",title:"رفتن به مرحله بعد",description:"در پنجره Install app، مشخصات برنامه را بررسی کنید و روی Next بزنید."},
+        {image:"guide/windows-3.webp",title:"تأیید نصب و میانبر",description:"در صورت تمایل گزینه Add desktop shortcut را فعال نگه دارید؛ سپس روی Install کلیک کنید."},
+        {image:"guide/windows-4.webp",title:"اجرای برنامه",description:"پس از نمایش پیام Successfully installed، روی Open tab in app بزنید تا برنامه در پنجره مستقل باز شود."}
+      ]
+    };
+    let installPlatform="android",installStep=0;
+    function renderInstallStep(){const steps=installGuides[installPlatform],s=steps[installStep];$("installStepImage").src=s.image;$("installStepImage").alt=s.title;$("installStepNumber").textContent=`مرحله ${faNumber(installStep+1)} از ${faNumber(steps.length)}`;$("installStepTitle").textContent=s.title;$("installStepDescription").textContent=s.description;$("installStepProgress").innerHTML=steps.map((_,i)=>`<i class="${i<=installStep?"active":""}"></i>`).join("");$("installPrevStep").disabled=installStep===0;$("installNextStep").textContent=installStep===steps.length-1?"پایان راهنما":"مرحله بعدی";}
+    document.querySelectorAll("[data-install-platform]").forEach(b=>b.addEventListener("click",()=>{installPlatform=b.dataset.installPlatform;installStep=0;document.querySelectorAll("[data-install-platform]").forEach(x=>x.classList.toggle("active",x===b));renderInstallStep();}));
+    $("installPrevStep").addEventListener("click",()=>{if(installStep>0){installStep--;renderInstallStep();}});
+    $("installNextStep").addEventListener("click",()=>{if(installStep<installGuides[installPlatform].length-1){installStep++;renderInstallStep();}else closeModal("installGuideModal");});
+    $("openInstallGuideBtn").addEventListener("click",()=>{installPlatform="android";installStep=0;document.querySelectorAll("[data-install-platform]").forEach(b=>b.classList.toggle("active",b.dataset.installPlatform===installPlatform));renderInstallStep();closeModal("settingsModal");openModal("installGuideModal");});
+
     updateDateCard();
     renderAll();
     if (localStorage.getItem("myWelcomeSeen") !== "yes") openModal("welcomeModal");
     else if(!localStorage.getItem(USER_NAME_KEY)) setTimeout(showNameSetup,180);
   </script>
   <script>
-const APP_VERSION="1.8.8";
+const APP_VERSION="1.8.9";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;

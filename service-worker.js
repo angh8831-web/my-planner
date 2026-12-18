@@ -1,7 +1,7 @@
-const APP_VERSION="1.8.8";
+const APP_VERSION="1.8.9";
 const CACHE_NAME=`my-planner-v${APP_VERSION}`;
 const CACHE_PREFIX="my-planner-";
-const FILES_TO_CACHE=["./","./index.html","./style.css","./manifest.json","./icons/icon-192.png","./icons/icon-512.png"];
+const FILES_TO_CACHE=["./","./index.html","./style.css","./manifest.json","./icons/icon-192.png","./icons/icon-512.png","./guide/android-1.webp","./guide/android-2.webp","./guide/android-3.webp","./guide/android-4.webp","./guide/windows-1.webp","./guide/windows-2.webp","./guide/windows-3.webp","./guide/windows-4.webp"];
 
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(FILES_TO_CACHE)));
