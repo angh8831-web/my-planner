@@ -1,4 +1,4 @@
-const APP_VERSION="1.8.9";
+const APP_VERSION="1.8.10";
 const CACHE_NAME=`my-planner-v${APP_VERSION}`;
 const CACHE_PREFIX="my-planner-";
 const FILES_TO_CACHE=["./","./index.html","./style.css","./manifest.json","./icons/icon-192.png","./icons/icon-512.png","./guide/android-1.webp","./guide/android-2.webp","./guide/android-3.webp","./guide/android-4.webp","./guide/windows-1.webp","./guide/windows-2.webp","./guide/windows-3.webp","./guide/windows-4.webp"];
@@ -15,7 +15,7 @@ self.addEventListener("message",event=>{
 });
 
 self.addEventListener("activate",event=>{
-  // Keep old app-shell caches until the user acknowledges the release notes.
+  // Keep previous release caches until the release-notes dialog is acknowledged.
   event.waitUntil(self.clients.claim());
 });
 
@@ -27,11 +27,20 @@ self.addEventListener("fetch",event=>{
     event.respondWith(fetch(event.request).then(response=>{
       if(response&&response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}
       return response;
-    }).catch(()=>caches.match(event.request).then(cached=>cached||caches.match("./index.html"))));
+    }).catch(async()=>{
+      const currentCache=await caches.open(CACHE_NAME);
+      return (await currentCache.match(event.request))||(await currentCache.match("./index.html"));
+    }));
     return;
   }
-  event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
-    if(response&&response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}
+  event.respondWith((async()=>{
+    // IMPORTANT: never use global caches.match() here. It can return stale files
+    // from an older release and prevent updated CSS/JS/assets from appearing.
+    const currentCache=await caches.open(CACHE_NAME);
+    const cached=await currentCache.match(event.request);
+    if(cached)return cached;
+    const response=await fetch(event.request);
+    if(response&&response.ok){currentCache.put(event.request,response.clone());}
     return response;
-  })));
+  })());
 });

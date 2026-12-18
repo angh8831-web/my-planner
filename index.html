@@ -190,7 +190,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.9</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.10</strong></div>
     </footer>
   </div>
 
@@ -353,7 +353,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.9</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.10</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -377,15 +377,13 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۹</h2></div>
-    <p class="muted">امکانات و اصلاحات این نسخه:</p>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۱۰</h2></div>
+    <p class="muted">اصلاحات و بهبودهای این نسخه:</p>
     <ul class="release-notes-list">
-      <li>افزودن توضیحات اختصاصی به هر امتحان، همراه با ذخیره خودکار اطلاعات هنگام نوشتن.</li>
-      <li>امکان تغییر مستقیم وضعیت آمادگی هر امتحان از داخل فهرست امتحانات.</li>
-      <li>افزودن راهنمای تصویری نصب برنامه روی اندروید و ویندوز.</li>
-      <li>افزودن انتخاب فونت دست‌نویس فقط برای کادرهای ورودی و متن‌های نوشته‌شده توسط کاربر.</li>
-      <li>به‌روزرسانی رنگ قالب جنگل شب و هماهنگ‌سازی ظاهر صفحه برنامه امتحانی با کارت‌های شیشه‌ای و گوشه‌های گرد.</li>
-      <li>بهبود فاصله‌گذاری راهنما و پشتیبانی و تکمیل توضیحات راهنمای خوش‌آمدگویی.</li>
+      <li>رفع ایراد کش سرویس‌ورکر که ممکن بود فایل‌های قدیمی CSS را از نسخه‌های قبلی نمایش دهد.</li>
+      <li>هماهنگ‌سازی شماره نسخه در پایین سایت، تنظیمات، فایل manifest و سرویس‌ورکر روی ۱.۸.۱۰.</li>
+      <li>بازطراحی داینامیک آیلند امتحان با شفافیت شیشه‌ای، رنگ وابسته به قالب انتخابی و گوشه‌های هماهنگ با کارت‌های صفحه.</li>
+      <li>هماهنگ‌سازی گردی گوشه‌ها و ظاهر فیلد برنامه امتحانی با سایر پنل‌ها و کادرهای سایت.</li>
     </ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
@@ -1420,7 +1418,7 @@
     else if(!localStorage.getItem(USER_NAME_KEY)) setTimeout(showNameSetup,180);
   </script>
   <script>
-const APP_VERSION="1.8.9";
+const APP_VERSION="1.8.10";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;

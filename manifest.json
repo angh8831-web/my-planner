@@ -2,15 +2,15 @@
   "name": "برنامه‌ریز من",
   "short_name": "برنامه‌ریز",
   "description": "برنامه شخصی برای مدیریت کارها، یادداشت‌ها و زمان",
-  "version": "1.8.9",
+  "version": "1.8.10",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#101114",
-  "theme_color": "#101114",
+  "background_color": "#071F19",
+  "theme_color": "#071F19",
   "icons": [
     {
       "src": "icons/icon-192.png",
