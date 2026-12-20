@@ -190,7 +190,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.10</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.11</strong></div>
     </footer>
   </div>
 
@@ -353,7 +353,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.10</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.11</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -379,12 +379,7 @@
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
     <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۱۰</h2></div>
     <p class="muted">اصلاحات و بهبودهای این نسخه:</p>
-    <ul class="release-notes-list">
-      <li>رفع ایراد کش سرویس‌ورکر که ممکن بود فایل‌های قدیمی CSS را از نسخه‌های قبلی نمایش دهد.</li>
-      <li>هماهنگ‌سازی شماره نسخه در پایین سایت، تنظیمات، فایل manifest و سرویس‌ورکر روی ۱.۸.۱۰.</li>
-      <li>بازطراحی داینامیک آیلند امتحان با شفافیت شیشه‌ای، رنگ وابسته به قالب انتخابی و گوشه‌های هماهنگ با کارت‌های صفحه.</li>
-      <li>هماهنگ‌سازی گردی گوشه‌ها و ظاهر فیلد برنامه امتحانی با سایر پنل‌ها و کادرهای سایت.</li>
-    </ul>
+    <ul class="release-notes-list"><li>رفع باگ آرشیو گزارش هفتگی؛ اگر سایت را در روز شروع هفته باز نکنی، گزارش هفته‌های گذشته در اولین ورود بعدی به‌صورت خودکار و بدون تکرار ثبت می‌شود.</li></ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
   <div class="modal-backdrop" id="weeklyReportModal"><section class="modal report-modal">
@@ -1291,12 +1286,35 @@
     $("openCurrentWeekReport").addEventListener("click",showCurrentWeekReport);
     function updateCurrentWeekSummary(){const start=weekStartSaturday(new Date()),end=new Date(start);end.setDate(end.getDate()+6);$("weeklyReportSubtitle").textContent=`گزارش زنده‌ی ${formatDate(dateKeyFromDate(start))} تا ${formatDate(dateKeyFromDate(end))}`;}
     function checkWeeklyReport(){
-      const today=new Date(), currentStart=weekStartSaturday(today), previousStart=new Date(currentStart);previousStart.setDate(previousStart.getDate()-7);
-      const prevKey=dateKeyFromDate(previousStart);
-      if(today.getDay()===6&&!weeklyReports[prevKey]){
-        const report=getWeekReport(previousStart); weeklyReports[prevKey]=report; safeStorageSet(REPORTS_KEY,JSON.stringify(weeklyReports));
+      // آرشیو باید در اولین بازدیدِ بعد از شروع هفته جدید هم انجام شود؛
+      // نه فقط اگر کاربر دقیقاً روز شنبه وارد سایت شده باشد.
+      const currentStart=weekStartSaturday(new Date());
+      const knownDates=[
+        ...Object.keys(dailyActivity||{}),
+        ...tasks.flatMap(task=>[(task.date||"").slice(0,10),(task.createdAt||"").slice(0,10),(task.doneAt||"").slice(0,10)])
+      ].filter(value=>/^\d{4}-\d{2}-\d{2}$/.test(value)).sort();
+      if(knownDates.length){
+        const oldest=new Date(knownDates[0]+"T12:00:00");
+        let weekStart=weekStartSaturday(oldest);
+        let changed=false;
+        while(weekStart<currentStart){
+          const weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+6);
+          const startKey=dateKeyFromDate(weekStart),endKey=dateKeyFromDate(weekEnd);
+          const hasTasks=tasks.some(task=>{
+            const created=(task.createdAt||"").slice(0,10),scheduled=(task.date||"").slice(0,10),doneAt=(task.doneAt||"").slice(0,10);
+            return (scheduled>=startKey&&scheduled<=endKey)||(created>=startKey&&created<=endKey)||(doneAt>=startKey&&doneAt<=endKey);
+          });
+          const hasActivity=Object.keys(dailyActivity).some(key=>key>=startKey&&key<=endKey&&Number(dailyActivity[key])>0);
+          if((hasTasks||hasActivity)&&!weeklyReports[startKey]){
+            weeklyReports[startKey]=getWeekReport(weekStart);
+            changed=true;
+          }
+          weekStart.setDate(weekStart.getDate()+7);
+        }
+        if(changed)safeStorageSet(REPORTS_KEY,JSON.stringify(weeklyReports));
       }
       updateCurrentWeekSummary();
+      renderReportArchive();
     }
     function renderReportArchive(){
       const reports=Object.values(weeklyReports).sort((a,b)=>b.start.localeCompare(a.start));
@@ -1418,7 +1436,7 @@
     else if(!localStorage.getItem(USER_NAME_KEY)) setTimeout(showNameSetup,180);
   </script>
   <script>
-const APP_VERSION="1.8.10";
+const APP_VERSION="1.8.11";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
