@@ -1827,6 +1827,6 @@ setTimerSlide(0);
   window.addEventListener("online", () => { if (currentUser) { status("اینترنت برگشت؛ در حال تلاش دوباره برای اتصال…"); startCloudSync().catch(error => { console.error("Reconnect error:", error); status(error.message || "اتصال دوباره برقرار نشد."); }); } });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && currentUser) registerThisDevice().catch(()=>{}); });
 </script>
-
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e459a81a4438471d95a65219544e64f8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
