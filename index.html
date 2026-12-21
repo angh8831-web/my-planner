@@ -2,9 +2,13 @@
 <html lang="fa" dir="rtl">
 <head>
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="برنامه‌ریز من">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#21152f">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>برنامه‌ریز من</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,7 +194,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.11</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.8.12</strong></div>
     </footer>
   </div>
 
@@ -353,7 +357,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.11</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.12</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -377,9 +381,9 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۱۰</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۱۲</h2></div>
     <p class="muted">اصلاحات و بهبودهای این نسخه:</p>
-    <ul class="release-notes-list"><li>رفع باگ آرشیو گزارش هفتگی؛ اگر سایت را در روز شروع هفته باز نکنی، گزارش هفته‌های گذشته در اولین ورود بعدی به‌صورت خودکار و بدون تکرار ثبت می‌شود.</li></ul>
+    <ul class="release-notes-list"><li>افزودن پشتیبانی نصب روی آیفون از طریق Safari و آیکون اختصاصی صفحه اصلی.</li><li>بهبود فاصله‌گذاری و چیدمان فیلدها و پنجره‌ها در نمایشگرهای کوچک و آیفون.</li></ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
   <div class="modal-backdrop" id="weeklyReportModal"><section class="modal report-modal">
@@ -438,7 +442,7 @@
   <div class="modal-backdrop" id="installGuideModal"><section class="modal install-guide-modal">
     <div class="modal-head"><h2>📲 راهنمای نصب برنامه</h2><button class="close-btn" data-close="installGuideModal" type="button">×</button></div>
     <p class="muted small-text">دستگاهت را انتخاب کن تا مراحل نصب را همراه تصویر ببینی.</p>
-    <div class="install-platform-tabs"><button type="button" class="active" data-install-platform="android">🤖 اندروید</button><button type="button" data-install-platform="windows">💻 ویندوز</button></div>
+    <div class="install-platform-tabs"><button type="button" class="active" data-install-platform="android">🤖 اندروید</button><button type="button" data-install-platform="iphone">🍎 آیفون</button><button type="button" data-install-platform="windows">💻 ویندوز</button></div>
     <div class="install-step-progress" id="installStepProgress"></div>
     <article class="install-step-card"><div class="install-step-image-wrap"><img id="installStepImage" src="" alt="تصویر راهنمای نصب" loading="lazy"></div><small id="installStepNumber"></small><h3 id="installStepTitle"></h3><p id="installStepDescription"></p></article>
     <div class="install-step-controls"><button type="button" class="secondary-btn" id="installPrevStep">مرحله قبلی</button><button type="button" class="primary-btn" id="installNextStep">مرحله بعدی</button></div>
@@ -1421,10 +1425,16 @@
         {image:"guide/windows-2.webp",title:"رفتن به مرحله بعد",description:"در پنجره Install app، مشخصات برنامه را بررسی کنید و روی Next بزنید."},
         {image:"guide/windows-3.webp",title:"تأیید نصب و میانبر",description:"در صورت تمایل گزینه Add desktop shortcut را فعال نگه دارید؛ سپس روی Install کلیک کنید."},
         {image:"guide/windows-4.webp",title:"اجرای برنامه",description:"پس از نمایش پیام Successfully installed، روی Open tab in app بزنید تا برنامه در پنجره مستقل باز شود."}
+      ],
+      iphone:[
+        {title:"باز کردن سایت در Safari",description:"در آیفون، مرورگر Safari را باز کن و وارد آدرس برنامه‌ریز من شو: angh8831-web.github.io/my-planner/ . برای نصب، از Safari استفاده کن."},
+        {title:"باز کردن منوی اشتراک‌گذاری",description:"در نوار پایین Safari روی دکمه اشتراک‌گذاری (مربع با فلش رو به بالا) بزن."},
+        {title:"افزودن به صفحه اصلی",description:"در فهرست بازشده کمی پایین برو و گزینه Add to Home Screen یا افزودن به صفحه اصلی را انتخاب کن. اگر گزینه را نمی‌بینی، فهرست را پایین‌تر بررسی کن."},
+        {title:"تأیید نصب",description:"نام «برنامه‌ریز من» را بررسی کن و روی Add یا افزودن بزن. آیکون برنامه روی صفحه اصلی آیفون قرار می‌گیرد."}
       ]
     };
     let installPlatform="android",installStep=0;
-    function renderInstallStep(){const steps=installGuides[installPlatform],s=steps[installStep];$("installStepImage").src=s.image;$("installStepImage").alt=s.title;$("installStepNumber").textContent=`مرحله ${faNumber(installStep+1)} از ${faNumber(steps.length)}`;$("installStepTitle").textContent=s.title;$("installStepDescription").textContent=s.description;$("installStepProgress").innerHTML=steps.map((_,i)=>`<i class="${i<=installStep?"active":""}"></i>`).join("");$("installPrevStep").disabled=installStep===0;$("installNextStep").textContent=installStep===steps.length-1?"پایان راهنما":"مرحله بعدی";}
+    function renderInstallStep(){const steps=installGuides[installPlatform],s=steps[installStep],imageWrap=$("installStepImage").parentElement;imageWrap.hidden=!s.image;if(s.image){$("installStepImage").src=s.image;$("installStepImage").alt=s.title;}else{$("installStepImage").removeAttribute("src");$("installStepImage").alt="";}$("installStepNumber").textContent=`مرحله ${faNumber(installStep+1)} از ${faNumber(steps.length)}`;$("installStepTitle").textContent=s.title;$("installStepDescription").textContent=s.description;$("installStepProgress").innerHTML=steps.map((_,i)=>`<i class="${i<=installStep?"active":""}"></i>`).join("");$("installPrevStep").disabled=installStep===0;$("installNextStep").textContent=installStep===steps.length-1?"پایان راهنما":"مرحله بعدی";}
     document.querySelectorAll("[data-install-platform]").forEach(b=>b.addEventListener("click",()=>{installPlatform=b.dataset.installPlatform;installStep=0;document.querySelectorAll("[data-install-platform]").forEach(x=>x.classList.toggle("active",x===b));renderInstallStep();}));
     $("installPrevStep").addEventListener("click",()=>{if(installStep>0){installStep--;renderInstallStep();}});
     $("installNextStep").addEventListener("click",()=>{if(installStep<installGuides[installPlatform].length-1){installStep++;renderInstallStep();}else closeModal("installGuideModal");});
@@ -1436,7 +1446,7 @@
     else if(!localStorage.getItem(USER_NAME_KEY)) setTimeout(showNameSetup,180);
   </script>
   <script>
-const APP_VERSION="1.8.11";
+const APP_VERSION="1.8.12";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
@@ -1827,6 +1837,9 @@ setTimerSlide(0);
   window.addEventListener("online", () => { if (currentUser) { status("اینترنت برگشت؛ در حال تلاش دوباره برای اتصال…"); startCloudSync().catch(error => { console.error("Reconnect error:", error); status(error.message || "اتصال دوباره برقرار نشد."); }); } });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && currentUser) registerThisDevice().catch(()=>{}); });
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e459a81a4438471d95a65219544e64f8"}'></script><!-- End Cloudflare Web Analytics -->
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e459a81a4438471d95a65219544e64f8"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
