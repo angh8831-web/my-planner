@@ -12,6 +12,7 @@ body[data-theme="minimal"] { --bg:#202a35; --surface:#303e4d; --surface-2:#3a4b5
 body[data-theme="blossom"] { --bg:#321a2b; --surface:#49233a; --surface-2:#5a2c46; --text:#fff0f7; --muted:#d7b0c4; --primary:#ff9dc9; --primary-dark:#ed73aa; --soft:#713552; --border:rgba(255,170,208,.2); --glass-rgb:67,31,53; --glow-rgb:207,92,151; }
 body[data-theme="sky"] { --bg:#14243e; --surface:#1e3558; --surface-2:#28436a; --text:#eff6ff; --muted:#b2c6e5; --primary:#83baff; --primary-dark:#5898e5; --soft:#34547d; --border:rgba(144,192,255,.2); --glass-rgb:29,51,83; --glow-rgb:82,145,220; }
 body[data-theme="emerald"] { --bg:#102d2b; --surface:#19413b; --surface-2:#22544a; --text:#eafff8; --muted:#a9cec3; --primary:#62e0bd; --primary-dark:#32bd98; --soft:#2c6558; --border:rgba(116,226,194,.2); --glass-rgb:24,63,57; --glow-rgb:50,183,146; }
+body[data-theme="neon-emerald"] { --bg:#07131d; --surface:#111d2c; --surface-2:#182638; --text:#f2fff9; --muted:#a9c0c8; --primary:#20e6a0; --primary-dark:#08b982; --soft:#123e3b; --border:rgba(32,230,160,.28); --glass-rgb:14,31,43; --glow-rgb:18,220,151; --shadow:0 14px 38px rgba(0,0,0,.38); }
 body[data-theme="gold"] { --bg:#302718; --surface:#49381f; --surface-2:#594628; --text:#fff8e6; --muted:#d7c49b; --primary:#f2ca70; --primary-dark:#d5a843; --soft:#70572e; --border:rgba(246,211,131,.2); --glass-rgb:65,49,27; --glow-rgb:190,145,57; }
 
 body { margin:0; background:var(--bg); color:var(--text); font-family:Tahoma, Arial, sans-serif; transition:background .2s,color .2s; }
@@ -177,6 +178,9 @@ footer { text-align:center; color:var(--muted); font-size:10px; padding:25px 0 8
 .theme-choice[data-theme-choice="gold"] .theme-swatches i:nth-child(1) { background:#b18a35; }
 .theme-choice[data-theme-choice="gold"] .theme-swatches i:nth-child(2) { background:#f2e9cf; }
 .theme-choice[data-theme-choice="gold"] .theme-swatches i:nth-child(3) { background:#f8f3e8; }
+.theme-choice[data-theme-choice="neon-emerald"] .theme-swatches i:nth-child(1) { background:#07131d; }
+.theme-choice[data-theme-choice="neon-emerald"] .theme-swatches i:nth-child(2) { background:#087c61; }
+.theme-choice[data-theme-choice="neon-emerald"] .theme-swatches i:nth-child(3) { background:#20e6a0; }
 .settings-divider { height:1px; background:var(--border); margin:18px 0; }
 .settings-subtitle { font-size:13px; margin:0 0 10px; }
 .secondary-btn { width:100%; border:1px solid var(--border); background:var(--surface-2); color:var(--text); border-radius:11px; padding:11px; font-size:11px; }
@@ -260,6 +264,7 @@ body[data-theme="blossom"] .floating-player { background:rgba(255,245,249,.74); 
 body[data-theme="sky"] .floating-player { background:rgba(244,249,255,.74); }
 body[data-theme="emerald"] .floating-player { background:rgba(242,251,247,.74); }
 body[data-theme="gold"] .floating-player { background:rgba(255,251,239,.76); }
+body[data-theme="neon-emerald"] .floating-player { background:rgba(12,27,39,.84); border-color:rgba(32,230,160,.28); color:#f2fff9; box-shadow:0 12px 38px rgba(0,0,0,.38),0 0 24px rgba(18,220,151,.12); }
 .player-topline { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .player-track-info { display:flex; align-items:center; gap:9px; min-width:0; flex:1; }
 .player-disc { display:grid; place-items:center; width:37px; height:37px; flex-shrink:0; border-radius:13px; background:var(--soft); color:var(--primary); font-size:20px; }
@@ -363,6 +368,9 @@ body {
 .theme-choice[data-theme-choice="gold"] .theme-swatches i:nth-child(1) { background:#302718; }
 .theme-choice[data-theme-choice="gold"] .theme-swatches i:nth-child(2) { background:#8c6b24; }
 .theme-choice[data-theme-choice="gold"] .theme-swatches i:nth-child(3) { background:#f2ca70; }
+.theme-choice[data-theme-choice="neon-emerald"] .theme-swatches i:nth-child(1) { background:#07131d; }
+.theme-choice[data-theme-choice="neon-emerald"] .theme-swatches i:nth-child(2) { background:#087c61; }
+.theme-choice[data-theme-choice="neon-emerald"] .theme-swatches i:nth-child(3) { background:#20e6a0; }
 
 /* بهبودهای نسخه 1.4.0 */
 input,textarea,select{border-radius:15px} select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-left:38px;background-image:linear-gradient(45deg,transparent 50%,var(--primary) 50%),linear-gradient(135deg,var(--primary) 50%,transparent 50%);background-position:18px 50%,12px 50%;background-size:6px 6px;background-repeat:no-repeat} select option{background:#20232e;color:#fff}
@@ -608,8 +616,8 @@ body.user-handwriting #taskInput,body.user-handwriting #taskNote,body.user-handw
 .exam-details-preview{display:block;max-width:230px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px;color:var(--muted);line-height:1.8}
 .exam-draft-hint{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.8}
 .install-guide-modal{width:min(620px,100%)}
-.install-platform-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.install-platform-tabs button{border:1px solid var(--border);border-radius:12px;padding:11px;background:var(--surface-2);color:var(--text);font:inherit;font-size:12px}
+.install-platform-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+.install-platform-tabs button{min-width:0;border:1px solid var(--border);border-radius:10px;padding:8px 4px;background:var(--surface-2);color:var(--text);font:inherit;font-size:11px;white-space:nowrap}
 .install-platform-tabs button.active{border-color:var(--primary);background:var(--soft);color:var(--primary);font-weight:700}
 .install-step-progress{display:flex;gap:6px;margin:12px 0}
 .install-step-progress i{height:5px;flex:1;border-radius:8px;background:var(--soft)}
@@ -682,3 +690,8 @@ body.has-custom-background .exam-island,body.has-custom-background .exam-form{ba
   .timer-view-options { flex-wrap: wrap; }
   .install-step-controls { gap: 7px; }
 }
+
+/* تم 1.9.12: سبز نئونی شیشه‌ای الهام‌گرفته از تصویر مرجع */
+body[data-theme="neon-emerald"] .primary-btn,body[data-theme="neon-emerald"] .add-task-btn { box-shadow:0 0 18px rgba(18,220,151,.16), inset 0 1px 0 rgba(255,255,255,.08); }
+body[data-theme="neon-emerald"] .panel,body[data-theme="neon-emerald"] .progress-card,body[data-theme="neon-emerald"] .date-card { border-color:rgba(32,230,160,.2); }
+body[data-theme="neon-emerald"] .theme-choice.selected { box-shadow:0 0 18px rgba(18,220,151,.18); }

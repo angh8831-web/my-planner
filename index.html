@@ -194,7 +194,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.8.12</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.9.12</strong></div>
     </footer>
   </div>
 
@@ -264,6 +264,7 @@
         <button class="theme-choice" data-theme-choice="sky"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>آسمان نیمه‌شب</strong><small>سرمه‌ای و آبی روشن</small></button>
         <button class="theme-choice" data-theme-choice="emerald"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>زمرد عمیق</strong><small>سبز جنگلی و فیروزه‌ای</small></button>
         <button class="theme-choice" data-theme-choice="gold"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>طلایی سلطنتی</strong><small>برنز و طلایی گرم</small></button>
+        <button class="theme-choice" data-theme-choice="neon-emerald"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>زمرد نئونی شیشه‌ای</strong><small>سبز درخشان روی زمینه سرمه‌ای شیشه‌ای</small></button>
       </div>
       <input type="hidden" id="themeSelect" value="purple">
       <div class="custom-theme-box" id="customThemeBox">
@@ -357,7 +358,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.8.12</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.9.12</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -381,9 +382,9 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۸.۱۲</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۹.۱۲</h2></div>
     <p class="muted">اصلاحات و بهبودهای این نسخه:</p>
-    <ul class="release-notes-list"><li>افزودن پشتیبانی نصب روی آیفون از طریق Safari و آیکون اختصاصی صفحه اصلی.</li><li>بهبود فاصله‌گذاری و چیدمان فیلدها و پنجره‌ها در نمایشگرهای کوچک و آیفون.</li></ul>
+    <ul class="release-notes-list"><li>افزودن قالب رنگی جدید «زمرد نئونی شیشه‌ای» با طیف سبز درخشان و زمینه سرمه‌ای تیره.</li><li>کوچک‌تر شدن دکمه‌های انتخاب پلتفرم در راهنمای نصب و قرارگیری هر سه گزینه در یک ردیف.</li></ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
   <div class="modal-backdrop" id="weeklyReportModal"><section class="modal report-modal">
@@ -1446,7 +1447,7 @@
     else if(!localStorage.getItem(USER_NAME_KEY)) setTimeout(showNameSetup,180);
   </script>
   <script>
-const APP_VERSION="1.8.12";
+const APP_VERSION="1.9.12";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;

@@ -1,4 +1,4 @@
-const APP_VERSION="1.8.12";
+const APP_VERSION="1.9.12";
 const CACHE_NAME=`my-planner-v${APP_VERSION}`;
 const CACHE_PREFIX="my-planner-";
 const FILES_TO_CACHE=["./","./index.html","./style.css","./manifest.json","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./guide/android-1.webp","./guide/android-2.webp","./guide/android-3.webp","./guide/android-4.webp","./guide/windows-1.webp","./guide/windows-2.webp","./guide/windows-3.webp","./guide/windows-4.webp"];
