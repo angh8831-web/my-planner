@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="برنامه‌ریز من">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#21152f">
+  <meta name="theme-color" content="#071F19">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>برنامه‌ریز من</title>
@@ -194,7 +194,7 @@
     </section>
     <footer>
       <div>اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</div>
-      <div class="version-label">نسخه وب‌سایت: <strong>1.9.12</strong></div>
+      <div class="version-label">نسخه وب‌سایت: <strong>1.9.14</strong></div>
     </footer>
   </div>
 
@@ -358,7 +358,7 @@
       </select>
       <p class="muted small-text">اندازه‌ی صفحه به‌صورت خودکار واکنش‌گراست؛ این گزینه فقط انتخاب نمای دلخواه را ذخیره می‌کند.</p>
       </section></section>
-      <div class="version-in-settings">نسخه وب‌سایت <strong>1.9.12</strong></div>
+      <div class="version-in-settings">نسخه وب‌سایت <strong>1.9.14</strong></div>
       <button class="primary-btn" data-close="settingsModal">بستن</button>
     </section>
   </div>
@@ -382,9 +382,9 @@
   </section></div>
   <button id="updateReminderBtn" class="update-reminder" type="button" title="به‌روزرسانی آماده است" aria-label="نمایش به‌روزرسانی">⬆</button>
   <div class="modal-backdrop" id="releaseNotesModal"><section class="modal release-notes-modal">
-    <div class="modal-head"><h2>تغییرات نسخه ۱.۹.۱۲</h2></div>
+    <div class="modal-head"><h2>تغییرات نسخه ۱.۹.۱۳</h2></div>
     <p class="muted">اصلاحات و بهبودهای این نسخه:</p>
-    <ul class="release-notes-list"><li>افزودن قالب رنگی جدید «زمرد نئونی شیشه‌ای» با طیف سبز درخشان و زمینه سرمه‌ای تیره.</li><li>کوچک‌تر شدن دکمه‌های انتخاب پلتفرم در راهنمای نصب و قرارگیری هر سه گزینه در یک ردیف.</li></ul>
+    <ul class="release-notes-list"><li>تکمیل راهنمای نصب آیفون با ۵ تصویر و توضیحات مرحله‌به‌مرحله مطابق با مرورگر Safari.</li><li>بهبود متن مراحل نصب و نمایش تصاویر در راهنمای آیفون.</li></ul>
     <button class="primary-btn" id="closeReleaseNotesBtn" type="button">متوجه شدم</button>
   </section></div>
   <div class="modal-backdrop" id="weeklyReportModal"><section class="modal report-modal">
@@ -443,6 +443,7 @@
   <div class="modal-backdrop" id="installGuideModal"><section class="modal install-guide-modal">
     <div class="modal-head"><h2>📲 راهنمای نصب برنامه</h2><button class="close-btn" data-close="installGuideModal" type="button">×</button></div>
     <p class="muted small-text">دستگاهت را انتخاب کن تا مراحل نصب را همراه تصویر ببینی.</p>
+    <button type="button" class="primary-btn install-now-btn" id="installNowBtn" hidden>⬇ نصب برنامه روی این دستگاه</button>
     <div class="install-platform-tabs"><button type="button" class="active" data-install-platform="android">🤖 اندروید</button><button type="button" data-install-platform="iphone">🍎 آیفون</button><button type="button" data-install-platform="windows">💻 ویندوز</button></div>
     <div class="install-step-progress" id="installStepProgress"></div>
     <article class="install-step-card"><div class="install-step-image-wrap"><img id="installStepImage" src="" alt="تصویر راهنمای نصب" loading="lazy"></div><small id="installStepNumber"></small><h3 id="installStepTitle"></h3><p id="installStepDescription"></p></article>
@@ -1428,10 +1429,11 @@
         {image:"guide/windows-4.webp",title:"اجرای برنامه",description:"پس از نمایش پیام Successfully installed، روی Open tab in app بزنید تا برنامه در پنجره مستقل باز شود."}
       ],
       iphone:[
-        {title:"باز کردن سایت در Safari",description:"در آیفون، مرورگر Safari را باز کن و وارد آدرس برنامه‌ریز من شو: angh8831-web.github.io/my-planner/ . برای نصب، از Safari استفاده کن."},
-        {title:"باز کردن منوی اشتراک‌گذاری",description:"در نوار پایین Safari روی دکمه اشتراک‌گذاری (مربع با فلش رو به بالا) بزن."},
-        {title:"افزودن به صفحه اصلی",description:"در فهرست بازشده کمی پایین برو و گزینه Add to Home Screen یا افزودن به صفحه اصلی را انتخاب کن. اگر گزینه را نمی‌بینی، فهرست را پایین‌تر بررسی کن."},
-        {title:"تأیید نصب",description:"نام «برنامه‌ریز من» را بررسی کن و روی Add یا افزودن بزن. آیکون برنامه روی صفحه اصلی آیفون قرار می‌گیرد."}
+        {image:"guide/iphone-1.webp",title:"باز کردن سایت در Safari",description:"ابتدا منوی مرورگر را باز کن و گزینه Open in Safari را انتخاب کن تا سایت در مرورگر Safari باز شود."},
+        {image:"guide/iphone-2.webp",title:"باز کردن منوی مرورگر",description:"بعد از باز شدن سایت در Safari، روی آیکون منوی سه‌خط در نوار پایین صفحه بزن."},
+        {image:"guide/iphone-3.webp",title:"انتخاب Share",description:"از منوی بازشده، گزینه Share را انتخاب کن تا فهرست اشتراک‌گذاری نمایش داده شود."},
+        {image:"guide/iphone-4.webp",title:"افزودن به صفحه اصلی",description:"در فهرست اشتراک‌گذاری، گزینه Add to Home Screen را پیدا کن و انتخابش کن."},
+        {image:"guide/iphone-5.webp",title:"تأیید نصب",description:"در صفحه جدید، نام برنامه را بررسی کن و در نهایت روی دکمه Add در بالای صفحه بزن تا آیکون برنامه به صفحه اصلی آیفون اضافه شود."}
       ]
     };
     let installPlatform="android",installStep=0;
@@ -1447,7 +1449,28 @@
     else if(!localStorage.getItem(USER_NAME_KEY)) setTimeout(showNameSetup,180);
   </script>
   <script>
-const APP_VERSION="1.9.12";
+let deferredInstallPrompt=null;
+const installNowButton=document.getElementById("installNowBtn");
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  if(installNowButton)installNowButton.hidden=false;
+});
+if(installNowButton){
+  installNowButton.addEventListener("click",async()=>{
+    if(!deferredInstallPrompt)return;
+    deferredInstallPrompt.prompt();
+    const choice=await deferredInstallPrompt.userChoice;
+    if(choice&&choice.outcome==="accepted")installNowButton.hidden=true;
+    deferredInstallPrompt=null;
+  });
+}
+window.addEventListener("appinstalled",()=>{
+  deferredInstallPrompt=null;
+  if(installNowButton)installNowButton.hidden=true;
+});
+
+const APP_VERSION="1.9.14";
 const CACHE_PREFIX="my-planner-";
 const SHOWN_RELEASE_KEY="myPlannerReleaseNotesShown";
 let appRegistration=null, updateWaitingWorker=null, updateReloading=false, releaseCheckRunning=false, releaseModalShown=false;
